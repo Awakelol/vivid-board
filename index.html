@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VIvid Board</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,6 +63,8 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spac
 .err { color: var(--port); }
 @media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } .card:hover { border-color: var(--muted); border-left-color: var(--lane); } }
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <header>
@@ -122,3 +129,5 @@ function render() {
 fetch('board.json', { cache: 'no-store' }).then(r => r.json()).then(j => { data = j; render(); })
   .catch(() => { document.getElementById('meta').innerHTML = '<span class="err">The board data did not load. Reload the page.</span>'; });
 </script>
+</body>
+</html>
