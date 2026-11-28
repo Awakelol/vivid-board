@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 05:06",
+ "updated": "29 Nov 05:10",
  "lead": "Claude B (until 06:00, then Claude A)",
  "waiting": "runs 123 (P18 + eyes fix), 124 (eyes fix + reserve) and 127 (first boat run) until ~05:45. No merges until you are back.",
  "lanes": {
@@ -13,14 +13,14 @@
    "name": "Base",
    "goal": "klbf v26.11.5 with VIvid's pieces, one warm baseline",
    "cards": "T1 T2 T3",
-   "state": "now"
+   "state": "done"
   },
   {
    "n": 2,
    "name": "Know the frame",
    "goal": "every run says where its time and memory go",
    "cards": "T4 T5 S2",
-   "state": "next"
+   "state": "now"
   },
   {
    "n": 3,
@@ -83,7 +83,7 @@
    "area": "The base",
    "title": "klbf v26.11.5 built the way its release is (diag profile), Agility SDK beside it",
    "who": "Claude B",
-   "note": "built in 1 m 38 s; mimalloc crates fetched with your OK (493 KiB, checksums match)"
+   "note": "built in 1 m 38 s; mimalloc crates fetched with your OK (493 KiB, checksums match) | 05:10 main = VIvid on klbf v26.11.5."
   },
   {
    "id": "T10",
@@ -103,7 +103,7 @@
    "area": "The base",
    "title": "Carry VIvid onto klbf: the small panel, the name, the runner pressing keys; the walls fix only if klbf still refuses those pipelines",
    "who": "Codex B",
-   "note": "Merged into the new working mainline Awakelol/vivid-main (user OK 05:05). main stays the old mavis line until the GitHub fresh start (T8). Build + tests after the measuring runs."
+   "note": "Merged; main is now VIvid on klbf (user 05:10). Old mavis main kept as branch rx7600-mavis + tag rx7600-mavis-final. Build + tests after the measuring runs."
   },
   {
    "id": "T3",
