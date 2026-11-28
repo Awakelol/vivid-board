@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 05:34",
+ "updated": "29 Nov 05:45",
  "lead": "Claude B (until 06:00, then Claude A)",
  "waiting": "run127 (boat) -> main builds + tests itself -> klbf v26.11.6 merges itself if clean (~06:15); Codex A on M10 (ruff waves) and S5 (audio port). Claude A leads from 06:00.",
  "lanes": {
@@ -526,22 +526,42 @@
   {
    "id": "M10",
    "lane": "CPU",
-   "col": "Implementation",
+   "col": "Seen by you",
    "badge": "MOVED",
    "area": "16 GB / 8 GB",
    "title": "ruff-lab waves 10-13 since M7 (f9e00b4b to 92c5eb20): 16 GB shared-RAM diet, staging deadlock fix, AMD-safe 16 MiB root window, LOD/cull overrides, pool thrash fix. Update REPORT-M7",
    "who": "Codex A",
-   "note": "Codex A, worktree m10-ruff, read-only -> REPORT-M10.md (started 05:33)"
+   "note": "REPORT-M10 (Codex A 65dfe954). Correctness first: XMem page IDs (-> M12), OOM lock re-entry, submission ordering. Top lever still texture admission + short mips (-> M11)."
   },
   {
    "id": "S5",
    "lane": "PORT",
-   "col": "Implementation",
+   "col": "Review after build",
    "badge": "MOVED",
    "area": "Audio",
    "title": "Cool_fox: audio DSP now computes mono convolutions, so TVs, phone calls and reverb are heard. Port candidate",
    "who": "Codex A",
-   "note": "Codex A, worktree s5-audio (on main) -> REPORT-S5.md (started 05:33; builds with -j 4)"
+   "note": "Codex A 60486f0e (s5-audio): klbf already had the convolver, off; now on by default (VICTORY_DSP_CONVOLVE=0 = off). Build ok, tests = main (10 known failures). Merge after the v26.11.6 merge; you listen in a run."
+  },
+  {
+   "id": "M11",
+   "lane": "CPU",
+   "col": "Implementation",
+   "badge": "NEW",
+   "area": "Streaming",
+   "title": "Textures waiting on 8 GB: admit a smaller copy (top mips dropped) when the full one has no room, swap in the full one later (ruff-lab short-room mips)",
+   "who": "Codex B",
+   "note": "worktree m11-textures, started 05:44, builds after 06:20"
+  },
+  {
+   "id": "M12",
+   "lane": "CPU",
+   "col": "Implementation",
+   "badge": "NEW",
+   "area": "Correctness",
+   "title": "XMem page IDs from a counter that never recycles (can overflow in a long session): bounded IDs with recycling (ruff-lab wave 10)",
+   "who": "Codex B",
+   "note": "worktree m12-xmem, started 05:44, builds after 06:20"
   }
  ]
 }
