@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 06:05",
+ "updated": "29 Nov 06:15",
  "lead": "Claude A (bench, GPU + PORT) with Claude B (CPU + S lanes)",
  "waiting": "run129 (boat drive, 9 min, our build); klbf v26.11.6 merge has conflicts in 7 files (Claude A resolves); Codex B on M11/M12; S5 audio waits for the merge",
  "lanes": {
@@ -188,7 +188,7 @@
    "area": "Streaming",
    "title": "16 GB of textures still waiting in run108 (42,772): load what is on screen and in the cutscene first",
    "who": "Codex",
-   "note": ""
+   "note": " | Open world shows it worst: run129 montage untextured low-poly, minimap empty."
   },
   {
    "id": "M3",
@@ -451,7 +451,7 @@
    "area": "Open world",
    "title": "A second test scene: your save on the boat, a fixed scripted route, same 10/20/30 s shots. The prison stays the check that nothing broke.",
    "who": "you (save) + Claude B",
-   "note": "Boat save made 29 Nov 04:52 (fresh game, Chapter 1 start), backed up. Autopilot: SAVE=boat in a queue line starts there. Next: a scripted route on the boat."
+   "note": "Boat save + autopilot SAVE=boat. Boat runs = idle, 8 min (title Enters only, scripts/boat-keys.txt). They measure loading."
   },
   {
    "id": "W2",
@@ -461,7 +461,7 @@
    "area": "Water",
    "title": "Water and boat physics read the card's textures back on the processor: late or skipped copy-back means a boat that floats wrong",
    "who": "Codex",
-   "note": "M7: ruff-lab says its ocean/boat physics depends on timely texture readback (texback.rs). Same copy-back path as M1. | 05:00 first look (user drove the boat): waves, sun glints, hull foam render; wake behind the boat short/faint. Minimap empty (plain blue)."
+   "note": "M7: ruff-lab says its ocean/boat physics depends on timely texture readback (texback.rs). Same copy-back path as M1. | 05:00 first look (user drove the boat): waves, sun glints, hull foam render; wake behind the boat short/faint. Minimap empty (plain blue). | 06:15 run129 (driving, our build): wake + foam right; user: physics works. Not the problem."
   },
   {
    "id": "W3",
