@@ -582,6 +582,16 @@
    "title": "A texture view the card wrote is copied from the card, not from stale title memory (fxceless 19a45d19): may fix dark packed light",
    "who": "Codex B",
    "note": "Closed 07:50: main already has fxceless 19a45d19 (klbf carried it); the branch only added an off switch. Not merged, no bench time."
+  },
+  {
+   "id": "M14",
+   "lane": "CPU",
+   "col": "Implementation",
+   "badge": "NEW",
+   "area": "Correctness",
+   "title": "Can an out-of-memory reclaim take a lock its caller already holds (ruff wave 11.1 deadlock)? Audit every reclaim path, fix the real ones",
+   "who": "Codex B",
+   "note": "worktree m14-oom-locks, started 07:50"
   }
  ]
 }
