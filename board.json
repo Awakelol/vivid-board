@@ -1,7 +1,7 @@
 {
  "updated": "29 Nov 03:25",
  "lead": "Claude B (until 06:00, then Claude A)",
- "waiting": "runs 118-119 (P18 precompiled graphics pipelines) and 120 (eyes fix repeat) until ~03:55; Codex A on M7 (ruff-lab read-only); your OK to merge T2",
+ "waiting": "runs 118-121 on the autopilot (P18 graphics pipelines, eyes fix repeat, smaller target reserve) until ~04:08; Claude B usage resets 04:00; no merges until you are back",
  "lanes": {
   "PORT": "tools, measurement, the base and the public repository",
   "CPU": "speed and memory: copies, waits, streaming, 8 GB",
