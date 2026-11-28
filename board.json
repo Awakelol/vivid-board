@@ -566,12 +566,22 @@
   {
    "id": "R1",
    "lane": "CPU",
-   "col": "Implementation",
-   "badge": "NEW",
+   "col": "Seen by you",
+   "badge": "MOVED",
    "area": "Loading",
    "title": "What other forks do about loading: mandy-port, CCS03, victory-fork (texture pass on its own thread); androtim xmem vs our M12; triumph VRAM census, amd-4k pools",
    "who": "Codex B",
-   "note": "worktree r1-loading, read-only, three reports"
+   "note": "Reports on Awakelol/r1-loading 37ba5ad4. Boat top 3: land M11; minimap/stand-ins via fxceless 19a45d19 (-> M13); texture pass on its own thread after M11. Our M12 beats androtim #35. Keep the 64 KiB pool bucket idea, not the big retention."
+  },
+  {
+   "id": "M13",
+   "lane": "CPU",
+   "col": "Implementation",
+   "badge": "NEW",
+   "area": "Minimap / light",
+   "title": "A texture view the card wrote is copied from the card, not from stale title memory (fxceless 19a45d19): may fix the empty minimap and dark packed light",
+   "who": "Codex B",
+   "note": "worktree m13-alias; default on, VICTORY_GPU_ALIAS_COPY=0 = off; Claude A second look (lighting)"
   }
  ]
 }
