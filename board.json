@@ -1,7 +1,7 @@
 {
- "updated": "29 Nov 04:56",
+ "updated": "29 Nov 05:00",
  "lead": "Claude B (until 06:00, then Claude A)",
- "waiting": "you on the boat (run126, screenshots every 20 s); then runs 123-124 resume. No merges until you are back.",
+ "waiting": "runs 123 (P18 + eyes fix), 124 (eyes fix + reserve) and 127 (first boat run) until ~05:45. No merges until you are back.",
  "lanes": {
   "PORT": "tools, measurement, the base and the public repository",
   "CPU": "speed and memory: copies, waits, streaming, 8 GB",
@@ -461,7 +461,7 @@
    "area": "Water",
    "title": "Water and boat physics read the card's textures back on the processor: late or skipped copy-back means a boat that floats wrong",
    "who": "Codex",
-   "note": "M7: ruff-lab says its ocean/boat physics depends on timely texture readback (texback.rs). Same copy-back path as M1."
+   "note": "M7: ruff-lab says its ocean/boat physics depends on timely texture readback (texback.rs). Same copy-back path as M1. | 05:00 first look (user drove the boat): waves, sun glints, hull foam render; wake behind the boat short/faint. Minimap empty (plain blue)."
   },
   {
    "id": "W3",
