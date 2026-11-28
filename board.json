@@ -173,12 +173,12 @@
   {
    "id": "M1",
    "lane": "CPU",
-   "col": "Implementation",
+   "col": "Testing",
    "badge": "MOVED",
    "area": "Native memory",
    "title": "Copy back only what the processor actually reads, not every page the card writes",
    "who": "Claude B",
-   "note": "Design note tasks/M1-copy-back-design.md (B, 07:24): the relay is already on for RDNA 3, so the 32 ms is mostly frames waiting at settle points for ~40 MB/frame of landings. Step 1 measure the split (Codex B m1a-copyback), step 2 lazy landing behind VICTORY_LAZY_LAND=1."
+   "note": "Design note tasks/M1-copy-back-design.md (B, 07:24): the relay is already on for RDNA 3, so the 32 ms is mostly frames waiting at settle points for ~40 MB/frame of landings. Step 1 measure the split (Codex B m1a-copyback), step 2 lazy landing behind VICTORY_LAZY_LAND=1. | 07:45 M1a (35684ae2) adds the copy-back split line; runner _builds\u000bivid-m1a; one prison + one boat measuring run requested."
   },
   {
    "id": "M2",
