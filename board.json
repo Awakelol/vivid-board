@@ -576,12 +576,12 @@
   {
    "id": "M13",
    "lane": "CPU",
-   "col": "Implementation",
-   "badge": "NEW",
+   "col": "Seen by you",
+   "badge": "MOVED",
    "area": "Minimap / light",
    "title": "A texture view the card wrote is copied from the card, not from stale title memory (fxceless 19a45d19): may fix dark packed light",
    "who": "Codex B",
-   "note": "worktree m13-alias; default on, VICTORY_GPU_ALIAS_COPY=0 = off. Stays on only if an A-B-B-A (prison + boat) shows a real lighting/stale-texture difference. Claude A second look."
+   "note": "Closed 07:50: main already has fxceless 19a45d19 (klbf carried it); the branch only added an off switch. Not merged, no bench time."
   }
  ]
 }
