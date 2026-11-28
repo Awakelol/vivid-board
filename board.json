@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 05:16",
+ "updated": "29 Nov 05:31",
  "lead": "Claude B (until 06:00, then Claude A)",
  "waiting": "runs 123 (P18 + eyes fix), 124 (eyes fix + reserve) and 127 (first boat run) until ~05:45. No merges until you are back.",
  "lanes": {
@@ -512,6 +512,36 @@
    "title": "Game time follows the real clock down to 8 fps (VICTORY_SIM_MIN_FPS, not in klbf): no slow motion. May help cutscenes falling behind their audio (P14)",
    "who": "Codex",
    "note": "port from VIctory-NVIDIA"
+  },
+  {
+   "id": "T10b",
+   "lane": "PORT",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "The base",
+   "title": "klbf v26.11.6 is out (34 commits): mostly launcher, NVIDIA DLSS and auto input; for us a fix that makes title threads wait out a memory remap again, and the removal of a 28 Nov change that cost frame rate. Merge v26.11.6 into main after main builds clean",
+   "who": "Claude A",
+   "note": "fetched 05:30. Known issues listed: FSR flashes on water and low sun, green vehicles, speckled clothes."
+  },
+  {
+   "id": "M10",
+   "lane": "CPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "16 GB / 8 GB",
+   "title": "ruff-lab waves 10-13 since M7 (f9e00b4b to 92c5eb20): 16 GB shared-RAM diet, staging deadlock fix, AMD-safe 16 MiB root window, LOD/cull overrides, pool thrash fix. Update REPORT-M7",
+   "who": "Codex",
+   "note": "read-only follow-up to M7"
+  },
+  {
+   "id": "S5",
+   "lane": "PORT",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Audio",
+   "title": "Cool_fox: audio DSP now computes mono convolutions, so TVs, phone calls and reverb are heard. Port candidate",
+   "who": "Codex",
+   "note": "coolfox f2aad6b0 + 721c5afa"
   }
  ]
 }
