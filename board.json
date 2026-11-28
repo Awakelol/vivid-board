@@ -1,7 +1,7 @@
 {
- "updated": "29 Nov 05:45",
- "lead": "Claude B (until 06:00, then Claude A)",
- "waiting": "run127 (boat) -> main builds + tests itself -> klbf v26.11.6 merges itself if clean (~06:15); Codex A on M10 (ruff waves) and S5 (audio port). Claude A leads from 06:00.",
+ "updated": "29 Nov 06:05",
+ "lead": "Claude A (bench, GPU + PORT) with Claude B (CPU + S lanes)",
+ "waiting": "run129 (boat drive, 9 min, our build); klbf v26.11.6 merge has conflicts in 7 files (Claude A resolves); Codex B on M11/M12; S5 audio waits for the merge",
  "lanes": {
   "PORT": "tools, measurement, the base and the public repository",
   "CPU": "speed and memory: copies, waits, streaming, 8 GB",
@@ -516,12 +516,12 @@
   {
    "id": "T10b",
    "lane": "PORT",
-   "col": "Plan",
-   "badge": "NEW",
+   "col": "Implementation",
+   "badge": "MOVED",
    "area": "The base",
    "title": "klbf v26.11.6 is out (34 commits): mostly launcher, NVIDIA DLSS and auto input; for us a fix that makes title threads wait out a memory remap again, and the removal of a 28 Nov change that cost frame rate. Merge v26.11.6 into main after main builds clean",
    "who": "Claude A",
-   "note": "fetched 05:30. Known issues listed: FSR flashes on water and low sun, green vehicles, speckled clothes."
+   "note": "05:56 automatic merge stopped on conflicts in 7 files (CHANGELOG, descriptor/host.rs, host.rs, indirect.rs, lib.rs, shader_cache.rs, play.ps1); main unchanged. Resolve by hand."
   },
   {
    "id": "M10",
