@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 04:10",
+ "updated": "29 Nov 04:15",
  "lead": "Claude B (until 06:00, then Claude A)",
  "waiting": "run122 (drift check: plain baseline), run123 (P18 + eyes fix), run124 (eyes fix + smaller target reserve) until ~04:50; no merges until you are back",
  "lanes": {
@@ -45,13 +45,20 @@
   },
   {
    "n": 6,
+   "state": "later",
+   "name": "Open world",
+   "goal": "the boat and the open map: water physics, foliage, long view distance. Starts once the prison loads properly (memory, shaders, bounce light)",
+   "cards": "W1 W2 W3"
+  },
+  {
+   "n": 7,
    "name": "Extras",
    "goal": "ray tracing and frame generation on the RX 7600",
    "cards": "P12 P13",
    "state": "later"
   },
   {
-   "n": 7,
+   "n": 8,
    "name": "Public",
    "goal": "VIvid-RDNA on GitHub, GPL-3.0, credits, no game files",
    "cards": "T8",
@@ -435,6 +442,36 @@
    "title": "Shadows crushed to black indoors: the console fills rooms with soft bounce light (dorm, cell block). Missing indirect light / GI, maybe the RT pass.",
    "who": "Claude B + Codex",
    "note": "user 03:15 + compare-console-klbf106-klbf108.png. rt-8gb (Codex, 23:00): full BVH builder came closest to the console in the dorm but 4.2 fps. Next: find which pass gives the console its bounce light (probe GI, RT GI or AO) and whether klbf skips or zeroes it."
+  },
+  {
+   "id": "W1",
+   "lane": "PORT",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Open world",
+   "title": "A second test scene: your save on the boat, a fixed scripted route, same 10/20/30 s shots. The prison stays the check that nothing broke.",
+   "who": "you (save) + Claude B",
+   "note": "gate: phase 3 + P18 + P19. One early scouting run is fine before that, to see what breaks."
+  },
+  {
+   "id": "W2",
+   "lane": "CPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Water",
+   "title": "Water and boat physics read the card's textures back on the processor: late or skipped copy-back means a boat that floats wrong",
+   "who": "Codex",
+   "note": "M7: ruff-lab says its ocean/boat physics depends on timely texture readback (texback.rs). Same copy-back path as M1."
+  },
+  {
+   "id": "W3",
+   "lane": "GPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Foliage",
+   "title": "Foliage: thousands of alpha-tested draws, wind, far trees. Expect more texture streaming and dropped draws than indoors",
+   "who": "Codex",
+   "note": "depends on M2 (streaming) and P18 (pipelines)"
   }
  ]
 }
