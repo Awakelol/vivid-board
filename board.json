@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 07:42",
+ "updated": "29 Nov 07:24",
  "lead": "Claude A (bench, GPU + PORT) with Claude B (CPU + S lanes)",
  "waiting": "run129 (boat drive, 9 min, our build); klbf v26.11.6 merge has conflicts in 7 files (Claude A resolves); Codex B on M11/M12; S5 audio waits for the merge",
  "lanes": {
@@ -178,7 +178,7 @@
    "area": "Native memory",
    "title": "Copy back only what the processor actually reads, not every page the card writes",
    "who": "Claude B",
-   "note": "Design note tasks/M1-copy-back-design.md (B, 07:40): the relay is already on for RDNA 3, so the 32 ms is mostly frames waiting at settle points for ~40 MB/frame of landings. Step 1 measure the split (Codex B m1a-copyback), step 2 lazy landing behind VICTORY_LAZY_LAND=1."
+   "note": "Design note tasks/M1-copy-back-design.md (B, 07:24): the relay is already on for RDNA 3, so the 32 ms is mostly frames waiting at settle points for ~40 MB/frame of landings. Step 1 measure the split (Codex B m1a-copyback), step 2 lazy landing behind VICTORY_LAZY_LAND=1."
   },
   {
    "id": "M2",
