@@ -586,12 +586,12 @@
   {
    "id": "M14",
    "lane": "CPU",
-   "col": "Implementation",
-   "badge": "NEW",
+   "col": "Plan",
+   "badge": "MOVED",
    "area": "Correctness",
    "title": "Can an out-of-memory reclaim take a lock its caller already holds (ruff wave 11.1 deadlock)? Audit every reclaim path, fix the real ones",
    "who": "Codex B",
-   "note": "worktree m14-oom-locks, started 07:50"
+   "note": "PARKED 07:58: comes from a fork (ruff wave 11.1); user order 07:55 = no more fork/repo work. Revisit only if our own runs show a reclaim hang."
   }
  ]
 }
