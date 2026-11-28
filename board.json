@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 06:15",
+ "updated": "29 Nov 07:03",
  "lead": "Claude A (bench, GPU + PORT) with Claude B (CPU + S lanes)",
  "waiting": "run129 (boat drive, 9 min, our build); klbf v26.11.6 merge has conflicts in 7 files (Claude A resolves); Codex B on M11/M12; S5 audio waits for the merge",
  "lanes": {
@@ -546,22 +546,22 @@
   {
    "id": "M11",
    "lane": "CPU",
-   "col": "Implementation",
-   "badge": "NEW",
+   "col": "Testing",
+   "badge": "MOVED",
    "area": "Streaming",
    "title": "Textures waiting on 8 GB: admit a smaller copy (top mips dropped) when the full one has no room, swap in the full one later (ruff-lab short-room mips)",
    "who": "Codex B",
-   "note": "worktree m11-textures, started 05:44, builds after 06:20"
+   "note": "Codex B 4eae215b: smaller mip chain when the card refuses room (VICTORY_TEXTURE_SHORT=0 = off), full copy swapped back when room returns, \"texture admission\" log every 10 s. Build + tests ok (same 4 failures as main). Runner _builds\u000bivid-m11. Bench request: boat A-B-B-A vs main."
   },
   {
    "id": "M12",
    "lane": "CPU",
-   "col": "Implementation",
-   "badge": "NEW",
+   "col": "Review after build",
+   "badge": "MOVED",
    "area": "Correctness",
    "title": "XMem page IDs from a counter that never recycles (can overflow in a long session): bounded IDs with recycling (ruff-lab wave 10)",
    "who": "Codex B",
-   "note": "worktree m12-xmem, started 05:44, builds after 06:20"
+   "note": "Codex B 59b420e6: page IDs recycle within the 21-bit range (old counter ran out after ~118 GB of total allocation). Tests pass (same 10 failures as main). Needs Claude A second look, then merge after v26.11.6."
   }
  ]
 }
