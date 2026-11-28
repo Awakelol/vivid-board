@@ -1,7 +1,7 @@
 {
- "updated": "29 Nov 04:15",
+ "updated": "29 Nov 04:56",
  "lead": "Claude B (until 06:00, then Claude A)",
- "waiting": "run122 (baseline re-check) ends ~04:21, then the autopilot pauses for your boat save; runs 123-124 after. No merges until you are back.",
+ "waiting": "you on the boat (run126, screenshots every 20 s); then runs 123-124 resume. No merges until you are back.",
  "lanes": {
   "PORT": "tools, measurement, the base and the public repository",
   "CPU": "speed and memory: copies, waits, streaming, 8 GB",
@@ -404,7 +404,7 @@
    "area": "Cutscenes",
    "title": "Cutscenes stop and show the character waiting: speed, late scenes or never-made pipelines?",
    "who": "you + Claude B",
-   "note": "clips matched to the log; leads M3 and P1"
+   "note": "clips matched to the log; leads M3 and P1 | 04:50 fresh-save playthrough (user): intro fine, then the montage/b-roll shots fall back to low-poly models and cut to the character standing still until the cutscene catches up. The prologue-to-Chapter-1 transition starts late, replays the arrest cutscene, then Chapter 1, again low-poly. Points at late streaming (M2/M3) more than speed."
   },
   {
    "id": "P15",
@@ -446,12 +446,12 @@
   {
    "id": "W1",
    "lane": "PORT",
-   "col": "Plan",
-   "badge": "NEW",
+   "col": "Implementation",
+   "badge": "MOVED",
    "area": "Open world",
    "title": "A second test scene: your save on the boat, a fixed scripted route, same 10/20/30 s shots. The prison stays the check that nothing broke.",
    "who": "you (save) + Claude B",
-   "note": "gate: phase 3 + P18 + P19. One early scouting run is fine before that, to see what breaks."
+   "note": "Boat save made 29 Nov 04:52 (fresh game, Chapter 1 start), backed up. Autopilot: SAVE=boat in a queue line starts there. Next: a scripted route on the boat."
   },
   {
    "id": "W2",
