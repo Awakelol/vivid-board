@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 07:03",
+ "updated": "29 Nov 07:42",
  "lead": "Claude A (bench, GPU + PORT) with Claude B (CPU + S lanes)",
  "waiting": "run129 (boat drive, 9 min, our build); klbf v26.11.6 merge has conflicts in 7 files (Claude A resolves); Codex B on M11/M12; S5 audio waits for the merge",
  "lanes": {
@@ -173,12 +173,12 @@
   {
    "id": "M1",
    "lane": "CPU",
-   "col": "Design review",
-   "badge": "NEW",
+   "col": "Implementation",
+   "badge": "MOVED",
    "area": "Native memory",
    "title": "Copy back only what the processor actually reads, not every page the card writes",
    "who": "Claude B",
-   "note": "run107: 1.3 to 1.5 s a frame on the processor side; the RFC on Marvisak/VIctory; DexNom names it first"
+   "note": "Design note tasks/M1-copy-back-design.md (B, 07:40): the relay is already on for RDNA 3, so the 32 ms is mostly frames waiting at settle points for ~40 MB/frame of landings. Step 1 measure the split (Codex B m1a-copyback), step 2 lazy landing behind VICTORY_LAZY_LAND=1."
   },
   {
    "id": "M2",
@@ -556,12 +556,22 @@
   {
    "id": "M12",
    "lane": "CPU",
-   "col": "Review after build",
+   "col": "Testing",
    "badge": "MOVED",
    "area": "Correctness",
    "title": "XMem page IDs from a counter that never recycles (can overflow in a long session): bounded IDs with recycling (ruff-lab wave 10)",
    "who": "Codex B",
-   "note": "Codex B 59b420e6: page IDs recycle within the 21-bit range (old counter ran out after ~118 GB of total allocation). Tests pass (same 10 failures as main). Needs Claude A second look, then merge after v26.11.6."
+   "note": "Fix round 1 b92679539 (A + B reviewed OK). Runner _builds\u000bivid-m12; prison A-B-B-A requested after run140."
+  },
+  {
+   "id": "R1",
+   "lane": "CPU",
+   "col": "Implementation",
+   "badge": "NEW",
+   "area": "Loading",
+   "title": "What other forks do about loading: mandy-port, CCS03, victory-fork (texture pass on its own thread); androtim xmem vs our M12; triumph VRAM census, amd-4k pools",
+   "who": "Codex B",
+   "note": "worktree r1-loading, read-only, three reports"
   }
  ]
 }
