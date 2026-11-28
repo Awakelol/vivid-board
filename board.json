@@ -1,7 +1,7 @@
 {
- "updated": "29 Nov 03:25",
+ "updated": "29 Nov 04:10",
  "lead": "Claude B (until 06:00, then Claude A)",
- "waiting": "runs 118-121 on the autopilot (P18 graphics pipelines, eyes fix repeat, smaller target reserve) until ~04:08; Claude B usage resets 04:00; no merges until you are back",
+ "waiting": "run122 (drift check: plain baseline), run123 (P18 + eyes fix), run124 (eyes fix + smaller target reserve) until ~04:50; no merges until you are back",
  "lanes": {
   "PORT": "tools, measurement, the base and the public repository",
   "CPU": "speed and memory: copies, waits, streaming, 8 GB",
@@ -250,12 +250,12 @@
   {
    "id": "M7",
    "lane": "CPU",
-   "col": "Review after build",
+   "col": "Testing",
    "badge": "MOVED",
    "area": "8 GB",
    "title": "Learn from ruff-lab: playable on 8 GB VRAM and 16 GB RAM (RX 6600 XT). Its fixes: a 3 GB render-target reserve that left 2.5 GB for textures, staging copies in RAM, RT passes removed. What quality did it give up?",
    "who": "Codex",
-   "note": "REPORT-M7 (Awakelol/m7-ruff 85596462). Top 5 for us: 1 smaller render-target reserve + smaller mips when the card is full; 2 copy-back/recording fast paths; 3 staging release + root-window reuse; 4 stable texture fingerprints; 5 GPU detiling. ruff also skips RT passes (VICTORY_SKIP_RT) with an ambient stand-in = less light. First test: run121 (reserve 1536 MiB)."
+   "note": "REPORT-M7 done. First port test run121: target reserve 1536 MiB -> card 7.5 GB (+0.7 GB used for textures), 9.9 fps. run124 = with eyes fix."
   },
   {
    "id": "P1",
@@ -275,7 +275,7 @@
    "area": "Pipelines",
    "title": "Precompiled pipelines: the title goes without 16 graphics (0x1c8, not ported in klbf) and 13 compute (0x218, off by default). Our walls fix made 0x1c8 work on mavis.",
    "who": "Codex B (0x1c8) + autopilot (0x218)",
-   "note": "0x218 (runs 115-116): never called by the title in 13 min, 8.5/8.7 fps. 0x1c8: Codex B 49c91d2b built 03:07; runs 118-119 now (PRECOMPILED=1, panel)."
+   "note": "0x1c8 runs 118/119: 8.9 fps (vs 8.4 base), same look, but a black face with glowing eyes in the social room in run119. run123 = P18 + eyes fix."
   },
   {
    "id": "P2",
@@ -319,11 +319,11 @@
   {
    "id": "P6",
    "lane": "GPU",
-   "col": "Testing",
+   "col": "Review after build",
    "area": "Lighting",
    "title": "A guard's eyes glow in shadow: try klbf's eyes fix, then the root cause",
    "who": "autopilot",
-   "note": "run120: eyes fix repeat. Glowing eyes still seen in run115 (no fix).",
+   "note": "run120: KLBF_EYES_FIX=1 fixes the glowing eyes (social room: normal in run120, glowing in run121/run119). Candidate default; run124 = combo.",
    "badge": "MOVED"
   },
   {
