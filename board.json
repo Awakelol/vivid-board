@@ -1,0 +1,440 @@
+{
+ "updated": "29 Nov 03:25",
+ "lead": "Claude B (until 06:00, then Claude A)",
+ "waiting": "runs 118-119 (P18 precompiled graphics pipelines) and 120 (eyes fix repeat) until ~03:55; Codex A on M7 (ruff-lab read-only); your OK to merge T2",
+ "lanes": {
+  "PORT": "tools, measurement, the base and the public repository",
+  "CPU": "speed and memory: copies, waits, streaming, 8 GB",
+  "GPU": "picture, shaders, pipelines, ray tracing"
+ },
+ "phases": [
+  {
+   "n": 1,
+   "name": "Base",
+   "goal": "klbf v26.11.5 with VIvid's pieces, one warm baseline",
+   "cards": "T1 T2 T3",
+   "state": "now"
+  },
+  {
+   "n": 2,
+   "name": "Know the frame",
+   "goal": "every run says where its time and memory go",
+   "cards": "T4 T5 S2",
+   "state": "next"
+  },
+  {
+   "n": 3,
+   "name": "Fit and stream",
+   "goal": "no stand-in people, cutscenes play, under 8 GB",
+   "cards": "M2 M3 M4 P1",
+   "state": "next"
+  },
+  {
+   "n": 4,
+   "name": "Speed",
+   "goal": "30 fps in the prison at 1080p",
+   "cards": "M1 S1 M5 M6",
+   "state": "later"
+  },
+  {
+   "n": 5,
+   "name": "Picture",
+   "goal": "matches the console recording scene by scene",
+   "cards": "P2 to P11",
+   "state": "later"
+  },
+  {
+   "n": 6,
+   "name": "Extras",
+   "goal": "ray tracing and frame generation on the RX 7600",
+   "cards": "P12 P13",
+   "state": "later"
+  },
+  {
+   "n": 7,
+   "name": "Public",
+   "goal": "VIvid-RDNA on GitHub, GPL-3.0, credits, no game files",
+   "cards": "T8",
+   "state": "later"
+  }
+ ],
+ "columns": [
+  "Plan",
+  "Design review",
+  "Implementation",
+  "Review after build",
+  "Testing",
+  "Merged",
+  "Seen by you"
+ ],
+ "cards": [
+  {
+   "id": "T1",
+   "lane": "PORT",
+   "col": "Merged",
+   "badge": "MOVED",
+   "area": "The base",
+   "title": "klbf v26.11.5 built the way its release is (diag profile), Agility SDK beside it",
+   "who": "Claude B",
+   "note": "built in 1 m 38 s; mimalloc crates fetched with your OK (493 KiB, checksums match)"
+  },
+  {
+   "id": "T10",
+   "lane": "PORT",
+   "col": "Merged",
+   "badge": "MOVED",
+   "area": "The base",
+   "title": "v26.11.5 baseline: run109 (cache from 26.11.3, may be partly cold), run110 warm repeat",
+   "who": "autopilot",
+   "note": "run110 warm: 8.4 fps (run108 on 26.11.3: 7.4), RAM 22.0 GB (24.3), card 6.9 GB. Frame 119 ms = 73 preparing + 17 card + 32 copy-back: the processor side is the wall (M1, S1). run109 was fully cold."
+  },
+  {
+   "id": "T2",
+   "lane": "PORT",
+   "col": "Testing",
+   "badge": "MOVED",
+   "area": "The base",
+   "title": "Carry VIvid onto klbf: the small panel, the name, the runner pressing keys; the walls fix only if klbf still refuses those pipelines",
+   "who": "Codex B",
+   "note": "Codex B 07eb2a13. run117 (03:00): same look and speed as run110 (8.0 fps), panel works, no regressions. Ready to merge when you say."
+  },
+  {
+   "id": "T3",
+   "lane": "PORT",
+   "col": "Seen by you",
+   "badge": "MOVED",
+   "area": "First checks",
+   "title": "klbf's own switches, one per run against the v26.11.5 baseline: eyes fix, 8 GB safe, emergency reclaim, sampler order, no-block pipelines",
+   "who": "autopilot",
+   "note": "runs 112-114: 8 GB safe 8.6, emergency reclaim 8.4, no-block pipelines 8.6 fps vs 8.4 base: all noise, no picture change. Eyes fix repeat = run120 (run111 skewed)."
+  },
+  {
+   "id": "T4",
+   "lane": "PORT",
+   "col": "Plan",
+   "area": "Tools",
+   "title": "One end-of-run report: build, warmth (cache hits and misses), fps curve, card memory, textures waiting, dropped draws, early shots, clips",
+   "who": "Codex",
+   "note": "today these are spread over five files"
+  },
+  {
+   "id": "T5",
+   "lane": "PORT",
+   "col": "Plan",
+   "area": "Tools",
+   "title": "Console match: each run's shots set beside the same scene from your recording, automatically",
+   "who": "Codex",
+   "note": "reference\\console-prologue, 132 frames"
+  },
+  {
+   "id": "T6",
+   "lane": "PORT",
+   "col": "Merged",
+   "area": "Tools",
+   "title": "Pre-flight before every batch: build, resolution, cache warmth, keys, ray-tracing mode",
+   "who": "Claude B",
+   "note": "after the 4K slip on run103"
+  },
+  {
+   "id": "T7",
+   "lane": "PORT",
+   "col": "Seen by you",
+   "area": "Tools",
+   "title": "The autopilot window: you drive, pause, hold a run open, end it, save a clip",
+   "who": "Claude B",
+   "note": "desktop shortcut VIvid autopilot"
+  },
+  {
+   "id": "T8",
+   "lane": "PORT",
+   "col": "Plan",
+   "area": "Public repository",
+   "title": "Rename to VIvid-RDNA, fresh start, README like ALFRED's, GPL-3.0 as klbf requires, credits, bring your own dump",
+   "who": "Claude",
+   "note": "when the build is good; you approve the push"
+  },
+  {
+   "id": "T9",
+   "lane": "PORT",
+   "col": "Merged",
+   "badge": "MOVED",
+   "area": "The base",
+   "title": "Bake-off decided: klbf over VIctory-NVIDIA (memory, 0.9 fps) and DexNom (full ray tracing 0.3 fps)",
+   "who": "you + Claude B",
+   "note": "runs 104 to 108"
+  },
+  {
+   "id": "M1",
+   "lane": "CPU",
+   "col": "Design review",
+   "badge": "NEW",
+   "area": "Native memory",
+   "title": "Copy back only what the processor actually reads, not every page the card writes",
+   "who": "Claude B",
+   "note": "run107: 1.3 to 1.5 s a frame on the processor side; the RFC on Marvisak/VIctory; DexNom names it first"
+  },
+  {
+   "id": "M2",
+   "lane": "CPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Streaming",
+   "title": "16 GB of textures still waiting in run108 (42,772): load what is on screen and in the cutscene first",
+   "who": "Codex",
+   "note": ""
+  },
+  {
+   "id": "M3",
+   "lane": "CPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Streaming",
+   "title": "Stand-in people with blocky, faceless heads, and a cutscene on an empty sky: their models and world arrive too late",
+   "who": "Codex",
+   "note": "your clips 00:46 and 00:47"
+  },
+  {
+   "id": "M4",
+   "lane": "CPU",
+   "col": "Plan",
+   "area": "8 GB",
+   "title": "Budget rule: evict cold textures first and never send hot buffers over PCIe",
+   "who": "Codex",
+   "note": "run105: that move cost 1,000 ms a frame"
+  },
+  {
+   "id": "M5",
+   "lane": "CPU",
+   "col": "Plan",
+   "area": "Memory",
+   "title": "Rearrange console textures on the card, not the processor, to cut the 22 GB of RAM",
+   "who": "Codex",
+   "note": ""
+  },
+  {
+   "id": "M6",
+   "lane": "CPU",
+   "col": "Design review",
+   "area": "Native memory",
+   "title": "64 KiB tiles in card memory, so aliased console memory is stored once",
+   "who": "Claude B",
+   "note": "after M1"
+  },
+  {
+   "id": "S1",
+   "lane": "CPU",
+   "col": "Design review",
+   "area": "Frame time",
+   "title": "Processor and card working at the same time, instead of waiting after each submission",
+   "who": "Claude B",
+   "note": "only safe after M1"
+  },
+  {
+   "id": "S2",
+   "lane": "CPU",
+   "col": "Plan",
+   "area": "Frame time",
+   "title": "Where a 150 to 250 ms frame goes on klbf: preparing, the card, and waiting",
+   "who": "Codex",
+   "note": "run110: 73 ms preparing, 17 ms on the card, 32 ms copy-back of a 119 ms frame"
+  },
+  {
+   "id": "S3",
+   "lane": "CPU",
+   "col": "Plan",
+   "area": "Frame time",
+   "title": "mimalloc build against the default, same scene, warm",
+   "who": "autopilot",
+   "note": ""
+  },
+  {
+   "id": "M7",
+   "lane": "CPU",
+   "col": "Review after build",
+   "badge": "MOVED",
+   "area": "8 GB",
+   "title": "Learn from ruff-lab: playable on 8 GB VRAM and 16 GB RAM (RX 6600 XT). Its fixes: a 3 GB render-target reserve that left 2.5 GB for textures, staging copies in RAM, RT passes removed. What quality did it give up?",
+   "who": "Codex",
+   "note": "REPORT-M7 (Awakelol/m7-ruff 85596462). Top 5 for us: 1 smaller render-target reserve + smaller mips when the card is full; 2 copy-back/recording fast paths; 3 staging release + root-window reuse; 4 stable texture fingerprints; 5 GPU detiling. ruff also skips RT passes (VICTORY_SKIP_RT) with an ambient stand-in = less light. First test: run121 (reserve 1536 MiB)."
+  },
+  {
+   "id": "P1",
+   "lane": "GPU",
+   "col": "Review after build",
+   "badge": "MOVED",
+   "area": "Pipelines",
+   "title": "300 to 1,125 draws a frame dropped with no pipeline being built; 29 creations at slot 0x218 not implemented",
+   "who": "Codex A",
+   "note": "Codex A eb3e7c79: the dropped draws are almost all the ray-tracing builder klbf switches off on purpose (128 of 129 samples). New per-reason counter (diagnostics only). Lead moved to P18."
+  },
+  {
+   "id": "P18",
+   "lane": "GPU",
+   "col": "Testing",
+   "badge": "MOVED",
+   "area": "Pipelines",
+   "title": "Precompiled pipelines: the title goes without 16 graphics (0x1c8, not ported in klbf) and 13 compute (0x218, off by default). Our walls fix made 0x1c8 work on mavis.",
+   "who": "Codex B (0x1c8) + autopilot (0x218)",
+   "note": "0x218 (runs 115-116): never called by the title in 13 min, 8.5/8.7 fps. 0x1c8: Codex B 49c91d2b built 03:07; runs 118-119 now (PRECOMPILED=1, panel)."
+  },
+  {
+   "id": "P2",
+   "lane": "GPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Picture faults",
+   "title": "Dark chunks floating in the sky outdoors",
+   "who": "Codex",
+   "note": "run108 clip; check v26.11.5's raw-view fix first"
+  },
+  {
+   "id": "P3",
+   "lane": "GPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Picture faults",
+   "title": "Two pale spheres hang under the corridor ceiling",
+   "who": "Codex",
+   "note": "run108 burst-004121"
+  },
+  {
+   "id": "P4",
+   "lane": "GPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Picture faults",
+   "title": "Blown-out lights in the store and white-outs in cutscene fades",
+   "who": "Codex",
+   "note": "run108"
+  },
+  {
+   "id": "P5",
+   "lane": "GPU",
+   "col": "Plan",
+   "area": "Lighting",
+   "title": "Rooms a touch darker than the console, the window glows orange, hair reads grey",
+   "who": "Codex",
+   "note": "reference\\compare-console-klbf106-klbf108.png"
+  },
+  {
+   "id": "P6",
+   "lane": "GPU",
+   "col": "Testing",
+   "area": "Lighting",
+   "title": "A guard's eyes glow in shadow: try klbf's eyes fix, then the root cause",
+   "who": "autopilot",
+   "note": "run120: eyes fix repeat. Glowing eyes still seen in run115 (no fix).",
+   "badge": "MOVED"
+  },
+  {
+   "id": "P7",
+   "lane": "GPU",
+   "col": "Plan",
+   "area": "Reflections",
+   "title": "Glasses and glass reflect more than they should",
+   "who": "Codex",
+   "note": "run106, your note"
+  },
+  {
+   "id": "P8",
+   "lane": "GPU",
+   "col": "Plan",
+   "area": "Reflections",
+   "title": "White blotchy patches on floors the console shows matte",
+   "who": "Codex",
+   "note": "run106 clip"
+  },
+  {
+   "id": "P9",
+   "lane": "GPU",
+   "col": "Plan",
+   "area": "Lighting",
+   "title": "Lighting that flips for single frames",
+   "who": "Codex",
+   "note": "run106 clip, also in ALFRED's known faults"
+  },
+  {
+   "id": "P10",
+   "lane": "GPU",
+   "col": "Plan",
+   "area": "Sharpness",
+   "title": "Soft picture: a missing sharpening pass, or the temporal filter smearing at 6 fps",
+   "who": "Codex",
+   "note": "full 1080p, no upscaling, so not resolution"
+  },
+  {
+   "id": "P11",
+   "lane": "GPU",
+   "col": "Plan",
+   "area": "Picture faults",
+   "title": "Characters turn see-through for half a second (ghosting): re-check on klbf",
+   "who": "Codex",
+   "note": "seen on mavis"
+  },
+  {
+   "id": "P12",
+   "lane": "GPU",
+   "col": "Plan",
+   "area": "Ray tracing",
+   "title": "Ray tracing on AMD after M1: the full builder was closest to the console but ran at 4.2 fps",
+   "who": "Claude B",
+   "note": "Codex A runs 73/74, DexNom run107"
+  },
+  {
+   "id": "P13",
+   "lane": "GPU",
+   "col": "Plan",
+   "area": "Frame generation",
+   "title": "FSR 3.1 frame generation on the RX 7600 (klbf's FG3), once a real 30 fps holds",
+   "who": "Codex",
+   "note": "the console uses frame generation too"
+  },
+  {
+   "id": "P14",
+   "lane": "GPU",
+   "col": "Testing",
+   "badge": "MOVED",
+   "area": "Cutscenes",
+   "title": "Cutscenes stop and show the character waiting: speed, late scenes or never-made pipelines?",
+   "who": "you + Claude B",
+   "note": "clips matched to the log; leads M3 and P1"
+  },
+  {
+   "id": "P15",
+   "lane": "GPU",
+   "col": "Seen by you",
+   "area": "Picture",
+   "title": "Faces animate, eyes and indoor light work, depth of field changes in conversations (klbf)",
+   "who": "you",
+   "note": "runs 106 and 108"
+  },
+  {
+   "id": "P16",
+   "lane": "GPU",
+   "col": "Seen by you",
+   "area": "Picture",
+   "title": "The full 1080p scene is sharper than 1080p upscaled to 1440p",
+   "who": "you",
+   "note": "adopted for every run"
+  },
+  {
+   "id": "P17",
+   "lane": "GPU",
+   "col": "Merged",
+   "area": "Pipelines",
+   "title": "Walls: 423 pipelines made, none refused (old base rx7600)",
+   "who": "Codex",
+   "note": "carry only if klbf needs it (T2)"
+  },
+  {
+   "id": "P19",
+   "lane": "GPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Lighting",
+   "title": "Shadows crushed to black indoors: the console fills rooms with soft bounce light (dorm, cell block). Missing indirect light / GI, maybe the RT pass.",
+   "who": "Claude B + Codex",
+   "note": "user 03:15 + compare-console-klbf106-klbf108.png. rt-8gb (Codex, 23:00): full BVH builder came closest to the console in the dorm but 4.2 fps. Next: find which pass gives the console its bounce light (probe GI, RT GI or AO) and whether klbf skips or zeroes it."
+  }
+ ]
+}

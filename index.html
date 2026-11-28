@@ -1,0 +1,124 @@
+<title>VIvid Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a status strip, the seven-phase road, then the board as columns that scroll sideways inside their own track. Single dark look by choice (a test bench at night). */
+:root {
+  --bg: #0d1114; --panel: #141a1e; --card: #182025; --line: #25323a; --fg: #e3ebee; --muted: #8fa3ab;
+  --port: #f0a646; --cpu: #3fc1b0; --gpu: #9d8cff; --new: #f0a646; --moved: #3fc1b0; --now: #3fc1b0;
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 14px; line-height: 1.45; }
+.wrap { padding-block: 24px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+h1 span { color: var(--cpu); }
+.meta { color: var(--muted); font-size: 13px; }
+.waiting { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--port); padding: 10px 14px; }
+.waiting b { font-family: var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--port); font-size: 12px; white-space: nowrap; padding-top: 1px; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.road { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.phase { background: var(--panel); border: 1px solid var(--line); padding: 10px 12px; display: grid; gap: 4px; min-width: 0; }
+.phase.now { border-color: var(--now); }
+.phase .n { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.phase.now .n { color: var(--now); }
+.phase .name { font-family: var(--display); font-weight: 600; font-size: 15px; }
+.phase .goal { font-size: 12.5px; color: var(--fg); }
+.phase .ids { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 6px 12px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed="true"] { border-color: var(--port); color: var(--port); }
+.chip:focus-visible, .card:focus-visible { outline: 2px solid var(--cpu); outline-offset: 2px; }
+.chip .c { font-family: var(--mono); color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 12.5px; }
+.legend b { font-family: var(--mono); font-weight: 600; }
+.track { overflow-x: auto; padding-bottom: 8px; }
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: 236px; gap: 10px; align-items: start; }
+.col { background: var(--panel); border: 1px solid var(--line); padding: 10px; display: grid; gap: 8px; min-width: 0; }
+.col h3 { display: flex; justify-content: space-between; font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; margin: 2px 2px 4px; }
+.col h3 .c { font-family: var(--mono); color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--lane); padding: 9px 10px; display: grid; gap: 6px; min-width: 0; }
+.card[data-lane="PORT"] { --lane: var(--port); } .card[data-lane="CPU"] { --lane: var(--cpu); } .card[data-lane="GPU"] { --lane: var(--gpu); }
+.top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; }
+.id { font-family: var(--mono); font-weight: 600; color: var(--lane); }
+.lane { font-family: var(--mono); font-weight: 600; font-size: 10px; border: 1px solid var(--lane); color: var(--lane); padding: 0 5px; }
+.area { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.badge { font-family: var(--mono); font-size: 10px; font-weight: 600; padding: 0 5px; color: var(--bg); }
+.badge.NEW { background: var(--new); } .badge.MOVED { background: var(--moved); }
+.title { font-weight: 600; font-size: 13.5px; line-height: 1.35; }
+.who { font-size: 12px; color: var(--muted); }
+.who b { color: var(--fg); font-weight: 500; }
+.note { font-size: 12px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; overflow-wrap: anywhere; }
+.empty { color: var(--muted); font-size: 12px; padding: 4px 2px; }
+.err { color: var(--port); }
+@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } .card:hover { border-color: var(--muted); border-left-color: var(--lane); } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>VI<span>vid</span> board</h1>
+    <div class="meta" id="meta">Loading the board…</div>
+  </header>
+  <div class="waiting"><b>Waiting on</b><span id="waiting">…</span></div>
+  <section>
+    <h2>The road</h2>
+    <div class="road" id="road"></div>
+  </section>
+  <section>
+    <h2>The board</h2>
+    <div class="filters" id="filters"></div>
+    <div class="legend" id="legend" style="margin-top:8px"></div>
+  </section>
+  <div class="track"><div class="board" id="board"></div></div>
+</div>
+
+<script>
+let data = null, filter = 'ALL';
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function render() {
+  document.getElementById('meta').textContent = 'Updated ' + data.updated + ' · lead: ' + data.lead;
+  document.getElementById('waiting').textContent = data.waiting;
+  const road = document.getElementById('road'); road.replaceChildren();
+  for (const p of data.phases) {
+    const d = el('div', 'phase' + (p.state === 'now' ? ' now' : ''));
+    d.append(el('div', 'n', 'Phase ' + p.n + (p.state === 'now' ? ' · now' : '')), el('div', 'name', p.name), el('div', 'goal', p.goal), el('div', 'ids', p.cards));
+    road.append(d);
+  }
+  const f = document.getElementById('filters'); f.replaceChildren();
+  const counts = { ALL: data.cards.length };
+  for (const c of data.cards) counts[c.lane] = (counts[c.lane] || 0) + 1;
+  for (const k of ['ALL', 'PORT', 'CPU', 'GPU']) {
+    const b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', String(filter === k));
+    b.append(el('span', null, k === 'ALL' ? 'All' : k), el('span', 'c', String(counts[k] || 0)));
+    b.addEventListener('click', () => { filter = k; render(); });
+    f.append(b);
+  }
+  const lg = document.getElementById('legend'); lg.replaceChildren();
+  for (const [k, v] of Object.entries(data.lanes)) { const s = el('span'); s.append(el('b', null, k + ' '), document.createTextNode(v)); lg.append(s); }
+  const board = document.getElementById('board'); board.replaceChildren();
+  for (const col of data.columns) {
+    const cards = data.cards.filter(c => c.col === col && (filter === 'ALL' || c.lane === filter));
+    const box = el('section', 'col'); const h = el('h3'); h.append(el('span', null, col), el('span', 'c', String(cards.length))); box.append(h);
+    if (!cards.length) box.append(el('div', 'empty', 'Nothing here yet'));
+    for (const c of cards) {
+      const card = el('article', 'card'); card.dataset.lane = c.lane; card.tabIndex = 0;
+      const top = el('div', 'top'); top.append(el('span', 'id', c.id), el('span', 'lane', c.lane), el('span', 'area', c.area));
+      if (c.badge) top.append(el('span', 'badge ' + c.badge, c.badge));
+      card.append(top, el('div', 'title', c.title));
+      const w = el('div', 'who'); w.append(document.createTextNode('Owner: '), el('b', null, c.who)); card.append(w);
+      if (c.note) card.append(el('div', 'note', c.note));
+      box.append(card);
+    }
+    board.append(box);
+  }
+}
+
+fetch('board.json', { cache: 'no-store' }).then(r => r.json()).then(j => { data = j; render(); })
+  .catch(() => { document.getElementById('meta').innerHTML = '<span class="err">The board data did not load. Reload the page.</span>'; });
+</script>
