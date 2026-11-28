@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 05:10",
+ "updated": "29 Nov 05:16",
  "lead": "Claude B (until 06:00, then Claude A)",
  "waiting": "runs 123 (P18 + eyes fix), 124 (eyes fix + reserve) and 127 (first boat run) until ~05:45. No merges until you are back.",
  "lanes": {
@@ -472,6 +472,46 @@
    "title": "Foliage: thousands of alpha-tested draws, wind, far trees. Expect more texture streaming and dropped draws than indoors",
    "who": "Codex",
    "note": "depends on M2 (streaming) and P18 (pipelines)"
+  },
+  {
+   "id": "T9b",
+   "lane": "PORT",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Launcher",
+   "title": "Start VIvid from your launcher: its Custom Runner clones a git repo and builds it (cargo release). Point it at our main, and make the best settings (eyes fix, target reserve) code defaults so the launcher gets them too",
+   "who": "Claude + you (launcher setting)",
+   "note": "user OK 05:15. Launcher config lives in AppData (you set it in the launcher UI)."
+  },
+  {
+   "id": "S4",
+   "lane": "GPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "8 GB",
+   "title": "Series S profile (1280x720 inside) instead of Series X 1080p: an RTX 4060 8 GB owner got +13% and much less card memory. Test on the prison and the boat, and judge the picture",
+   "who": "autopilot",
+   "note": "Reddit 4060 report, 29 Nov"
+  },
+  {
+   "id": "M8",
+   "lane": "CPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Waits",
+   "title": "Remove the once-per-frame wait for the whole card: VICTORY_PLACED_ORDER=1 (in our code) + PLACED_FILL_CARD (not in klbf). The 4060 report: 15 to 17.6 real fps",
+   "who": "autopilot, then Codex",
+   "note": "also VICTORY_CARD_BUFFERS_MIN_KB=64 and VICTORY_CARD_AWAKE=0 exist in our code: one run each"
+  },
+  {
+   "id": "M9",
+   "lane": "CPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Cutscenes",
+   "title": "Game time follows the real clock down to 8 fps (VICTORY_SIM_MIN_FPS, not in klbf): no slow motion. May help cutscenes falling behind their audio (P14)",
+   "who": "Codex",
+   "note": "port from VIctory-NVIDIA"
   }
  ]
 }
