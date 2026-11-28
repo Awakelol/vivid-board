@@ -1,7 +1,7 @@
 {
  "updated": "29 Nov 04:15",
  "lead": "Claude B (until 06:00, then Claude A)",
- "waiting": "run122 (drift check: plain baseline), run123 (P18 + eyes fix), run124 (eyes fix + smaller target reserve) until ~04:50; no merges until you are back",
+ "waiting": "run122 (baseline re-check) ends ~04:21, then the autopilot pauses for your boat save; runs 123-124 after. No merges until you are back.",
  "lanes": {
   "PORT": "tools, measurement, the base and the public repository",
   "CPU": "speed and memory: copies, waits, streaming, 8 GB",
