@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 07:24",
+ "updated": "29 Nov 07:35",
  "lead": "Claude A (bench, GPU + PORT) with Claude B (CPU + S lanes)",
  "waiting": "run129 (boat drive, 9 min, our build); klbf v26.11.6 merge has conflicts in 7 files (Claude A resolves); Codex B on M11/M12; S5 audio waits for the merge",
  "lanes": {
@@ -188,7 +188,7 @@
    "area": "Streaming",
    "title": "16 GB of textures still waiting in run108 (42,772): load what is on screen and in the cutscene first",
    "who": "Codex",
-   "note": " | Open world shows it worst: run129 montage untextured low-poly, minimap empty."
+   "note": " | Open world shows it worst: run129 montage untextured low-poly."
   },
   {
    "id": "M3",
@@ -461,7 +461,7 @@
    "area": "Water",
    "title": "Water and boat physics read the card's textures back on the processor: late or skipped copy-back means a boat that floats wrong",
    "who": "Codex",
-   "note": "M7: ruff-lab says its ocean/boat physics depends on timely texture readback (texback.rs). Same copy-back path as M1. | 05:00 first look (user drove the boat): waves, sun glints, hull foam render; wake behind the boat short/faint. Minimap empty (plain blue). | 06:15 run129 (driving, our build): wake + foam right; user: physics works. Not the problem."
+   "note": "M7: ruff-lab says its ocean/boat physics depends on timely texture readback (texback.rs). Same copy-back path as M1. | 05:00 first look (user drove the boat): waves, sun glints, hull foam render; wake behind the boat short/faint. | 06:15 run129 (driving, our build): wake + foam right; user: physics works. Not the problem."
   },
   {
    "id": "W3",
@@ -571,7 +571,7 @@
    "area": "Loading",
    "title": "What other forks do about loading: mandy-port, CCS03, victory-fork (texture pass on its own thread); androtim xmem vs our M12; triumph VRAM census, amd-4k pools",
    "who": "Codex B",
-   "note": "Reports on Awakelol/r1-loading 37ba5ad4. Boat top 3: land M11; minimap/stand-ins via fxceless 19a45d19 (-> M13); texture pass on its own thread after M11. Our M12 beats androtim #35. Keep the 64 KiB pool bucket idea, not the big retention."
+   "note": "Reports on Awakelol/r1-loading 37ba5ad4. Boat top 3: land M11; stale GPU-written texture views via fxceless 19a45d19 (-> M13); texture pass on its own thread after M11. Our M12 beats androtim #35. Keep the 64 KiB pool bucket idea, not the big retention."
   },
   {
    "id": "M13",
@@ -579,9 +579,9 @@
    "col": "Implementation",
    "badge": "NEW",
    "area": "Minimap / light",
-   "title": "A texture view the card wrote is copied from the card, not from stale title memory (fxceless 19a45d19): may fix the empty minimap and dark packed light",
+   "title": "A texture view the card wrote is copied from the card, not from stale title memory (fxceless 19a45d19): may fix dark packed light",
    "who": "Codex B",
-   "note": "worktree m13-alias; default on, VICTORY_GPU_ALIAS_COPY=0 = off; Claude A second look (lighting)"
+   "note": "worktree m13-alias; default on, VICTORY_GPU_ALIAS_COPY=0 = off. Stays on only if an A-B-B-A (prison + boat) shows a real lighting/stale-texture difference. Claude A second look."
   }
  ]
 }
