@@ -1,5 +1,5 @@
 {
- "updated": "29 Nov 05:00",
+ "updated": "29 Nov 05:06",
  "lead": "Claude B (until 06:00, then Claude A)",
  "waiting": "runs 123 (P18 + eyes fix), 124 (eyes fix + reserve) and 127 (first boat run) until ~05:45. No merges until you are back.",
  "lanes": {
@@ -98,12 +98,12 @@
   {
    "id": "T2",
    "lane": "PORT",
-   "col": "Testing",
+   "col": "Merged",
    "badge": "MOVED",
    "area": "The base",
    "title": "Carry VIvid onto klbf: the small panel, the name, the runner pressing keys; the walls fix only if klbf still refuses those pipelines",
    "who": "Codex B",
-   "note": "Codex B 07eb2a13. run117 (03:00): same look and speed as run110 (8.0 fps), panel works, no regressions. Ready to merge when you say."
+   "note": "Merged into the new working mainline Awakelol/vivid-main (user OK 05:05). main stays the old mavis line until the GitHub fresh start (T8). Build + tests after the measuring runs."
   },
   {
    "id": "T3",
@@ -267,12 +267,12 @@
   {
    "id": "P1",
    "lane": "GPU",
-   "col": "Review after build",
+   "col": "Merged",
    "badge": "MOVED",
    "area": "Pipelines",
    "title": "300 to 1,125 draws a frame dropped with no pipeline being built; 29 creations at slot 0x218 not implemented",
    "who": "Codex A",
-   "note": "Codex A eb3e7c79: the dropped draws are almost all the ray-tracing builder klbf switches off on purpose (128 of 129 samples). New per-reason counter (diagnostics only). Lead moved to P18."
+   "note": "Codex A eb3e7c79: the dropped draws are almost all the ray-tracing builder klbf switches off on purpose (128 of 129 samples). New per-reason counter (diagnostics only). Lead moved to P18. | drop counter merged into vivid-main (aa7a4748)."
   },
   {
    "id": "P18",
