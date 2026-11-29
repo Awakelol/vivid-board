@@ -486,12 +486,12 @@
   {
    "id": "S4",
    "lane": "GPU",
-   "col": "Plan",
-   "badge": "NEW",
+   "col": "Seen by you",
+   "badge": "MOVED",
    "area": "8 GB",
    "title": "Series S profile (1280x720 inside) instead of Series X 1080p: an RTX 4060 8 GB owner got +13% and much less card memory. Test on the prison and the boat, and judge the picture",
    "who": "autopilot",
-   "note": "Reddit 4060 report, 29 Nov"
+   "note": "Verdict (B, 09:25): Series S = +7% fps (run132 8.9 vs clean X run133b 8.3), -2.5 GB RAM, same card memory, but softer picture, eyes glow again despite the eyes fix, more floor speckles. Series X stays the default."
   },
   {
    "id": "M8",
