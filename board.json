@@ -557,11 +557,11 @@
    "id": "M12",
    "lane": "CPU",
    "col": "Testing",
-   "badge": "MOVED",
+   "badge": "REGRESSION",
    "area": "Correctness",
    "title": "XMem page IDs from a counter that never recycles (can overflow in a long session): bounded IDs with recycling (ruff-lab wave 10)",
    "who": "Codex B",
-   "note": "Fix round 1 b92679539 (A + B reviewed OK). Runner _builds\u000bivid-m12; prison A-B-B-A requested after run140."
+   "note": "1.7 fps twice (run142, run170) = card-memory cliff: same ~6.0 GB really used, but 7.6-7.8 GB counting free heap space (main 7.0-7.4; Windows budget ~6.77). run170: 9 fps until 05:06:57, then GPU 500 ms/frame. Off main. Next: run172 = main + VICTORY_HEAP_PACK=1 (packs textures so empty heap blocks go back)."
   },
   {
    "id": "R1",
@@ -601,7 +601,7 @@
    "area": "Snapshots",
    "title": "Snapshots + compares of shader-written memory: ~337 MB a frame, only 12-15% changes (run153); ~29 ms copying + 30 ms comparing",
    "who": "Claude B + Codex A",
-   "note": "snap-narrow (7715c8d8) tested run164-167: switch worked (450-1100 table ranges skipped a frame) but the snapshot stayed 312.6 MB vs main 312.7/317.3, because the skipped ranges overlap ones still declared. Shelved; the +4% fps was noise. Next (12:54): 299 of the 312 MB are 1-16 MiB copies kept in PC memory (8 GB default sends only 16 MiB+ to the card). run172 = main + VICTORY_CARD_BUFFERS_MIN_MB=4, closing main run173. VRAM risk (main peaks 7.3/8 GB)."
+   "note": "snap-narrow (7715c8d8) tested run164-167: switch worked (450-1100 table ranges skipped a frame) but the snapshot stayed 312.6 MB vs main 312.7/317.3, because the skipped ranges overlap ones still declared. Shelved; the +4% fps was noise. Next (12:54): 299 of the 312 MB are 1-16 MiB copies kept in PC memory (8 GB default sends only 16 MiB+ to the card). run172 = main + VICTORY_CARD_BUFFERS_MIN_MB=4, closing main run173. VRAM risk (main peaks 7.3/8 GB). | 13:31: card-buffers test postponed: main is already over the card budget (see M12); run172 now tests VICTORY_HEAP_PACK=1 first."
   }
  ]
 }
