@@ -597,11 +597,11 @@
    "id": "M15",
    "lane": "CPU",
    "col": "Testing",
-   "badge": "NEW",
+   "badge": "RETEST",
    "area": "Snapshots",
    "title": "Snapshots + compares of shader-written memory: ~337 MB a frame, only 12-15% changes (run153); ~29 ms copying + 30 ms comparing",
    "who": "Claude B + Codex A",
-   "note": "Fix candidate: snap-narrow 7715c8d8 (VICTORY_NARROW_WRITE_RANGES=1, off by default), gap build then prison A-B-B-A. Also run152 = KEEP_SNAPSHOTS=1. | 10:18 built + tests all pass (gpu 518, shader 317): _builds\u000bivid-snapnarrow. Waiting for the prison A-B-B-A."
+   "note": "snap-narrow (7715c8d8) tested run164-167: switch worked (450-1100 table ranges skipped a frame) but the snapshot stayed 312.6 MB vs main 312.7/317.3, because the skipped ranges overlap ones still declared. Shelved; the +4% fps was noise. Next (12:59): 299 of the 312 MB are 1-16 MiB copies kept in PC memory (8 GB default sends only 16 MiB+ to the card). run172 = main + VICTORY_CARD_BUFFERS_MIN_MB=4, closing main run173. VRAM risk (main peaks 7.3/8 GB)."
   }
  ]
 }
