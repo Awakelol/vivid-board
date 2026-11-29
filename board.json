@@ -601,7 +601,7 @@
    "area": "Snapshots",
    "title": "Snapshots + compares of shader-written memory: ~337 MB a frame, only 12-15% changes (run153); ~29 ms copying + 30 ms comparing",
    "who": "Claude B + Codex A",
-   "note": "snap-narrow (7715c8d8) tested run164-167: switch worked (450-1100 table ranges skipped a frame) but the snapshot stayed 312.6 MB vs main 312.7/317.3, because the skipped ranges overlap ones still declared. Shelved; the +4% fps was noise. Next (12:59): 299 of the 312 MB are 1-16 MiB copies kept in PC memory (8 GB default sends only 16 MiB+ to the card). run172 = main + VICTORY_CARD_BUFFERS_MIN_MB=4, closing main run173. VRAM risk (main peaks 7.3/8 GB)."
+   "note": "snap-narrow (7715c8d8) tested run164-167: switch worked (450-1100 table ranges skipped a frame) but the snapshot stayed 312.6 MB vs main 312.7/317.3, because the skipped ranges overlap ones still declared. Shelved; the +4% fps was noise. Next (12:54): 299 of the 312 MB are 1-16 MiB copies kept in PC memory (8 GB default sends only 16 MiB+ to the card). run172 = main + VICTORY_CARD_BUFFERS_MIN_MB=4, closing main run173. VRAM risk (main peaks 7.3/8 GB)."
   }
  ]
 }
