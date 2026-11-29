@@ -592,6 +592,16 @@
    "title": "Can an out-of-memory reclaim take a lock its caller already holds (ruff wave 11.1 deadlock)? Audit every reclaim path, fix the real ones",
    "who": "Codex B",
    "note": "PARKED 07:58: comes from a fork (ruff wave 11.1); user order 07:55 = no more fork/repo work. Revisit only if our own runs show a reclaim hang."
+  },
+  {
+   "id": "M15",
+   "lane": "CPU",
+   "col": "Testing",
+   "badge": "NEW",
+   "area": "Snapshots",
+   "title": "Snapshots + compares of shader-written memory: ~337 MB a frame, only 12-15% changes (run153); ~29 ms copying + 30 ms comparing",
+   "who": "Claude B + Codex A",
+   "note": "Fix candidate: snap-narrow 7715c8d8 (VICTORY_NARROW_WRITE_RANGES=1, off by default), gap build then prison A-B-B-A. Also run152 = KEEP_SNAPSHOTS=1."
   }
  ]
 }
