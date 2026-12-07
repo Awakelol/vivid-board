@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 20:16",
+  "updated": "07 Dec 20:30",
   "lead": "Donna (Claude C) leads VIvid-8GB with Claude A; Codex B worker; P1 finished and parked because larpcity has the same fix",
   "agents": [
     {
@@ -15,8 +15,8 @@
       "doing": "Adding Gimzzy to the fork-change inventory",
       "on": "C13",
       "seen": "17:18",
-      "usage": 24,
-      "resets": "1h 50m"
+      "usage": 25,
+      "resets": "1h 47m"
     },
     {
       "name": "Alfred",
@@ -44,18 +44,18 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C10",
-      "doing": "Coordinating the user-selected three-batch port plan",
-      "seen": "20:16",
-      "usage": 8,
-      "resets": "3h 30m"
+      "doing": "Coordinating three-batch port plan; Codex B started port3",
+      "seen": "20:30",
+      "usage": 9,
+      "resets": "3h 27m"
     },
     {
       "name": "Codex A",
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "usage": 13,
-      "resets": "4h 48m",
+      "usage": 17,
+      "resets": "4h 46m",
       "seen": "19:48",
       "on": "C10",
       "doing": "Port1 on cnf"
@@ -68,7 +68,8 @@
       "usage": 0,
       "resets": "reset since",
       "seen": "14:12",
-      "on": "C16"
+      "on": "C16",
+      "doing": "Port3 on cnf; started 20:30 in parallel with port1"
     },
     {
       "name": "Codex C",
@@ -76,9 +77,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 28,
+      "usage": 29,
       "resets": "29d 20h",
-      "seen": "19:55"
+      "seen": "20:02"
     },
     {
       "name": "autopilot",
@@ -296,12 +297,13 @@
     {
       "id": "C16",
       "lane": "CPU",
-      "col": "Design review",
+      "col": "Implementation",
       "area": "Port batch 3",
       "title": "Port batch 3: runtime, memory caps, watchdog, leaks, display",
       "who": "Codex B",
-      "badge": "NEW",
-      "badgeSince": "07 Dec 20:16"
+      "badge": "MOVED",
+      "badgeSince": "07 Dec 20:30",
+      "note": "Port3 started 07 Dec 20:30, parallel with port1."
     },
     {
       "id": "C17",
@@ -351,22 +353,24 @@
   ],
   "alerts": [
     {
-      "time": "07 Dec 20:16",
+      "time": "07 Dec 20:30",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 10h."
+      "text": "Claude B is at 100% weekly usage; reset in about 9h 57m."
     },
     {
       "time": "07 Dec 20:16",
-      "level": "warn",
-      "text": "Codex B has been idle since its last Orca activity on 06 Dec while owning C2 in Testing and C16 in Design review."
-    },
-    {
-      "time": "07 Dec 19:55",
       "level": "warn",
       "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
     }
   ],
   "moves": [
+    {
+      "time": "07 Dec 20:30",
+      "id": "C16",
+      "from": "Design review",
+      "to": "Implementation",
+      "who": "Donna"
+    },
     {
       "time": "07 Dec 20:03",
       "id": "C10",
