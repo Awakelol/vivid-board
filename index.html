@@ -68,7 +68,10 @@ a { color: inherit; }
 .top .crumb a { color: var(--muted); text-decoration: none; } .top .crumb a:hover { color: var(--fg); }
 .top h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: -.015em; display: flex; align-items: center; gap: 12px; }
 .top .hello { color: var(--muted); font-size: 13.5px; margin-top: 4px; max-width: 70ch; }
-.top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.top > div:first-child { flex: 1 1 340px; min-width: 0; }
+.top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; flex: 0 1 auto; }
+.top-right .search { width: 300px; flex: 0 1 300px; min-width: 180px; }
+.top-right .waitchip { order: 2; flex: none; }
 .search { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 0 16px; height: 40px; width: min(320px, 100%); }
 .search svg { width: 16px; height: 16px; color: var(--dim); flex: none; }
 .search input { background: none; border: 0; outline: 0; color: var(--fg); font: inherit; font-size: 13px; width: 100%; }
@@ -422,7 +425,7 @@ body.drawer-open .drawer { transform: none; }
   .main { padding: 18px 16px 40px; gap: 24px; }
   .top h1 { font-size: 26px; }
   .top-right { margin-left: 0; width: 100%; }
-  .search { flex: 1; width: auto; }
+  .top-right .search { flex: 1; width: auto; min-width: 0; }
   .map-wrap { display: none; }
   .roadlist { display: block; }
   .steps { display: flex; }
