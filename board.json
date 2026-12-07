@@ -1,334 +1,334 @@
 {
-    "updated":  "07 Dec 19:25",
-    "lead":  "Donna (Claude C) leads VIvid-8GB with Claude A; Codex B worker; P1 finished and parked because larpcity has the same fix",
-    "agents":  [
-                   {
-                       "name":  "Claude A",
-                       "group":  "lead",
-                       "kind":  "claude",
-                       "role":  "Lead",
-                       "img":  "img/claude-a.png",
-                       "accent":  "#ff4632",
-                       "aliases":  [
-                                       "Claude"
-                                   ],
-                       "doing":  "Adding Gimzzy to the fork-change inventory",
-                       "on":  "C13",
-                       "seen":  "17:18",
-                       "usage":  16,
-                       "resets":  "2h 25m"
-                   },
-                   {
-                       "name":  "Alfred",
-                       "group":  "lead",
-                       "kind":  "claude",
-                       "role":  "Lead",
-                       "sub":  "Claude B",
-                       "img":  "img/alfred.png",
-                       "accent":  "#cdf564",
-                       "aliases":  [
-                                       "Claude B"
-                                   ],
-                       "seen":  "06:28",
-                       "usage":  0
-                   },
-                   {
-                       "name":  "Donna",
-                       "sub":  "Claude C",
-                       "group":  "lead",
-                       "kind":  "claude",
-                       "role":  "Lead",
-                       "aliases":  [
-                                       "Claude C"
-                                   ],
-                       "img":  "img/donna.png",
-                       "accent":  "#4100f5",
-                       "on":  "C14",
-                       "doing":  "Monitoring H1D1; watcher restarted",
-                       "seen":  "19:15",
-                       "usage":  3,
-                       "resets":  "4h 5m"
-                   },
-                   {
-                       "name":  "Codex A",
-                       "group":  "worker",
-                       "kind":  "codex",
-                       "role":  "Coding worker",
-                       "usage":  0,
-                       "resets":  "reset since",
-                       "seen":  "11:15"
-                   },
-                   {
-                       "name":  "Codex B",
-                       "group":  "worker",
-                       "kind":  "codex",
-                       "role":  "Coding worker",
-                       "usage":  0,
-                       "resets":  "reset since",
-                       "seen":  "14:12"
-                   },
-                   {
-                       "name":  "Codex C",
-                       "group":  "keeper",
-                       "kind":  "codex",
-                       "role":  "Keeps this board up to date",
-                       "doing":  "Keeps this board up to date",
-                       "usage":  23,
-                       "resets":  "29d 21h",
-                       "seen":  "19:11"
-                   },
-                   {
-                       "name":  "autopilot",
-                       "group":  "bench",
-                       "kind":  "bot",
-                       "role":  "Runs the bench queue by itself",
-                       "on":  "C14",
-                       "doing":  "Running step 2; H1D1 in progress",
-                       "seen":  "19:25"
-                   },
-                   {
-                       "name":  "You",
-                       "group":  "you",
-                       "kind":  "you",
-                       "role":  "Final call on plans and merges"
-                   }
-               ],
-    "waiting":  "",
-    "lanes":  {
-                  "PORT":  "the base, forks, tools and the public repository",
-                  "CPU":  "speed and memory: waits, streaming, 8 GB",
-                  "GPU":  "picture, shaders, freezes, ray tracing"
-              },
-    "phases":  [
-                   {
-                       "n":  1,
-                       "name":  "Make it run",
-                       "goal":  "cnf draws the world on the RX 7600 with no freeze",
-                       "cards":  "C1 C2 C3",
-                       "state":  "done"
-                   },
-                   {
-                       "n":  2,
-                       "name":  "Catch up",
-                       "goal":  "take the fixes we need from the community forks (larpcity, iceboerg, Gimzzy) onto our cnf base",
-                       "cards":  "C10 C11 C12 C14",
-                       "state":  "now"
-                   },
-                   {
-                       "n":  3,
-                       "name":  "Clean picture",
-                       "goal":  "no speckles, sharp image",
-                       "cards":  "C20 C21",
-                       "state":  "next"
-                   },
-                   {
-                       "n":  4,
-                       "name":  "Steady 30",
-                       "goal":  "30 fps with steady frame times, no 1 fps drops",
-                       "cards":  "C30 C31",
-                       "state":  "later"
-                   },
-                   {
-                       "n":  5,
-                       "name":  "Compare and ship",
-                       "goal":  "side-by-side vs iceboerg / Gimzzy / VIvid main, then GO to merge",
-                       "cards":  "C40 C41",
-                       "state":  "later"
-                   }
-               ],
-    "columns":  [
-                    "Plan",
-                    "Design review",
-                    "Implementation",
-                    "Review after build",
-                    "Testing",
-                    "Merged",
-                    "Seen by you"
-                ],
-    "cards":  [
-                  {
-                      "id":  "C1",
-                      "lane":  "GPU",
-                      "col":  "Seen by you",
-                      "area":  "Freeze",
-                      "title":  "Found the freeze: lighting shader a7cfe758 hangs the card",
-                      "who":  "Donna + Claude A",
-                      "note":  "Device removal or silent hang, every run, 5 s to 12 min."
-                  },
-                  {
-                      "id":  "C2",
-                      "lane":  "GPU",
-                      "col":  "Testing",
-                      "area":  "Freeze",
-                      "title":  "Our fix H1 (one heap index per wave) for a7cfe758",
-                      "who":  "Codex B",
-                      "note":  "4 of 4 runs, 22-28 min, no freeze, 27.6-30.4 fps. Branch Awakelol/h1default. May be replaced by upstream\u0027s AMD fixes (C11)."
-                  },
-                  {
-                      "id":  "C3",
-                      "lane":  "PORT",
-                      "col":  "Seen by you",
-                      "area":  "Decision",
-                      "title":  "GO: cnf is our base",
-                      "who":  "You",
-                      "note":  "07 Dec 14:08."
-                  },
-                  {
-                      "id":  "C10",
-                      "lane":  "PORT",
-                      "col":  "Plan",
-                      "badge":  "NEW",
-                      "area":  "Catch up",
-                      "title":  "Port larpcity\u0027s fixes onto our cnf base (two-heap shaders, AMD freeze, render scale)",
-                      "who":  "Donna",
-                      "note":  "Fork inventory complete (reading only, no runs): tasks/FORK-INVENTORY-CNF.md covers larpcity amd-test and iceboerg 4.5.1 across 8 areas with a port order. larpcity/larp is a community fork of the same 05 Dec cnf drop; candidate fixes are ported after testing each fork as-is."
-                  },
-                  {
-                      "id":  "C13",
-                      "lane":  "PORT",
-                      "col":  "Seen by you",
-                      "area":  "Forks",
-                      "title":  "Gimzzy 3.0.0 source read",
-                      "who":  "Donna + Claude A",
-                      "note":  "Gimzzy 3.0.0 source read: about 63,800 extra lines versus the 05 Dec base. Claude A read-only inventory against cnf source 85b5b41 found 106 changed files, 68 added files or folders, and about 170 new LARP_* switches. No builds or runs. Details: tasks/FORK-INVENTORY-CNF.md."
-                  },
-                  {
-                      "id":  "C11",
-                      "lane":  "GPU",
-                      "col":  "Plan",
-                      "badge":  "NEW",
-                      "area":  "Freeze",
-                      "title":  "Run larpcity v1.2.1 AMD as-is: does a7cfe758 still freeze there?",
-                      "who":  "autopilot",
-                      "note":  "If it holds, H1 is retired; if not, H1 moves on top."
-                  },
-                  {
-                      "id":  "C12",
-                      "lane":  "PORT",
-                      "col":  "Seen by you",
-                      "area":  "Forks",
-                      "title":  "Forks cloned and read",
-                      "who":  "Donna",
-                      "note":  "Forks cloned locally and read-only: larpcity/larp and iceboerg00/larp-amd."
-                  },
-                  {
-                      "id":  "C20",
-                      "lane":  "GPU",
-                      "col":  "Plan",
-                      "badge":  "MOVED",
-                      "area":  "Speckles",
-                      "title":  "Speckled water/smoke/reflections: replacements built for the wrong heap size",
-                      "who":  "Codex B",
-                      "note":  "Our P1 works; larpcity did the same on 05 Dec (9c0d435). Codex B finished this P1; it is parked because larpcity has the same fix."
-                  },
-                  {
-                      "id":  "C21",
-                      "lane":  "GPU",
-                      "col":  "Plan",
-                      "badge":  "NEW",
-                      "area":  "Blur",
-                      "title":  "Smeared picture: renders 960x544, FSR stretches to 1080p",
-                      "who":  "Donna",
-                      "note":  "Test Series X profile and upstream LARP_UPSCALER_SCALE / native mode."
-                  },
-                  {
-                      "id":  "C30",
-                      "lane":  "CPU",
-                      "col":  "Plan",
-                      "badge":  "NEW",
-                      "area":  "Hitches",
-                      "title":  "35 s at 1 fps in runSMa3: card memory full (7.5 of 8 GB)",
-                      "who":  "Claude A",
-                      "note":  "Suspected, not proven. Upstream has LARP_KEPT_MIPS_MB and streaming caps to try."
-                  },
-                  {
-                      "id":  "C31",
-                      "lane":  "CPU",
-                      "col":  "Plan",
-                      "area":  "Speed",
-                      "title":  "iceboerg is 2-3 fps faster; find why",
-                      "who":  "Claude A",
-                      "note":  "32.5 vs 28.9-30.4 fps, 1 run."
-                  },
-                  {
-                      "id":  "C40",
-                      "lane":  "PORT",
-                      "col":  "Plan",
-                      "area":  "Compare",
-                      "title":  "Side-by-side: ours vs iceboerg 4.5.1 vs Gimzzy 3.0.0 vs VIvid main",
-                      "who":  "Donna",
-                      "note":  "VIvid main 13.6 fps. Gimzzy needs its zip from you."
-                  },
-                  {
-                      "id":  "C41",
-                      "lane":  "PORT",
-                      "col":  "Plan",
-                      "area":  "Ship",
-                      "title":  "Merge into vivid-cnf main after your OK",
-                      "who":  "You",
-                      "note":  "Nothing merged or pushed yet."
-                  },
-                  {
-                      "id":  "C14",
-                      "lane":  "PORT",
-                      "col":  "Testing",
-                      "area":  "Fork test",
-                      "title":  "Step 2: each fork as-is on the RX 7600",
-                      "who":  "autopilot",
-                      "note":  "ICE2 (iceboerg 4.5.1 as-is): 28.5 min, 31.4 fps, no freeze. VM2 (VIvid main): median 12.8 fps (run 1 was 13.6), no crash; 1% low 0.3 fps, 2 frames over 200 ms, graphics memory peak 6.6 GB. Reported comparison: iceboerg 31-32 fps, our candidate 28-30, VIvid main 13-14. H1D1 (our candidate, 60 min) running; GZ1 then LC1 queued. LC1 is downloaded larpcity v1.2.1 AMD (user OK; hash matches GitHub).",
-                      "badge":  "NEW",
-                      "badgeSince":  "07 Dec 17:46"
-                  }
-              ],
-    "repos":  [
-                  {
-                      "repo":  "larpcity/larp",
-                      "name":  "larpcity",
-                      "role":  "Source",
-                      "why":  "Community fork of the same 05 Dec cnf drop, 506 commits on; two-heap shaders, AMD freeze work, and render scale are candidates to port.",
-                      "branch":  "amd-test",
-                      "watch":  "v1.2.1 AMD",
-                      "cards":  "C10 C11 C20 C21",
-                      "note":  "Current main tip a727d70 (validates detour target protection before modifying slots). v1.2.3-linux.1 is a Linux pre-release. amd-test remains 0b5e87d; iceboerg main remains 52b2746.",
-                      "checked":  "07 Dec"
-                  },
-                  {
-                      "repo":  "iceboerg00/larp-amd",
-                      "name":  "iceboerg",
-                      "role":  "Compare",
-                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2-3 fps faster in one run.",
-                      "watch":  "4.5.1",
-                      "cards":  "C11 C31 C40"
-                  },
-                  {
-                      "name":  "Gimzzy LARP 3.0.0",
-                      "role":  "Compare",
-                      "why":  "Community build released on its own Discord channel; memory caps and stutter work are candidates to compare.",
-                      "cards":  "C13",
-                      "checked":  "07 Dec"
-                  },
-                  {
-                      "repo":  "Awakelol/vivid-board",
-                      "name":  "VIvid Board",
-                      "role":  "Reference",
-                      "why":  "Project board for the VIvid team."
-                  }
-              ],
-    "alerts":  [
-                   {
-                       "time":  "07 Dec 19:25",
-                       "level":  "warn",
-                       "text":  "Claude B is at 100% weekly usage; reset in about 10h 35m."
-                   },
-                   {
-                       "time":  "07 Dec 19:11",
-                       "level":  "warn",
-                       "text":  "Board publish failed again: remote main has commits missing locally, so this update was not published."
-                   },
-                   {
-                       "time":  "07 Dec 16:45",
-                       "level":  "warn",
-                       "text":  "Codex B has been idle since its last Orca activity on 06 Dec while owning C2 in Testing."
-                   }
-               ]
+  "updated": "07 Dec 19:41",
+  "lead": "Donna (Claude C) leads VIvid-8GB with Claude A; Codex B worker; P1 finished and parked because larpcity has the same fix",
+  "agents": [
+    {
+      "name": "Claude A",
+      "group": "lead",
+      "kind": "claude",
+      "role": "Lead",
+      "img": "img/claude-a.png",
+      "accent": "#ff4632",
+      "aliases": [
+        "Claude"
+      ],
+      "doing": "Adding Gimzzy to the fork-change inventory",
+      "on": "C13",
+      "seen": "17:18",
+      "usage": 16,
+      "resets": "2h 10m"
+    },
+    {
+      "name": "Alfred",
+      "group": "lead",
+      "kind": "claude",
+      "role": "Lead",
+      "sub": "Claude B",
+      "img": "img/alfred.png",
+      "accent": "#cdf564",
+      "aliases": [
+        "Claude B"
+      ],
+      "seen": "06:28",
+      "usage": 0
+    },
+    {
+      "name": "Donna",
+      "sub": "Claude C",
+      "group": "lead",
+      "kind": "claude",
+      "role": "Lead",
+      "aliases": [
+        "Claude C"
+      ],
+      "img": "img/donna.png",
+      "accent": "#4100f5",
+      "on": "C14",
+      "doing": "Checking team usage; monitoring H1D1 on C14",
+      "seen": "19:31",
+      "usage": 3,
+      "resets": "3h 50m"
+    },
+    {
+      "name": "Codex A",
+      "group": "worker",
+      "kind": "codex",
+      "role": "Coding worker",
+      "usage": 0,
+      "resets": "reset since",
+      "seen": "11:15"
+    },
+    {
+      "name": "Codex B",
+      "group": "worker",
+      "kind": "codex",
+      "role": "Coding worker",
+      "usage": 0,
+      "resets": "reset since",
+      "seen": "14:12"
+    },
+    {
+      "name": "Codex C",
+      "group": "keeper",
+      "kind": "codex",
+      "role": "Keeps this board up to date",
+      "doing": "Keeps this board up to date",
+      "usage": 25,
+      "resets": "29d 21h",
+      "seen": "19:25"
+    },
+    {
+      "name": "autopilot",
+      "group": "bench",
+      "kind": "bot",
+      "role": "Runs the bench queue by itself",
+      "on": "C14",
+      "doing": "Running step 2; H1D1 in progress",
+      "seen": "19:25"
+    },
+    {
+      "name": "You",
+      "group": "you",
+      "kind": "you",
+      "role": "Final call on plans and merges"
+    }
+  ],
+  "waiting": "",
+  "lanes": {
+    "PORT": "the base, forks, tools and the public repository",
+    "CPU": "speed and memory: waits, streaming, 8 GB",
+    "GPU": "picture, shaders, freezes, ray tracing"
+  },
+  "phases": [
+    {
+      "n": 1,
+      "name": "Make it run",
+      "goal": "cnf draws the world on the RX 7600 with no freeze",
+      "cards": "C1 C2 C3",
+      "state": "done"
+    },
+    {
+      "n": 2,
+      "name": "Catch up",
+      "goal": "take the fixes we need from the community forks (larpcity, iceboerg, Gimzzy) onto our cnf base",
+      "cards": "C10 C11 C12 C14",
+      "state": "now"
+    },
+    {
+      "n": 3,
+      "name": "Clean picture",
+      "goal": "no speckles, sharp image",
+      "cards": "C20 C21",
+      "state": "next"
+    },
+    {
+      "n": 4,
+      "name": "Steady 30",
+      "goal": "30 fps with steady frame times, no 1 fps drops",
+      "cards": "C30 C31",
+      "state": "later"
+    },
+    {
+      "n": 5,
+      "name": "Compare and ship",
+      "goal": "side-by-side vs iceboerg / Gimzzy / VIvid main, then GO to merge",
+      "cards": "C40 C41",
+      "state": "later"
+    }
+  ],
+  "columns": [
+    "Plan",
+    "Design review",
+    "Implementation",
+    "Review after build",
+    "Testing",
+    "Merged",
+    "Seen by you"
+  ],
+  "cards": [
+    {
+      "id": "C1",
+      "lane": "GPU",
+      "col": "Seen by you",
+      "area": "Freeze",
+      "title": "Found the freeze: lighting shader a7cfe758 hangs the card",
+      "who": "Donna + Claude A",
+      "note": "Device removal or silent hang, every run, 5 s to 12 min."
+    },
+    {
+      "id": "C2",
+      "lane": "GPU",
+      "col": "Testing",
+      "area": "Freeze",
+      "title": "Our fix H1 (one heap index per wave) for a7cfe758",
+      "who": "Codex B",
+      "note": "4 of 4 runs, 22-28 min, no freeze, 27.6-30.4 fps. Branch Awakelol/h1default. May be replaced by upstream's AMD fixes (C11)."
+    },
+    {
+      "id": "C3",
+      "lane": "PORT",
+      "col": "Seen by you",
+      "area": "Decision",
+      "title": "GO: cnf is our base",
+      "who": "You",
+      "note": "07 Dec 14:08."
+    },
+    {
+      "id": "C10",
+      "lane": "PORT",
+      "col": "Plan",
+      "badge": "NEW",
+      "area": "Catch up",
+      "title": "Port larpcity's fixes onto our cnf base (two-heap shaders, AMD freeze, render scale)",
+      "who": "Donna",
+      "note": "Fork inventory complete (reading only, no runs): tasks/FORK-INVENTORY-CNF.md covers larpcity amd-test and iceboerg 4.5.1 across 8 areas with a port order. larpcity/larp is a community fork of the same 05 Dec cnf drop; candidate fixes are ported after testing each fork as-is."
+    },
+    {
+      "id": "C13",
+      "lane": "PORT",
+      "col": "Seen by you",
+      "area": "Forks",
+      "title": "Gimzzy 3.0.0 source read",
+      "who": "Donna + Claude A",
+      "note": "Gimzzy 3.0.0 source read: about 63,800 extra lines versus the 05 Dec base. Claude A read-only inventory against cnf source 85b5b41 found 106 changed files, 68 added files or folders, and about 170 new LARP_* switches. No builds or runs. Details: tasks/FORK-INVENTORY-CNF.md."
+    },
+    {
+      "id": "C11",
+      "lane": "GPU",
+      "col": "Plan",
+      "badge": "NEW",
+      "area": "Freeze",
+      "title": "Run larpcity v1.2.1 AMD as-is: does a7cfe758 still freeze there?",
+      "who": "autopilot",
+      "note": "If it holds, H1 is retired; if not, H1 moves on top."
+    },
+    {
+      "id": "C12",
+      "lane": "PORT",
+      "col": "Seen by you",
+      "area": "Forks",
+      "title": "Forks cloned and read",
+      "who": "Donna",
+      "note": "Forks cloned locally and read-only: larpcity/larp and iceboerg00/larp-amd."
+    },
+    {
+      "id": "C20",
+      "lane": "GPU",
+      "col": "Plan",
+      "badge": "MOVED",
+      "area": "Speckles",
+      "title": "Speckled water/smoke/reflections: replacements built for the wrong heap size",
+      "who": "Codex B",
+      "note": "Our P1 works; larpcity did the same on 05 Dec (9c0d435). Codex B finished this P1; it is parked because larpcity has the same fix."
+    },
+    {
+      "id": "C21",
+      "lane": "GPU",
+      "col": "Plan",
+      "badge": "NEW",
+      "area": "Blur",
+      "title": "Smeared picture: renders 960x544, FSR stretches to 1080p",
+      "who": "Donna",
+      "note": "Test Series X profile and upstream LARP_UPSCALER_SCALE / native mode."
+    },
+    {
+      "id": "C30",
+      "lane": "CPU",
+      "col": "Plan",
+      "badge": "NEW",
+      "area": "Hitches",
+      "title": "35 s at 1 fps in runSMa3: card memory full (7.5 of 8 GB)",
+      "who": "Claude A",
+      "note": "Suspected, not proven. Upstream has LARP_KEPT_MIPS_MB and streaming caps to try."
+    },
+    {
+      "id": "C31",
+      "lane": "CPU",
+      "col": "Plan",
+      "area": "Speed",
+      "title": "iceboerg is 2-3 fps faster; find why",
+      "who": "Claude A",
+      "note": "32.5 vs 28.9-30.4 fps, 1 run."
+    },
+    {
+      "id": "C40",
+      "lane": "PORT",
+      "col": "Plan",
+      "area": "Compare",
+      "title": "Side-by-side: ours vs iceboerg 4.5.1 vs Gimzzy 3.0.0 vs VIvid main",
+      "who": "Donna",
+      "note": "VIvid main 13.6 fps. Gimzzy needs its zip from you."
+    },
+    {
+      "id": "C41",
+      "lane": "PORT",
+      "col": "Plan",
+      "area": "Ship",
+      "title": "Merge into vivid-cnf main after your OK",
+      "who": "You",
+      "note": "Nothing merged or pushed yet."
+    },
+    {
+      "id": "C14",
+      "lane": "PORT",
+      "col": "Testing",
+      "area": "Fork test",
+      "title": "Step 2: each fork as-is on the RX 7600",
+      "who": "autopilot",
+      "note": "ICE2 (iceboerg 4.5.1 as-is): 28.5 min, 31.4 fps, no freeze. VM2 (VIvid main): median 12.8 fps (run 1 was 13.6), no crash; 1% low 0.3 fps, 2 frames over 200 ms, graphics memory peak 6.6 GB. Reported comparison: iceboerg 31-32 fps, our candidate 28-30, VIvid main 13-14. H1D1 (our candidate, 60 min) running; GZ1 then LC1 queued. LC1 is downloaded larpcity v1.2.1 AMD (user OK; hash matches GitHub).",
+      "badge": "NEW",
+      "badgeSince": "07 Dec 17:46"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "larpcity/larp",
+      "name": "larpcity",
+      "role": "Source",
+      "why": "Community fork of the same 05 Dec cnf drop, 506 commits on; two-heap shaders, AMD freeze work, and render scale are candidates to port.",
+      "branch": "amd-test",
+      "watch": "v1.2.1 AMD",
+      "cards": "C10 C11 C20 C21",
+      "note": "Current main tip bcbd0f1 (settings: a key still held when the dialog wait times out does not fire). v1.2.3-linux.1 is a Linux pre-release. amd-test remains 0b5e87d; iceboerg main remains 52b2746.",
+      "checked": "07 Dec"
+    },
+    {
+      "repo": "iceboerg00/larp-amd",
+      "name": "iceboerg",
+      "role": "Compare",
+      "why": "Community AMD fork on top of larpcity; learned freeze fix and was about 2-3 fps faster in one run.",
+      "watch": "4.5.1",
+      "cards": "C11 C31 C40"
+    },
+    {
+      "name": "Gimzzy LARP 3.0.0",
+      "role": "Compare",
+      "why": "Community build released on its own Discord channel; memory caps and stutter work are candidates to compare.",
+      "cards": "C13",
+      "checked": "07 Dec"
+    },
+    {
+      "repo": "Awakelol/vivid-board",
+      "name": "VIvid Board",
+      "role": "Reference",
+      "why": "Project board for the VIvid team."
+    }
+  ],
+  "alerts": [
+    {
+      "time": "07 Dec 19:41",
+      "level": "warn",
+      "text": "Claude B is at 100% weekly usage; reset in about 10h 20m."
+    },
+    {
+      "time": "07 Dec 19:25",
+      "level": "warn",
+      "text": "Board publish failed again: remote main has commits missing locally, so this update was not published."
+    },
+    {
+      "time": "07 Dec 16:45",
+      "level": "warn",
+      "text": "Codex B has been idle since its last Orca activity on 06 Dec while owning C2 in Testing."
+    }
+  ]
 }
