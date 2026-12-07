@@ -1,6 +1,6 @@
 {
-  "updated": "08 Dec 02:40",
-  "lead": "Overnight order: batch 3 x2 -> P3c isolation (lasting_pipelines/compiler_crash off) -> batch 1 x2 -> batch 1+3 stack x2 -> sharpness pair. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review and merge; merge only after two runs pass under the standing user OK; nothing is pushed. C: guard stops runs below 4 GB free. Codex C is event-only; Donna will not send manual wakes.",
+  "updated": "08 Dec 03:26",
+  "lead": "Overnight: runP1w2 is an unscored cold warm-up after pipeline blobs were quarantined; then P1a2/P1b, S13a/S13b, and the sharpness pair P1nat/P1sx. Rejudge batch 3 via S13 vs P1 on the same renewed cache; P3c isolation was dropped because P3a stalls came from the cleared AMD driver cache. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review and merge; merge only after two runs pass under standing user OK; nothing is pushed. C: run guard stops below 4 GB; morning ask: whether to junction DxcCache to D:. Codex C is event-only.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,11 +12,10 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Reading the port3all pipeline-stall stacks; owns batch 2 T6/T7",
+      "doing": "Accepted cold-driver-cache diagnosis for P3a; finishing batch 2 T6/T7",
       "on": "C15",
-      "seen": "02:38",
-      "usage": 21,
-      "resets": "11m"
+      "seen": "03:24",
+      "usage": 0
     },
     {
       "name": "Alfred",
@@ -31,7 +30,7 @@
       ],
       "seen": "01:38",
       "usage": 0,
-      "doing": "Queued for batch 4 speed after weekly reset, about 06:15",
+      "doing": "Queued for batch 4 speed after Claude B weekly reset, about 06:15",
       "on": "C17"
     },
     {
@@ -46,10 +45,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C16",
-      "doing": "Reported batch 3 run 1 stalls; coordinating P3b defaults and P3c isolation",
-      "seen": "02:38",
-      "usage": 21,
-      "resets": "1h 51m"
+      "doing": "Reported P3b result; revised cache-controlled comparison plan",
+      "seen": "03:24",
+      "usage": 25,
+      "resets": "1h 5m"
     },
     {
       "name": "Codex A",
@@ -75,16 +74,16 @@
       "doing": "Keeps this board up to date",
       "usage": 51,
       "resets": "29d 18h",
-      "seen": "01:56"
+      "seen": "02:40"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "on": "C16",
-      "doing": "Running runP3b: port3all batch 3 defaults on warm h1d cache",
-      "seen": "02:39"
+      "on": "C10",
+      "doing": "Running runP1w2: unscored cold-cache warm-up after blob quarantine",
+      "seen": "03:25"
     },
     {
       "name": "You",
@@ -93,7 +92,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Bench active: runP3b, port3all batch 3 defaults on warm cache-h1d, 45 min scripted walk, started 02:34. runP3a completed with two long pipeline stalls; P3c isolation with lasting_pipelines and compiler_crash off is queued after P3b.",
+  "waiting": "Bench active: runP1w2, unscored cold warm-up on cnf-port1 with cache-port1 after pipeline blobs were quarantined, started 03:22. Then P1a2/P1b, S13a/S13b, P1nat/P1sx. P3b completed with no stops at 27.7 fps; P3a stalls were traced to the previously cleared AMD driver cache, not batch 3.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -181,7 +180,7 @@
       "area": "Catch up",
       "title": "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
       "who": "autopilot",
-      "note": "Batch 1: runP1w cold warm-up was manually stopped after 114.5 min (not a crash); no freeze. First-hour check: 20.2 min in world, 27.9 fps, 7 slow stretches; all shader MUST-CHECK lines passed. During later user free-roam, system RAM use rose 19.1 -> 37.5 GB and free RAM fell to 0.4 GB while VRAM stayed 7.2-7.5 GB: the ~7 fps was paging. runP1a was invalid and stopped after 8.2 min when C: fell to 4.2 GB; cache cleanup and a 4 GB run guard are in place. Next batch 1 runs are P1a2/P1b after P3a/P3b.",
+      "note": "Batch 1 runP1w was manually stopped after 114.5 min, not a crash; no freeze. Its first-hour check: 20.2 min in world at 27.9 fps, 7 slow stretches; shader checks passed. Later user free-roam spilled host RAM (19.1 -> 37.5 GB, 0.4 GB free) while VRAM stayed flat, causing paging. runP1a was invalid after 8.2 min when C: reached 4.2 GB. Current runP1w2 is an unscored cold warm-up after pipeline blobs were quarantined; started 03:22.",
       "badgeSince": "07 Dec 21:20"
     },
     {
@@ -241,7 +240,7 @@
       "area": "Hitches",
       "title": "35 s at 1 fps in runSMa3: card memory full (7.5 of 8 GB)",
       "who": "Claude A",
-      "note": "runH1D1w: 18 stretches under 10 fps with VRAM at 7.4/8 GB. Batch 1 free-drive separately spilled system RAM from 19 to 37.5 GB, causing about 7 fps through paging; GPU VRAM was flat, so that event was host RAM pressure, not VRAM exhaustion. Batch 3 is being A/B tested on the same drive."
+      "note": "runH1D1w: 18 stretches under 10 fps with VRAM at 7.4/8 GB. runP1w free-roam separately spilled host RAM from 19 to 37.5 GB, causing about 7 fps through paging while VRAM stayed flat. Batch 3 runP3drive was gentler and not proof; warm-cache P3b improved the scripted run to 7 intervals below 10 fps (from 18) and 17.2 GB peak private memory. Compare S13 vs P1 on the same renewed cache."
     },
     {
       "id": "C31",
@@ -301,7 +300,7 @@
       "who": "Claude A",
       "badge": "MOVED",
       "badgeSince": "07 Dec 21:55",
-      "note": "Batch 3 combined on Awakelol/port3all as 16d01ce; Claude A review PASS. runP3drive: gentler 50-min user drive, RAM flat at 18-19 GB and 32-34 fps (encouraging, not proof). runP3a (45 min): no device removal; mean 25.6 fps, 15 intervals below 10 fps (vs 18 on H1D1w), 24 below 20 (vs 36), over200=10 (vs 1), peak private memory 20 GB. Two long no-frame picture stalls of 37-60+ seconds occurred while pipeline workers were busy (none on base). runP3b defaults is active; runP3c isolation with LARP_PORT_OFF=lasting_pipelines,compiler_crash is queued."
+      "note": "Batch 3 combined on Awakelol/port3all as 16d01ce; Claude A review PASS. runP3drive: gentler 50-min drive, RAM flat at 18-19 GB and 32-34 fps (encouraging, not proof). runP3a (45 min) had two long no-frame stalls; Claude A and Donna traced them to the AMD driver cache having been cleared before the run, not batch 3. runP3b on the warmed cache (45 min): no stalls/device removal, 28 min in world at 27.7 fps vs H1D1w 26.9; intervals below 10 fps 7 vs 18, below 20 fps 9 vs 36; peak private memory 17.2 GB. P3c was dropped. Rejudge batch 3 through S13 vs P1 on the same renewed cache."
     },
     {
       "id": "C17",
@@ -334,7 +333,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip 7c24b49; amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs: #2843 (warm cached pipeline startup), #2840 (RT local-shadow setting note), #2839 (heap pass avoids revisiting own slots), #2838 (matching PR patches tool), #2837 (deferred translation/audio offload).",
+      "note": "Current main tip 2502e45; amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs: #2903 (APU conversion at unity pitch), #2891 (pending descriptor work), #2890 (dual-heap deferred lighting shaders), #2886 (batched COM reaper), #2885 (pipeline warm locks and resident lanes).",
       "checked": "08 Dec"
     },
     {
@@ -361,29 +360,29 @@
   ],
   "alerts": [
     {
-      "time": "08 Dec 02:40",
-      "level": "warn",
-      "text": "runP3a (batch 3) had two no-frame stalls lasting 37-60+ seconds while pipeline workers were busy; no device removal. P3c isolation with lasting_pipelines and compiler_crash disabled is queued."
-    },
-    {
-      "time": "08 Dec 01:54",
+      "time": "08 Dec 03:26",
       "level": "info",
-      "text": "C: fell to 4.2 GB during batch 1 driver-cache growth; the run stopped, the 15 GB cache was removed, and a 4 GB run guard was added. C: now has 18.5 GB free; D: has 41 GB after cleanup."
+      "text": "P3a long stalls were attributed by Claude A and Donna to the AMD driver cache cleared before the run, not batch 3. Warm-cache P3b had no stops; P3c was dropped."
     },
     {
-      "time": "08 Dec 02:40",
-      "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 3h 21m."
-    },
-    {
-      "time": "08 Dec 02:40",
-      "level": "warn",
-      "text": "Codex A is out of weekly usage (90%+; reset in about 2d 13h). T1-T5 and cache/FSR fixes are committed; Claude A owns C15 and is finishing T6/T7."
+      "time": "08 Dec 01:47",
+      "level": "info",
+      "text": "C: previously fell to 4.2 GB during driver-cache growth; cache was cleared and a 4 GB run guard added. Driver cache has since been rebuilt; current free space is not reported."
     },
     {
       "time": "08 Dec 01:47",
       "level": "warn",
       "text": "Autopilot queue file still starts with runCITY2 although Donna reports the new order beginning with P3a. runP3a is active; queue was left untouched pending reconciliation."
+    },
+    {
+      "time": "08 Dec 03:26",
+      "level": "warn",
+      "text": "Claude B is at 100% weekly usage; reset in about 2h 35m."
+    },
+    {
+      "time": "08 Dec 03:26",
+      "level": "warn",
+      "text": "Codex A is out of weekly usage (90%+; reset in about 2d 12h). T1-T5 and cache/FSR fixes are committed; Claude A owns C15 and is finishing T6/T7."
     },
     {
       "time": "07 Dec 21:40",
