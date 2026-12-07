@@ -1,5 +1,5 @@
 {
-    "updated":  "07 Dec 17:46",
+    "updated":  "07 Dec 17:55",
     "lead":  "Donna (Claude C) leads VIvid-8GB with Claude A; Codex B worker; P1 finished and parked because larpcity has the same fix",
     "agents":  [
                    {
@@ -12,11 +12,11 @@
                        "aliases":  [
                                        "Claude"
                                    ],
+                       "doing":  "Adding Gimzzy to the fork-change inventory",
                        "on":  "C13",
-                       "doing":  "Fork inventory read-only; no builds or runs",
+                       "seen":  "17:51",
                        "usage":  16,
-                       "resets":  "4h 5m",
-                       "seen":  "17:18"
+                       "resets":  "3h 55m"
                    },
                    {
                        "name":  "Alfred",
@@ -29,8 +29,8 @@
                        "aliases":  [
                                        "Claude B"
                                    ],
-                       "usage":  0,
-                       "seen":  "06:28"
+                       "seen":  "06:28",
+                       "usage":  0
                    },
                    {
                        "name":  "Donna",
@@ -44,10 +44,10 @@
                        "img":  "img/donna.png",
                        "accent":  "#4100f5",
                        "on":  "C14",
-                       "doing":  "Resuming step 2 fork-as-is bench",
-                       "seen":  "17:46",
-                       "usage":  29,
-                       "resets":  "46m"
+                       "doing":  "Coordinating the step 2 bench",
+                       "seen":  "17:51",
+                       "usage":  31,
+                       "resets":  "36m"
                    },
                    {
                        "name":  "Codex A",
@@ -73,9 +73,9 @@
                        "kind":  "codex",
                        "role":  "Keeps this board up to date",
                        "doing":  "Keeps this board up to date",
-                       "usage":  7,
+                       "usage":  8,
                        "resets":  "29d 22h",
-                       "seen":  "17:41"
+                       "seen":  "17:46"
                    },
                    {
                        "name":  "autopilot",
@@ -83,8 +83,8 @@
                        "kind":  "bot",
                        "role":  "Runs the bench queue by itself",
                        "on":  "C14",
-                       "doing":  "Running step 2 fork-as-is tests",
-                       "seen":  "17:46"
+                       "doing":  "Running step 2; ICE2 in progress",
+                       "seen":  "17:47"
                    },
                    {
                        "name":  "You",
@@ -93,7 +93,7 @@
                        "role":  "Final call on plans and merges"
                    }
                ],
-    "waiting":  "Bench running step 2 (forks as-is): iceboerg 4.5.1 (runICE2), VIvid main (runVM2), our candidate (runH1D1), Gimzzy 3.0.0 (runGZ1), about 3.5 h. Waiting on the user: OK to download larpcity v1.2.1 AMD for its as-is run.",
+    "waiting":  "",
     "lanes":  {
                   "PORT":  "the base, forks, tools and the public repository",
                   "CPU":  "speed and memory: waits, streaming, 8 GB",
@@ -275,7 +275,7 @@
                       "area":  "Fork test",
                       "title":  "Step 2: each fork as-is on the RX 7600",
                       "who":  "autopilot",
-                      "note":  "ICE2, VM2, H1D1, GZ1 queued 17:46; larpcity v1.2.1 AMD after download OK",
+                      "note":  "ICE2, VM2, H1D1, GZ1 queued 17:46; larpcity v1.2.1 AMD downloaded with user OK (hash matches GitHub) and queued as runLC1 after runGZ1. Step 2 total about 4.5 h.",
                       "badge":  "NEW",
                       "badgeSince":  "07 Dec 17:46"
                   }
@@ -296,7 +296,7 @@
                       "repo":  "iceboerg00/larp-amd",
                       "name":  "iceboerg",
                       "role":  "Compare",
-                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“3 fps faster in one run.",
+                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ3 fps faster in one run.",
                       "watch":  "4.5.1",
                       "cards":  "C11 C31 C40"
                   },
