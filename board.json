@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 23:10",
+  "updated": "07 Dec 23:16",
   "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge; watcher pauses if C: drops below 5 GB. Morning report to user.",
   "agents": [
     {
@@ -16,7 +16,7 @@
       "on": "C16",
       "seen": "22:19",
       "usage": 4,
-      "resets": "3h 40m"
+      "resets": "3h 33m"
     },
     {
       "name": "Alfred",
@@ -44,10 +44,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C10",
-      "doing": "Confirmed runP1w required shader checks all pass; coordinating batch 1 and batch 3 run order",
-      "seen": "23:01",
-      "usage": 31,
-      "resets": "21m"
+      "doing": "Reported runP1w first-hour progress and updated C10/C11/C15/C17/C30",
+      "seen": "23:16",
+      "usage": 32,
+      "resets": "14m"
     },
     {
       "name": "Codex A",
@@ -56,7 +56,7 @@
       "role": "Coding worker",
       "seen": "19:48",
       "on": "C15",
-      "doing": "T1-T5 done but uncommitted; T6 partly done (56 tests pass); T7 not started; resume after 00:48 reset"
+      "doing": "Five of seven groups done; paused at 5-hour limit until about 00:50"
     },
     {
       "name": "Codex B",
@@ -64,7 +64,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 54,
-      "resets": "1h 54m",
+      "resets": "1h 47m",
       "seen": "20:03"
     },
     {
@@ -75,7 +75,7 @@
       "doing": "Keeps this board up to date",
       "usage": 47,
       "resets": "29d 18h",
-      "seen": "22:56"
+      "seen": "23:10"
     },
     {
       "name": "autopilot",
@@ -83,8 +83,8 @@
       "kind": "bot",
       "role": "Runs the bench queue by itself",
       "on": "C10",
-      "doing": "Running runP1w: batch 1 cold-cache warm-up; required log checks passed",
-      "seen": "23:09"
+      "doing": "Running runP1w: batch 1 cold-cache warm-up; no freeze at about 1 hour",
+      "seen": "23:16"
     },
     {
       "name": "You",
@@ -181,7 +181,7 @@
       "area": "Catch up",
       "title": "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
       "who": "autopilot",
-      "note": "Reviewed PASS by Claude A. runP1w is active (batch 1 cold-cache warm-up, 120 min, unscored except freeze; started 22:15). Donna confirmed all three MUST-CHECK lines: AMD heap_first_lane=true, LARP_NO_LIVE_QUADS on for all pixel programs, views=2097152 with missing_wide_variants=0. Intended order is P1w -> P1a -> P1b, then P3a/P3b before the sharpness pair; autopilot queue still starts runCITY2, so order mismatch remains flagged.",
+      "note": "Reviewed PASS by Claude A. runP1w cold warm-up (120 min, unscored except freeze; started 22:15) at about 1 hour: no freeze, 20.2 min in world at 27.9 fps, 7 stretches below 10 fps. Donna confirmed all MUST-CHECK lines: AMD heap_first_lane=true, LARP_NO_LIVE_QUADS on for all pixel programs, views=2097152 with missing_wide_variants=0. Intended order is P1w -> P1a -> P1b, then P3a/P3b before the sharpness pair; autopilot queue still starts runCITY2, so order mismatch remains flagged.",
       "badgeSince": "07 Dec 21:20"
     },
     {
@@ -196,12 +196,13 @@
     {
       "id": "C11",
       "lane": "GPU",
-      "col": "Plan",
-      "badge": "NEW",
+      "col": "Seen by you",
+      "badge": "MOVED",
       "area": "Freeze",
       "title": "Run larpcity v1.2.1 AMD as-is: does a7cfe758 still freeze there?",
       "who": "autopilot",
-      "note": "If it holds, H1 is retired; if not, H1 moves on top."
+      "note": "larpcity v1.2.1 AMD as-is: full 60 min, no freeze, 27.7 fps in the world. Reported by Donna.",
+      "badgeSince": "07 Dec 23:16"
     },
     {
       "id": "C12",
@@ -240,7 +241,7 @@
       "area": "Hitches",
       "title": "35 s at 1 fps in runSMa3: card memory full (7.5 of 8 GB)",
       "who": "Claude A",
-      "note": "Suspected, not proven. Upstream has LARP_KEPT_MIPS_MB and streaming caps to try."
+      "note": "Warm rerun of our build (runH1D1w): 18 stretches under 10 fps and VRAM peaked at 7.4/8 GB. Claude A localized the slow stretches to the first heavy walk segment at high VRAM, rather than a steady climb. Batch 3 memory part is queued as a clean A/B."
     },
     {
       "id": "C31",
@@ -289,7 +290,7 @@
       "who": "Codex A",
       "badge": "MOVED",
       "badgeSince": "07 Dec 21:20",
-      "note": "First piece tested (the merge-order test requested in batch 1 review); Donna committed it as 4e346b3 on Awakelol/port2. T1-T5 are done but uncommitted; last checks: lint/release clean, 67 tests pass, 87 replacement shaders loaded, none missing. Codex A hit its 5-hour limit mid-T6; T6 is partly done (56 tests pass), T7 not started. Claude A pre-review of T1-T5 found no blockers; SHOULD-FIX in T6/T7: hash translator names only in the cache key (runtime-only LARP_PORT_OFF arms currently trigger ~30-minute cold shader rebuilds), and clear the fsr.rs version_desc clippy warning. Resume after 00:48."
+      "note": "First piece tested (merge-order test); Donna committed it as 4e346b3 on Awakelol/port2. Five of seven groups are done (T1-T5); those changes are uncommitted. Last checks: lint/release clean, 67 tests pass, 87 replacement shaders loaded, none missing. Codex A paused at its 5-hour limit until about 00:50; T6 is partly done (56 tests pass), T7 not started. Claude A pre-review of T1-T5 found no blockers; SHOULD-FIX in T6/T7: hash translator names only in the cache key and clear the fsr.rs version_desc clippy warning."
     },
     {
       "id": "C16",
@@ -307,7 +308,7 @@
       "lane": "CPU",
       "col": "Plan",
       "area": "Port batch 3",
-      "title": "Port batch 3: speed",
+      "title": "Port batch 4: speed",
       "who": "Codex",
       "note": "Grouped with runtime and memory work under the user-selected three-batch plan.",
       "badge": "NEW",
@@ -365,6 +366,11 @@
       "text": "Autopilot queue starts with runCITY2, but Donna?s reported test order places P3a/P3b after P1b. Queue left untouched; lead reconciliation needed."
     },
     {
+      "time": "07 Dec 23:10",
+      "level": "warn",
+      "text": "Board publish failed again: remote main has commits missing locally; this update was committed locally but not published."
+    },
+    {
       "time": "07 Dec 22:55",
       "level": "warn",
       "text": "Board publish failed again: remote main has commits missing locally; this update was committed locally but not published."
@@ -380,14 +386,14 @@
       "text": "Board publish failed again: remote main still has commits missing locally; this update was committed locally but not published."
     },
     {
-      "time": "07 Dec 23:10",
+      "time": "07 Dec 23:16",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 6h 50m."
+      "text": "Claude B is at 100% weekly usage; reset in about 6h 43m."
     },
     {
-      "time": "07 Dec 22:40",
+      "time": "07 Dec 23:16",
       "level": "warn",
-      "text": "Codex A exhausted its 5-hour usage mid-T6; resets at 00:48. Last weekly reading was 94%; current usage is unavailable. T1-T5 are uncommitted, T6 partly done (56 tests pass), and T7 is not started."
+      "text": "Codex A is paused at its 5-hour limit until about 00:50. Five of seven groups (T1-T5) are done but uncommitted; T6 is partly done and T7 not started."
     },
     {
       "time": "07 Dec 21:40",
@@ -406,6 +412,13 @@
     }
   ],
   "moves": [
+    {
+      "time": "07 Dec 23:16",
+      "id": "C11",
+      "from": "Plan",
+      "to": "Seen by you",
+      "who": "Donna"
+    },
     {
       "time": "07 Dec 21:55",
       "id": "C16",
