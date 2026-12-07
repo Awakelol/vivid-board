@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 22:40",
+  "updated": "07 Dec 22:55",
   "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge; watcher pauses if C: drops below 5 GB. Morning report to user.",
   "agents": [
     {
@@ -16,7 +16,7 @@
       "on": "C16",
       "seen": "22:19",
       "usage": 4,
-      "resets": "4h 10m"
+      "resets": "3h 55m"
     },
     {
       "name": "Alfred",
@@ -43,11 +43,11 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "on": "C14",
-      "doing": "Reported H1D1w results; coordinating P1w and batch 3 A/B order",
-      "seen": "22:31",
+      "on": "C10",
+      "doing": "Reported runP1w MUST-CHECK lines all verified; coordinating batch 1 and batch 3 run order",
+      "seen": "22:46",
       "usage": 31,
-      "resets": "51m"
+      "resets": "36m"
     },
     {
       "name": "Codex A",
@@ -64,7 +64,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 54,
-      "resets": "2h 24m",
+      "resets": "2h 9m",
       "seen": "20:03"
     },
     {
@@ -73,9 +73,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 45,
+      "usage": 46,
       "resets": "29d 18h",
-      "seen": "22:26"
+      "seen": "22:40"
     },
     {
       "name": "autopilot",
@@ -83,8 +83,8 @@
       "kind": "bot",
       "role": "Runs the bench queue by itself",
       "on": "C10",
-      "doing": "Running runP1w: batch 1 cold-cache warm-up, unscored except freeze",
-      "seen": "22:40"
+      "doing": "Running runP1w: batch 1 cold-cache warm-up; required log checks passed",
+      "seen": "22:54"
     },
     {
       "name": "You",
@@ -93,7 +93,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Bench active: runP1w, batch 1 cold-cache warm-up (120 min; unscored except freeze), started 22:15. Queue currently begins with runCITY2, while Donna?s 22:18 update places P3a/P3b after P1b; schedule discrepancy flagged for lead reconciliation.",
+  "waiting": "Bench active: runP1w, batch 1 cold-cache warm-up (120 min; unscored except freeze), started 22:15; required shader checks passed. Queue begins runCITY2, while Donna?s reported order places P3a/P3b after P1b; schedule discrepancy remains flagged.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -181,7 +181,7 @@
       "area": "Catch up",
       "title": "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
       "who": "autopilot",
-      "note": "Reviewed PASS by Claude A. Batch 1 runP1w is active (cold-cache warm-up, 120 min, unscored except freeze). Donna?s intended sequence is P1w -> P1a -> P1b, then batch 3 P3a/P3b before the sharpness pair. However, autopilot-queue.txt currently starts with runCITY2; order mismatch flagged for lead reconciliation.",
+      "note": "Reviewed PASS by Claude A. runP1w is active (batch 1 cold-cache warm-up, 120 min, unscored except freeze; started 22:15). Donna confirmed all three MUST-CHECK lines: AMD heap_first_lane=true, LARP_NO_LIVE_QUADS on for all pixel programs, views=2097152 with missing_wide_variants=0. Intended order is P1w -> P1a -> P1b, then P3a/P3b before the sharpness pair; autopilot queue still starts runCITY2, so order mismatch remains flagged.",
       "badgeSince": "07 Dec 21:20"
     },
     {
@@ -333,7 +333,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip ecbd66e; amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs: #2583 (GE-Proton tarballs), #2582 (DirectStorage prefetch), #2581 (batch graphics helper lists), #2580 (RDNA4 f16 narrowing), #2578 (upload heaps ahead).",
+      "note": "Current main tip 5807999 (perf/present execute_own fast path); amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs: #2640 (ended-view descriptor slots), #2639 (opt-in crash reports), #2638 (UTF-8 PR-group report), #2635 (draw state/barrier tracking/TLS caches), #2634 (alias-pool heap migration/eviction).",
       "checked": "07 Dec"
     },
     {
@@ -365,14 +365,19 @@
       "text": "Autopilot queue starts with runCITY2, but Donna?s reported test order places P3a/P3b after P1b. Queue left untouched; lead reconciliation needed."
     },
     {
+      "time": "07 Dec 22:40",
+      "level": "warn",
+      "text": "Board publish failed again: remote main has commits missing locally; this update was committed locally but not published."
+    },
+    {
       "time": "07 Dec 22:26",
       "level": "warn",
       "text": "Board publish failed again: remote main still has commits missing locally; this update was committed locally but not published."
     },
     {
-      "time": "07 Dec 22:40",
+      "time": "07 Dec 22:55",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 7h 20m."
+      "text": "Claude B is at 100% weekly usage; reset in about 7h 5m."
     },
     {
       "time": "07 Dec 22:40",
