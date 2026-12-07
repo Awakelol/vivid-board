@@ -1,5 +1,5 @@
 {
-    "updated":  "07 Dec 17:41",
+    "updated":  "07 Dec 17:46",
     "lead":  "Donna (Claude C) leads VIvid-8GB with Claude A; Codex B worker; P1 finished and parked because larpcity has the same fix",
     "agents":  [
                    {
@@ -15,7 +15,7 @@
                        "on":  "C13",
                        "doing":  "Fork inventory read-only; no builds or runs",
                        "usage":  16,
-                       "resets":  "4h 10m",
+                       "resets":  "4h 5m",
                        "seen":  "17:18"
                    },
                    {
@@ -43,11 +43,11 @@
                                    ],
                        "img":  "img/donna.png",
                        "accent":  "#4100f5",
-                       "usage":  26,
-                       "resets":  "51m",
-                       "on":  "C10",
-                       "doing":  "Correcting a broad folder-size scan",
-                       "seen":  "17:37"
+                       "on":  "C14",
+                       "doing":  "Resuming step 2 fork-as-is bench",
+                       "seen":  "17:46",
+                       "usage":  29,
+                       "resets":  "46m"
                    },
                    {
                        "name":  "Codex A",
@@ -73,19 +73,18 @@
                        "kind":  "codex",
                        "role":  "Keeps this board up to date",
                        "doing":  "Keeps this board up to date",
-                       "usage":  6,
-                       "resets":  "29d 23h",
-                       "seen":  "17:27"
+                       "usage":  7,
+                       "resets":  "29d 22h",
+                       "seen":  "17:41"
                    },
                    {
                        "name":  "autopilot",
                        "group":  "bench",
                        "kind":  "bot",
                        "role":  "Runs the bench queue by itself",
-                       "status":  "paused",
-                       "on":  "C11",
-                       "doing":  "Bench paused on your order",
-                       "seen":  "14:23"
+                       "on":  "C14",
+                       "doing":  "Running step 2 fork-as-is tests",
+                       "seen":  "17:46"
                    },
                    {
                        "name":  "You",
@@ -94,7 +93,7 @@
                        "role":  "Final call on plans and merges"
                    }
                ],
-    "waiting":  "Bench paused by order since 15:00; no runs until the user says continue. Plan: stay on cnf and port the forks improvements by default after testing each fork as-is.",
+    "waiting":  "Bench running step 2 (forks as-is): iceboerg 4.5.1 (runICE2), VIvid main (runVM2), our candidate (runH1D1), Gimzzy 3.0.0 (runGZ1), about 3.5 h. Waiting on the user: OK to download larpcity v1.2.1 AMD for its as-is run.",
     "lanes":  {
                   "PORT":  "the base, forks, tools and the public repository",
                   "CPU":  "speed and memory: waits, streaming, 8 GB",
@@ -112,7 +111,7 @@
                        "n":  2,
                        "name":  "Catch up",
                        "goal":  "take the fixes we need from the community forks (larpcity, iceboerg, Gimzzy) onto our cnf base",
-                       "cards":  "C10 C11 C12",
+                       "cards":  "C10 C11 C12 C14",
                        "state":  "now"
                    },
                    {
@@ -268,6 +267,17 @@
                       "title":  "Merge into vivid-cnf main after your OK",
                       "who":  "You",
                       "note":  "Nothing merged or pushed yet."
+                  },
+                  {
+                      "id":  "C14",
+                      "lane":  "PORT",
+                      "col":  "Testing",
+                      "area":  "Fork test",
+                      "title":  "Step 2: each fork as-is on the RX 7600",
+                      "who":  "autopilot",
+                      "note":  "ICE2, VM2, H1D1, GZ1 queued 17:46; larpcity v1.2.1 AMD after download OK",
+                      "badge":  "NEW",
+                      "badgeSince":  "07 Dec 17:46"
                   }
               ],
     "repos":  [
@@ -286,7 +296,7 @@
                       "repo":  "iceboerg00/larp-amd",
                       "name":  "iceboerg",
                       "role":  "Compare",
-                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ3 fps faster in one run.",
+                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“3 fps faster in one run.",
                       "watch":  "4.5.1",
                       "cards":  "C11 C31 C40"
                   },
