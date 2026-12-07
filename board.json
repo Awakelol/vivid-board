@@ -1,67 +1,114 @@
 {
- "updated": "29 Nov 07:35",
- "lead": "Claude A (bench, GPU + PORT) with Claude B (CPU + S lanes)",
- "waiting": "run129 (boat drive, 9 min, our build); klbf v26.11.6 merge has conflicts in 7 files (Claude A resolves); Codex B on M11/M12; S5 audio waits for the merge",
+ "updated": "07 Dec 15:05",
+ "lead": "Donna (Claude C) with Claude A; Codex B worker",
+ "agents": [
+  {
+   "name": "Claude A",
+   "group": "lead",
+   "kind": "claude",
+   "role": "Lead",
+   "img": "img/claude-a.png",
+   "accent": "#ff4632",
+   "aliases": [
+    "Claude"
+   ]
+  },
+  {
+   "name": "Alfred",
+   "group": "lead",
+   "kind": "claude",
+   "role": "Lead",
+   "sub": "Claude B",
+   "img": "img/alfred.png",
+   "accent": "#cdf564",
+   "aliases": [
+    "Claude B"
+   ]
+  },
+  {
+   "name": "Donna",
+   "sub": "Claude C",
+   "group": "lead",
+   "kind": "claude",
+   "role": "Lead",
+   "aliases": [
+    "Claude C"
+   ],
+   "img": "img/donna.png",
+   "accent": "#4100f5"
+  },
+  {
+   "name": "Codex A",
+   "group": "worker",
+   "kind": "codex",
+   "role": "Coding worker"
+  },
+  {
+   "name": "Codex B",
+   "group": "worker",
+   "kind": "codex",
+   "role": "Coding worker"
+  },
+  {
+   "name": "Codex C",
+   "group": "keeper",
+   "kind": "codex",
+   "role": "Keeps this board up to date",
+   "doing": "Keeps this board up to date"
+  },
+  {
+   "name": "autopilot",
+   "group": "bench",
+   "kind": "bot",
+   "role": "Runs the bench queue by itself"
+  },
+  {
+   "name": "You",
+   "group": "you",
+   "kind": "you",
+   "role": "Final call on plans and merges"
+  }
+ ],
+ "waiting": "YOU: the plan (stay on cnf, port the forks' fixes). Bench paused on your order; no runs until you say continue.",
  "lanes": {
-  "PORT": "tools, measurement, the base and the public repository",
-  "CPU": "speed and memory: copies, waits, streaming, 8 GB",
-  "GPU": "picture, shaders, pipelines, ray tracing"
+  "PORT": "the base, forks, tools and the public repository",
+  "CPU": "speed and memory: waits, streaming, 8 GB",
+  "GPU": "picture, shaders, freezes, ray tracing"
  },
  "phases": [
   {
    "n": 1,
-   "name": "Base",
-   "goal": "klbf v26.11.5 with VIvid's pieces, one warm baseline",
-   "cards": "T1 T2 T3",
+   "name": "Make it run",
+   "goal": "cnf draws the world on the RX 7600 with no freeze",
+   "cards": "C1 C2 C3",
    "state": "done"
   },
   {
    "n": 2,
-   "name": "Know the frame",
-   "goal": "every run says where its time and memory go",
-   "cards": "T4 T5 S2",
+   "name": "Catch up",
+   "goal": "take the fixes we need from the community forks (larpcity, iceboerg, Gimzzy) onto our cnf base",
+   "cards": "C10 C11 C12",
    "state": "now"
   },
   {
    "n": 3,
-   "name": "Fit and stream",
-   "goal": "no stand-in people, cutscenes play, under 8 GB",
-   "cards": "M2 M3 M4 P1",
+   "name": "Clean picture",
+   "goal": "no speckles, sharp image",
+   "cards": "C20 C21",
    "state": "next"
   },
   {
    "n": 4,
-   "name": "Speed",
-   "goal": "30 fps in the prison at 1080p",
-   "cards": "M1 S1 M5 M6",
+   "name": "Steady 30",
+   "goal": "30 fps with steady frame times, no 1 fps drops",
+   "cards": "C30 C31",
    "state": "later"
   },
   {
    "n": 5,
-   "name": "Picture",
-   "goal": "matches the console recording scene by scene",
-   "cards": "P2 to P11",
-   "state": "later"
-  },
-  {
-   "n": 6,
-   "state": "later",
-   "name": "Open world",
-   "goal": "the boat and the open map: water physics, foliage, long view distance. Starts once the prison loads properly (memory, shaders, bounce light)",
-   "cards": "W1 W2 W3"
-  },
-  {
-   "n": 7,
-   "name": "Extras",
-   "goal": "ray tracing and frame generation on the RX 7600",
-   "cards": "P12 P13",
-   "state": "later"
-  },
-  {
-   "n": 8,
-   "name": "Public",
-   "goal": "VIvid-RDNA on GitHub, GPL-3.0, credits, no game files",
-   "cards": "T8",
+   "name": "Compare and ship",
+   "goal": "side-by-side vs iceboerg / Gimzzy / VIvid main, then GO to merge",
+   "cards": "C40 C41",
    "state": "later"
   }
  ],
@@ -76,532 +123,126 @@
  ],
  "cards": [
   {
-   "id": "T1",
-   "lane": "PORT",
-   "col": "Merged",
-   "badge": "MOVED",
-   "area": "The base",
-   "title": "klbf v26.11.5 built the way its release is (diag profile), Agility SDK beside it",
-   "who": "Claude B",
-   "note": "built in 1 m 38 s; mimalloc crates fetched with your OK (493 KiB, checksums match) | 05:10 main = VIvid on klbf v26.11.5."
+   "id": "C1",
+   "lane": "GPU",
+   "col": "Seen by you",
+   "area": "Freeze",
+   "title": "Found the freeze: lighting shader a7cfe758 hangs the card",
+   "who": "Donna + Claude A",
+   "note": "Device removal or silent hang, every run, 5 s to 12 min."
   },
   {
-   "id": "T10",
-   "lane": "PORT",
-   "col": "Merged",
-   "badge": "MOVED",
-   "area": "The base",
-   "title": "v26.11.5 baseline: run109 (cache from 26.11.3, may be partly cold), run110 warm repeat",
-   "who": "autopilot",
-   "note": "run110 warm: 8.4 fps (run108 on 26.11.3: 7.4), RAM 22.0 GB (24.3), card 6.9 GB. Frame 119 ms = 73 preparing + 17 card + 32 copy-back: the processor side is the wall (M1, S1). run109 was fully cold."
-  },
-  {
-   "id": "T2",
-   "lane": "PORT",
-   "col": "Merged",
-   "badge": "MOVED",
-   "area": "The base",
-   "title": "Carry VIvid onto klbf: the small panel, the name, the runner pressing keys; the walls fix only if klbf still refuses those pipelines",
+   "id": "C2",
+   "lane": "GPU",
+   "col": "Testing",
+   "area": "Freeze",
+   "title": "Our fix H1 (one heap index per wave) for a7cfe758",
    "who": "Codex B",
-   "note": "Merged; main is now VIvid on klbf (user 05:10). Old mavis main kept as branch rx7600-mavis + tag rx7600-mavis-final. Build + tests after the measuring runs."
+   "note": "4 of 4 runs, 22-28 min, no freeze, 27.6-30.4 fps. Branch Awakelol/h1default. May be replaced by upstream's AMD fixes (C11)."
   },
   {
-   "id": "T3",
+   "id": "C3",
    "lane": "PORT",
    "col": "Seen by you",
-   "badge": "MOVED",
-   "area": "First checks",
-   "title": "klbf's own switches, one per run against the v26.11.5 baseline: eyes fix, 8 GB safe, emergency reclaim, sampler order, no-block pipelines",
+   "area": "Decision",
+   "title": "GO: cnf is our base",
+   "who": "You",
+   "note": "07 Dec 14:08."
+  },
+  {
+   "id": "C10",
+   "lane": "PORT",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Catch up",
+   "title": "Port larpcity's fixes onto our cnf base (two-heap shaders, AMD freeze, render scale)",
+   "who": "Donna",
+   "note": "larpcity/larp is a community fork of the same 05 Dec cnf drop, 506 commits on. We copy what we need (GPL-3.0, with credit)."
+  },
+  {
+   "id": "C13",
+   "lane": "PORT",
+   "col": "Seen by you",
+   "area": "Forks",
+   "title": "Gimzzy 3.0.0 source read",
+   "who": "Donna",
+   "note": "Same 05 Dec base as ours, +63,800 lines of its own, not following upstream. Ideas to borrow: VRAM caps (LARP_KEPT_CAP_MB), memory lines. Not run yet."
+  },
+  {
+   "id": "C11",
+   "lane": "GPU",
+   "col": "Plan",
+   "badge": "NEW",
+   "area": "Freeze",
+   "title": "Run larpcity v1.2.1 AMD as-is: does a7cfe758 still freeze there?",
    "who": "autopilot",
-   "note": "runs 112-114: 8 GB safe 8.6, emergency reclaim 8.4, no-block pipelines 8.6 fps vs 8.4 base: all noise, no picture change. Eyes fix repeat = run120 (run111 skewed)."
+   "note": "If it holds, H1 is retired; if not, H1 moves on top."
   },
   {
-   "id": "T4",
-   "lane": "PORT",
-   "col": "Plan",
-   "area": "Tools",
-   "title": "One end-of-run report: build, warmth (cache hits and misses), fps curve, card memory, textures waiting, dropped draws, early shots, clips",
-   "who": "Codex",
-   "note": "today these are spread over five files"
-  },
-  {
-   "id": "T5",
-   "lane": "PORT",
-   "col": "Plan",
-   "area": "Tools",
-   "title": "Console match: each run's shots set beside the same scene from your recording, automatically",
-   "who": "Codex",
-   "note": "reference\\console-prologue, 132 frames"
-  },
-  {
-   "id": "T6",
-   "lane": "PORT",
-   "col": "Merged",
-   "area": "Tools",
-   "title": "Pre-flight before every batch: build, resolution, cache warmth, keys, ray-tracing mode",
-   "who": "Claude B",
-   "note": "after the 4K slip on run103"
-  },
-  {
-   "id": "T7",
+   "id": "C12",
    "lane": "PORT",
    "col": "Seen by you",
-   "area": "Tools",
-   "title": "The autopilot window: you drive, pause, hold a run open, end it, save a clip",
-   "who": "Claude B",
-   "note": "desktop shortcut VIvid autopilot"
+   "area": "Forks",
+   "title": "Forks cloned and read",
+   "who": "Donna",
+   "note": "larpcity/larp (19 MB) and iceboerg00/larp-amd (9 MB), both GPL-3.0, in XboxGameTest\forks."
   },
   {
-   "id": "T8",
-   "lane": "PORT",
+   "id": "C20",
+   "lane": "GPU",
    "col": "Plan",
-   "area": "Public repository",
-   "title": "Rename to VIvid-RDNA, fresh start, README like ALFRED's, GPL-3.0 as klbf requires, credits, bring your own dump",
-   "who": "Claude",
-   "note": "when the build is good; you approve the push"
-  },
-  {
-   "id": "T9",
-   "lane": "PORT",
-   "col": "Merged",
    "badge": "MOVED",
-   "area": "The base",
-   "title": "Bake-off decided: klbf over VIctory-NVIDIA (memory, 0.9 fps) and DexNom (full ray tracing 0.3 fps)",
-   "who": "you + Claude B",
-   "note": "runs 104 to 108"
+   "area": "Speckles",
+   "title": "Speckled water/smoke/reflections: replacements built for the wrong heap size",
+   "who": "Codex B",
+   "note": "Our P1 works; larpcity did the same on 05 Dec (9c0d435). We take whichever ports cleaner."
   },
   {
-   "id": "M1",
-   "lane": "CPU",
-   "col": "Testing",
-   "badge": "MOVED",
-   "area": "Native memory",
-   "title": "Copy back only what the processor actually reads, not every page the card writes",
-   "who": "Claude B",
-   "note": "Design note tasks/M1-copy-back-design.md (B, 07:24): the relay is already on for RDNA 3, so the 32 ms is mostly frames waiting at settle points for ~40 MB/frame of landings. Step 1 measure the split (Codex B m1a-copyback), step 2 lazy landing behind VICTORY_LAZY_LAND=1. | 07:45 M1a (35684ae2) adds the copy-back split line; runner _builds\u000bivid-m1a; one prison + one boat measuring run requested."
-  },
-  {
-   "id": "M2",
-   "lane": "CPU",
-   "col": "Plan",
-   "badge": "NEW",
-   "area": "Streaming",
-   "title": "16 GB of textures still waiting in run108 (42,772): load what is on screen and in the cutscene first",
-   "who": "Codex",
-   "note": " | Open world shows it worst: run129 montage untextured low-poly."
-  },
-  {
-   "id": "M3",
-   "lane": "CPU",
-   "col": "Plan",
-   "badge": "NEW",
-   "area": "Streaming",
-   "title": "Stand-in people with blocky, faceless heads, and a cutscene on an empty sky: their models and world arrive too late",
-   "who": "Codex",
-   "note": "your clips 00:46 and 00:47"
-  },
-  {
-   "id": "M4",
-   "lane": "CPU",
-   "col": "Plan",
-   "area": "8 GB",
-   "title": "Budget rule: evict cold textures first and never send hot buffers over PCIe",
-   "who": "Codex",
-   "note": "run105: that move cost 1,000 ms a frame"
-  },
-  {
-   "id": "M5",
-   "lane": "CPU",
-   "col": "Plan",
-   "area": "Memory",
-   "title": "Rearrange console textures on the card, not the processor, to cut the 22 GB of RAM",
-   "who": "Codex",
-   "note": ""
-  },
-  {
-   "id": "M6",
-   "lane": "CPU",
-   "col": "Design review",
-   "area": "Native memory",
-   "title": "64 KiB tiles in card memory, so aliased console memory is stored once",
-   "who": "Claude B",
-   "note": "after M1"
-  },
-  {
-   "id": "S1",
-   "lane": "CPU",
-   "col": "Design review",
-   "area": "Frame time",
-   "title": "Processor and card working at the same time, instead of waiting after each submission",
-   "who": "Claude B",
-   "note": "only safe after M1"
-  },
-  {
-   "id": "S2",
-   "lane": "CPU",
-   "col": "Plan",
-   "area": "Frame time",
-   "title": "Where a 150 to 250 ms frame goes on klbf: preparing, the card, and waiting",
-   "who": "Codex",
-   "note": "run110: 73 ms preparing, 17 ms on the card, 32 ms copy-back of a 119 ms frame"
-  },
-  {
-   "id": "S3",
-   "lane": "CPU",
-   "col": "Plan",
-   "area": "Frame time",
-   "title": "mimalloc build against the default, same scene, warm",
-   "who": "autopilot",
-   "note": ""
-  },
-  {
-   "id": "M7",
-   "lane": "CPU",
-   "col": "Testing",
-   "badge": "MOVED",
-   "area": "8 GB",
-   "title": "Learn from ruff-lab: playable on 8 GB VRAM and 16 GB RAM (RX 6600 XT). Its fixes: a 3 GB render-target reserve that left 2.5 GB for textures, staging copies in RAM, RT passes removed. What quality did it give up?",
-   "who": "Codex",
-   "note": "REPORT-M7 done. First port test run121: target reserve 1536 MiB -> card 7.5 GB (+0.7 GB used for textures), 9.9 fps. run124 = with eyes fix."
-  },
-  {
-   "id": "P1",
-   "lane": "GPU",
-   "col": "Merged",
-   "badge": "MOVED",
-   "area": "Pipelines",
-   "title": "300 to 1,125 draws a frame dropped with no pipeline being built; 29 creations at slot 0x218 not implemented",
-   "who": "Codex A",
-   "note": "Codex A eb3e7c79: the dropped draws are almost all the ray-tracing builder klbf switches off on purpose (128 of 129 samples). New per-reason counter (diagnostics only). Lead moved to P18. | drop counter merged into vivid-main (aa7a4748)."
-  },
-  {
-   "id": "P18",
-   "lane": "GPU",
-   "col": "Testing",
-   "badge": "MOVED",
-   "area": "Pipelines",
-   "title": "Precompiled pipelines: the title goes without 16 graphics (0x1c8, not ported in klbf) and 13 compute (0x218, off by default). Our walls fix made 0x1c8 work on mavis.",
-   "who": "Codex B (0x1c8) + autopilot (0x218)",
-   "note": "0x1c8 runs 118/119: 8.9 fps (vs 8.4 base), same look, but a black face with glowing eyes in the social room in run119. run123 = P18 + eyes fix."
-  },
-  {
-   "id": "P2",
+   "id": "C21",
    "lane": "GPU",
    "col": "Plan",
    "badge": "NEW",
-   "area": "Picture faults",
-   "title": "Dark chunks floating in the sky outdoors",
-   "who": "Codex",
-   "note": "run108 clip; check v26.11.5's raw-view fix first"
+   "area": "Blur",
+   "title": "Smeared picture: renders 960x544, FSR stretches to 1080p",
+   "who": "Donna",
+   "note": "Test Series X profile and upstream LARP_UPSCALER_SCALE / native mode."
   },
   {
-   "id": "P3",
-   "lane": "GPU",
-   "col": "Plan",
-   "badge": "NEW",
-   "area": "Picture faults",
-   "title": "Two pale spheres hang under the corridor ceiling",
-   "who": "Codex",
-   "note": "run108 burst-004121"
-  },
-  {
-   "id": "P4",
-   "lane": "GPU",
-   "col": "Plan",
-   "badge": "NEW",
-   "area": "Picture faults",
-   "title": "Blown-out lights in the store and white-outs in cutscene fades",
-   "who": "Codex",
-   "note": "run108"
-  },
-  {
-   "id": "P5",
-   "lane": "GPU",
-   "col": "Plan",
-   "area": "Lighting",
-   "title": "Rooms a touch darker than the console, the window glows orange, hair reads grey",
-   "who": "Codex",
-   "note": "reference\\compare-console-klbf106-klbf108.png"
-  },
-  {
-   "id": "P6",
-   "lane": "GPU",
-   "col": "Review after build",
-   "area": "Lighting",
-   "title": "A guard's eyes glow in shadow: try klbf's eyes fix, then the root cause",
-   "who": "autopilot",
-   "note": "run120: KLBF_EYES_FIX=1 fixes the glowing eyes (social room: normal in run120, glowing in run121/run119). Candidate default; run124 = combo.",
-   "badge": "MOVED"
-  },
-  {
-   "id": "P7",
-   "lane": "GPU",
-   "col": "Plan",
-   "area": "Reflections",
-   "title": "Glasses and glass reflect more than they should",
-   "who": "Codex",
-   "note": "run106, your note"
-  },
-  {
-   "id": "P8",
-   "lane": "GPU",
-   "col": "Plan",
-   "area": "Reflections",
-   "title": "White blotchy patches on floors the console shows matte",
-   "who": "Codex",
-   "note": "run106 clip"
-  },
-  {
-   "id": "P9",
-   "lane": "GPU",
-   "col": "Plan",
-   "area": "Lighting",
-   "title": "Lighting that flips for single frames",
-   "who": "Codex",
-   "note": "run106 clip, also in ALFRED's known faults"
-  },
-  {
-   "id": "P10",
-   "lane": "GPU",
-   "col": "Plan",
-   "area": "Sharpness",
-   "title": "Soft picture: a missing sharpening pass, or the temporal filter smearing at 6 fps",
-   "who": "Codex",
-   "note": "full 1080p, no upscaling, so not resolution"
-  },
-  {
-   "id": "P11",
-   "lane": "GPU",
-   "col": "Plan",
-   "area": "Picture faults",
-   "title": "Characters turn see-through for half a second (ghosting): re-check on klbf",
-   "who": "Codex",
-   "note": "seen on mavis"
-  },
-  {
-   "id": "P12",
-   "lane": "GPU",
-   "col": "Plan",
-   "area": "Ray tracing",
-   "title": "Ray tracing on AMD after M1: the full builder was closest to the console but ran at 4.2 fps",
-   "who": "Claude B",
-   "note": "Codex A runs 73/74, DexNom run107"
-  },
-  {
-   "id": "P13",
-   "lane": "GPU",
-   "col": "Plan",
-   "area": "Frame generation",
-   "title": "FSR 3.1 frame generation on the RX 7600 (klbf's FG3), once a real 30 fps holds",
-   "who": "Codex",
-   "note": "the console uses frame generation too"
-  },
-  {
-   "id": "P14",
-   "lane": "GPU",
-   "col": "Testing",
-   "badge": "MOVED",
-   "area": "Cutscenes",
-   "title": "Cutscenes stop and show the character waiting: speed, late scenes or never-made pipelines?",
-   "who": "you + Claude B",
-   "note": "clips matched to the log; leads M3 and P1 | 04:50 fresh-save playthrough (user): intro fine, then the montage/b-roll shots fall back to low-poly models and cut to the character standing still until the cutscene catches up. The prologue-to-Chapter-1 transition starts late, replays the arrest cutscene, then Chapter 1, again low-poly. Points at late streaming (M2/M3) more than speed."
-  },
-  {
-   "id": "P15",
-   "lane": "GPU",
-   "col": "Seen by you",
-   "area": "Picture",
-   "title": "Faces animate, eyes and indoor light work, depth of field changes in conversations (klbf)",
-   "who": "you",
-   "note": "runs 106 and 108"
-  },
-  {
-   "id": "P16",
-   "lane": "GPU",
-   "col": "Seen by you",
-   "area": "Picture",
-   "title": "The full 1080p scene is sharper than 1080p upscaled to 1440p",
-   "who": "you",
-   "note": "adopted for every run"
-  },
-  {
-   "id": "P17",
-   "lane": "GPU",
-   "col": "Merged",
-   "area": "Pipelines",
-   "title": "Walls: 423 pipelines made, none refused (old base rx7600)",
-   "who": "Codex",
-   "note": "carry only if klbf needs it (T2)"
-  },
-  {
-   "id": "P19",
-   "lane": "GPU",
-   "col": "Plan",
-   "badge": "NEW",
-   "area": "Lighting",
-   "title": "Shadows crushed to black indoors: the console fills rooms with soft bounce light (dorm, cell block). Missing indirect light / GI, maybe the RT pass.",
-   "who": "Claude B + Codex",
-   "note": "user 03:15 + compare-console-klbf106-klbf108.png. rt-8gb (Codex, 23:00): full BVH builder came closest to the console in the dorm but 4.2 fps. Next: find which pass gives the console its bounce light (probe GI, RT GI or AO) and whether klbf skips or zeroes it."
-  },
-  {
-   "id": "W1",
-   "lane": "PORT",
-   "col": "Implementation",
-   "badge": "MOVED",
-   "area": "Open world",
-   "title": "A second test scene: your save on the boat, a fixed scripted route, same 10/20/30 s shots. The prison stays the check that nothing broke.",
-   "who": "you (save) + Claude B",
-   "note": "Boat save + autopilot SAVE=boat. Boat runs = idle, 8 min (title Enters only, scripts/boat-keys.txt). They measure loading."
-  },
-  {
-   "id": "W2",
+   "id": "C30",
    "lane": "CPU",
    "col": "Plan",
    "badge": "NEW",
-   "area": "Water",
-   "title": "Water and boat physics read the card's textures back on the processor: late or skipped copy-back means a boat that floats wrong",
-   "who": "Codex",
-   "note": "M7: ruff-lab says its ocean/boat physics depends on timely texture readback (texback.rs). Same copy-back path as M1. | 05:00 first look (user drove the boat): waves, sun glints, hull foam render; wake behind the boat short/faint. | 06:15 run129 (driving, our build): wake + foam right; user: physics works. Not the problem."
-  },
-  {
-   "id": "W3",
-   "lane": "GPU",
-   "col": "Plan",
-   "badge": "NEW",
-   "area": "Foliage",
-   "title": "Foliage: thousands of alpha-tested draws, wind, far trees. Expect more texture streaming and dropped draws than indoors",
-   "who": "Codex",
-   "note": "depends on M2 (streaming) and P18 (pipelines)"
-  },
-  {
-   "id": "T9b",
-   "lane": "PORT",
-   "col": "Plan",
-   "badge": "NEW",
-   "area": "Launcher",
-   "title": "Start VIvid from your launcher: its Custom Runner clones a git repo and builds it (cargo release). Point it at our main, and make the best settings (eyes fix, target reserve) code defaults so the launcher gets them too",
-   "who": "Claude + you (launcher setting)",
-   "note": "user OK 05:15. Launcher config lives in AppData (you set it in the launcher UI)."
-  },
-  {
-   "id": "S4",
-   "lane": "GPU",
-   "col": "Seen by you",
-   "badge": "MOVED",
-   "area": "8 GB",
-   "title": "Series S profile (1280x720 inside) instead of Series X 1080p: an RTX 4060 8 GB owner got +13% and much less card memory. Test on the prison and the boat, and judge the picture",
-   "who": "autopilot",
-   "note": "Verdict (B, 09:25): Series S = +7% fps (run132 8.9 vs clean X run133b 8.3), -2.5 GB RAM, same card memory, but softer picture, eyes glow again despite the eyes fix, more floor speckles. Series X stays the default."
-  },
-  {
-   "id": "M8",
-   "lane": "CPU",
-   "col": "Plan",
-   "badge": "NEW",
-   "area": "Waits",
-   "title": "Remove the once-per-frame wait for the whole card: VICTORY_PLACED_ORDER=1 (in our code) + PLACED_FILL_CARD (not in klbf). The 4060 report: 15 to 17.6 real fps",
-   "who": "autopilot, then Codex",
-   "note": "also VICTORY_CARD_BUFFERS_MIN_KB=64 and VICTORY_CARD_AWAKE=0 exist in our code: one run each"
-  },
-  {
-   "id": "M9",
-   "lane": "CPU",
-   "col": "Plan",
-   "badge": "NEW",
-   "area": "Cutscenes",
-   "title": "Game time follows the real clock down to 8 fps (VICTORY_SIM_MIN_FPS, not in klbf): no slow motion. May help cutscenes falling behind their audio (P14)",
-   "who": "Codex",
-   "note": "port from VIctory-NVIDIA"
-  },
-  {
-   "id": "T10b",
-   "lane": "PORT",
-   "col": "Implementation",
-   "badge": "MOVED",
-   "area": "The base",
-   "title": "klbf v26.11.6 is out (34 commits): mostly launcher, NVIDIA DLSS and auto input; for us a fix that makes title threads wait out a memory remap again, and the removal of a 28 Nov change that cost frame rate. Merge v26.11.6 into main after main builds clean",
+   "area": "Hitches",
+   "title": "35 s at 1 fps in runSMa3: card memory full (7.5 of 8 GB)",
    "who": "Claude A",
-   "note": "05:56 automatic merge stopped on conflicts in 7 files (CHANGELOG, descriptor/host.rs, host.rs, indirect.rs, lib.rs, shader_cache.rs, play.ps1); main unchanged. Resolve by hand."
+   "note": "Suspected, not proven. Upstream has LARP_KEPT_MIPS_MB and streaming caps to try."
   },
   {
-   "id": "M10",
-   "lane": "CPU",
-   "col": "Seen by you",
-   "badge": "MOVED",
-   "area": "16 GB / 8 GB",
-   "title": "ruff-lab waves 10-13 since M7 (f9e00b4b to 92c5eb20): 16 GB shared-RAM diet, staging deadlock fix, AMD-safe 16 MiB root window, LOD/cull overrides, pool thrash fix. Update REPORT-M7",
-   "who": "Codex A",
-   "note": "REPORT-M10 (Codex A 65dfe954). Correctness first: XMem page IDs (-> M12), OOM lock re-entry, submission ordering. Top lever still texture admission + short mips (-> M11)."
-  },
-  {
-   "id": "S5",
-   "lane": "PORT",
-   "col": "Review after build",
-   "badge": "MOVED",
-   "area": "Audio",
-   "title": "Cool_fox: audio DSP now computes mono convolutions, so TVs, phone calls and reverb are heard. Port candidate",
-   "who": "Codex A",
-   "note": "Codex A 60486f0e (s5-audio): klbf already had the convolver, off; now on by default (VICTORY_DSP_CONVOLVE=0 = off). Build ok, tests = main (10 known failures). Merge after the v26.11.6 merge; you listen in a run."
-  },
-  {
-   "id": "M11",
-   "lane": "CPU",
-   "col": "Testing",
-   "badge": "MOVED",
-   "area": "Streaming",
-   "title": "Textures waiting on 8 GB: admit a smaller copy (top mips dropped) when the full one has no room, swap in the full one later (ruff-lab short-room mips)",
-   "who": "Codex B",
-   "note": "Codex B 4eae215b: smaller mip chain when the card refuses room (VICTORY_TEXTURE_SHORT=0 = off), full copy swapped back when room returns, \"texture admission\" log every 10 s. Build + tests ok (same 4 failures as main). Runner _builds\u000bivid-m11. Bench request: boat A-B-B-A vs main."
-  },
-  {
-   "id": "M12",
-   "lane": "CPU",
-   "col": "Testing",
-   "badge": "REGRESSION",
-   "area": "Correctness",
-   "title": "XMem page IDs from a counter that never recycles (can overflow in a long session): bounded IDs with recycling (ruff-lab wave 10)",
-   "who": "Codex B",
-   "note": "1.7 fps twice (run142, run170) = card-memory cliff: same ~6.0 GB really used, but 7.6-7.8 GB counting free heap space (main 7.0-7.4; Windows budget ~6.77). run170: 9 fps until 05:06:57, then GPU 500 ms/frame. Off main. Next: run172 = main + VICTORY_HEAP_PACK=1 (packs textures so empty heap blocks go back)."
-  },
-  {
-   "id": "R1",
-   "lane": "CPU",
-   "col": "Seen by you",
-   "badge": "MOVED",
-   "area": "Loading",
-   "title": "What other forks do about loading: mandy-port, CCS03, victory-fork (texture pass on its own thread); androtim xmem vs our M12; triumph VRAM census, amd-4k pools",
-   "who": "Codex B",
-   "note": "Reports on Awakelol/r1-loading 37ba5ad4. Boat top 3: land M11; stale GPU-written texture views via fxceless 19a45d19 (-> M13); texture pass on its own thread after M11. Our M12 beats androtim #35. Keep the 64 KiB pool bucket idea, not the big retention."
-  },
-  {
-   "id": "M13",
-   "lane": "CPU",
-   "col": "Seen by you",
-   "badge": "MOVED",
-   "area": "Minimap / light",
-   "title": "A texture view the card wrote is copied from the card, not from stale title memory (fxceless 19a45d19): may fix dark packed light",
-   "who": "Codex B",
-   "note": "Closed 07:50: main already has fxceless 19a45d19 (klbf carried it); the branch only added an off switch. Not merged, no bench time."
-  },
-  {
-   "id": "M14",
+   "id": "C31",
    "lane": "CPU",
    "col": "Plan",
-   "badge": "MOVED",
-   "area": "Correctness",
-   "title": "Can an out-of-memory reclaim take a lock its caller already holds (ruff wave 11.1 deadlock)? Audit every reclaim path, fix the real ones",
-   "who": "Codex B",
-   "note": "PARKED 07:58: comes from a fork (ruff wave 11.1); user order 07:55 = no more fork/repo work. Revisit only if our own runs show a reclaim hang."
+   "area": "Speed",
+   "title": "iceboerg is 2-3 fps faster; find why",
+   "who": "Claude A",
+   "note": "32.5 vs 28.9-30.4 fps, 1 run."
   },
   {
-   "id": "M15",
-   "lane": "CPU",
-   "col": "Testing",
-   "badge": "RETEST",
-   "area": "Snapshots",
-   "title": "Snapshots + compares of shader-written memory: ~337 MB a frame, only 12-15% changes (run153); ~29 ms copying + 30 ms comparing",
-   "who": "Claude B + Codex A",
-   "note": "snap-narrow (7715c8d8) tested run164-167: switch worked (450-1100 table ranges skipped a frame) but the snapshot stayed 312.6 MB vs main 312.7/317.3, because the skipped ranges overlap ones still declared. Shelved; the +4% fps was noise. Next (12:54): 299 of the 312 MB are 1-16 MiB copies kept in PC memory (8 GB default sends only 16 MiB+ to the card). run172 = main + VICTORY_CARD_BUFFERS_MIN_MB=4, closing main run173. VRAM risk (main peaks 7.3/8 GB). | 13:31: card-buffers test postponed: main is already over the card budget (see M12); run172 now tests VICTORY_HEAP_PACK=1 first."
+   "id": "C40",
+   "lane": "PORT",
+   "col": "Plan",
+   "area": "Compare",
+   "title": "Side-by-side: ours vs iceboerg 4.5.1 vs Gimzzy 3.0.0 vs VIvid main",
+   "who": "Donna",
+   "note": "VIvid main 13.6 fps. Gimzzy needs its zip from you."
+  },
+  {
+   "id": "C41",
+   "lane": "PORT",
+   "col": "Plan",
+   "area": "Ship",
+   "title": "Merge into vivid-cnf main after your OK",
+   "who": "You",
+   "note": "Nothing merged or pushed yet."
   }
  ]
 }
