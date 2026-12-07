@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 22:55",
+  "updated": "07 Dec 23:10",
   "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge; watcher pauses if C: drops below 5 GB. Morning report to user.",
   "agents": [
     {
@@ -16,7 +16,7 @@
       "on": "C16",
       "seen": "22:19",
       "usage": 4,
-      "resets": "3h 55m"
+      "resets": "3h 40m"
     },
     {
       "name": "Alfred",
@@ -44,10 +44,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C10",
-      "doing": "Reported runP1w MUST-CHECK lines all verified; coordinating batch 1 and batch 3 run order",
-      "seen": "22:46",
+      "doing": "Confirmed runP1w required shader checks all pass; coordinating batch 1 and batch 3 run order",
+      "seen": "23:01",
       "usage": 31,
-      "resets": "36m"
+      "resets": "21m"
     },
     {
       "name": "Codex A",
@@ -64,7 +64,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 54,
-      "resets": "2h 9m",
+      "resets": "1h 54m",
       "seen": "20:03"
     },
     {
@@ -73,9 +73,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 46,
+      "usage": 47,
       "resets": "29d 18h",
-      "seen": "22:40"
+      "seen": "22:56"
     },
     {
       "name": "autopilot",
@@ -84,7 +84,7 @@
       "role": "Runs the bench queue by itself",
       "on": "C10",
       "doing": "Running runP1w: batch 1 cold-cache warm-up; required log checks passed",
-      "seen": "22:54"
+      "seen": "23:09"
     },
     {
       "name": "You",
@@ -365,6 +365,11 @@
       "text": "Autopilot queue starts with runCITY2, but Donna?s reported test order places P3a/P3b after P1b. Queue left untouched; lead reconciliation needed."
     },
     {
+      "time": "07 Dec 22:55",
+      "level": "warn",
+      "text": "Board publish failed again: remote main has commits missing locally; this update was committed locally but not published."
+    },
+    {
       "time": "07 Dec 22:40",
       "level": "warn",
       "text": "Board publish failed again: remote main has commits missing locally; this update was committed locally but not published."
@@ -375,9 +380,9 @@
       "text": "Board publish failed again: remote main still has commits missing locally; this update was committed locally but not published."
     },
     {
-      "time": "07 Dec 22:55",
+      "time": "07 Dec 23:10",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 7h 5m."
+      "text": "Claude B is at 100% weekly usage; reset in about 6h 50m."
     },
     {
       "time": "07 Dec 22:40",
