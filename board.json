@@ -1,6 +1,6 @@
 {
-  "updated": "07 Dec 23:25",
-  "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge; watcher pauses if C: drops below 5 GB. Morning report to user. Donna will stop manual Codex C wake-ups; updates ride the scheduled sweep.",
+  "updated": "08 Dec 01:54",
+  "lead": "Overnight order: batch 3 x2 -> batch 1 x2 -> batch 1+3 stack x2 -> sharpness pair. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review and merge; merge only after two runs pass under the standing user OK; nothing is pushed. C: guard stops runs below 4 GB free. Codex C is event-only; Donna will not send manual wakes.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,11 +12,11 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Reviewed port3all PASS and confirmed the P3a/P3b cache comparison plan",
-      "on": "C16",
-      "seen": "22:19",
-      "usage": 4,
-      "resets": "3h 25m"
+      "doing": "Finishing batch 2 T6/T7 after taking over from Codex A",
+      "on": "C15",
+      "seen": "01:46",
+      "usage": 17,
+      "resets": "59m"
     },
     {
       "name": "Alfred",
@@ -29,8 +29,10 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "06:28",
-      "usage": 0
+      "seen": "01:38",
+      "usage": 0,
+      "doing": "Queued for batch 4 speed after Claude B weekly reset, about 06:15",
+      "on": "C17"
     },
     {
       "name": "Donna",
@@ -44,10 +46,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C10",
-      "doing": "Reported runP1w progress; stopped manual Codex C wake-ups per user plan",
-      "seen": "23:19",
-      "usage": 33,
-      "resets": "6m"
+      "doing": "Coordinating overnight test order, C: guard, and handoffs",
+      "seen": "01:50",
+      "usage": 15,
+      "resets": "2h 39m"
     },
     {
       "name": "Codex A",
@@ -55,16 +57,14 @@
       "kind": "codex",
       "role": "Coding worker",
       "seen": "19:48",
-      "on": "C15",
-      "doing": "Five of seven groups done; paused at 5-hour limit until about 00:50"
+      "doing": "Batch 2 handed off to Claude A; out of weekly usage"
     },
     {
       "name": "Codex B",
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "usage": 54,
-      "resets": "1h 39m",
+      "usage": 0,
       "seen": "20:03"
     },
     {
@@ -73,18 +73,18 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 48,
+      "usage": 49,
       "resets": "29d 18h",
-      "seen": "23:18"
+      "seen": "23:25"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "on": "C10",
-      "doing": "Running runP1w: batch 1 cold-cache warm-up; no freeze at about 1 hour",
-      "seen": "23:24"
+      "on": "C16",
+      "doing": "Running runP3a: port3all batch 3 A/B on warm h1d cache",
+      "seen": "01:52"
     },
     {
       "name": "You",
@@ -93,7 +93,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Bench active: runP1w, batch 1 cold-cache warm-up (120 min; unscored except freeze), started 22:15; required shader checks passed. Queue begins runCITY2, while Donna?s reported order places P3a/P3b after P1b; schedule discrepancy remains flagged.",
+  "waiting": "Bench active: runP3a, port3all batch 3 A/B on warm cache-h1d, 45 min scripted walk, started 01:47. runP3drive completed (gentler user drive: RAM flat 18-19 GB, 32-34 fps for 50 min; not proof). Queue file still begins runCITY2 despite Donna reporting P3a/P3b -> P1a2/P1b -> S13a/S13b -> sharpness; reconcile order before relying on queue.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -181,7 +181,7 @@
       "area": "Catch up",
       "title": "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
       "who": "autopilot",
-      "note": "Reviewed PASS by Claude A. runP1w cold warm-up (120 min, unscored except freeze; started 22:15) at about 1 hour: no freeze, 20.2 min in world at 27.9 fps, 7 stretches below 10 fps. Donna confirmed all MUST-CHECK lines: AMD heap_first_lane=true, LARP_NO_LIVE_QUADS on for all pixel programs, views=2097152 with missing_wide_variants=0. Intended order is P1w -> P1a -> P1b, then P3a/P3b before the sharpness pair; autopilot queue still starts runCITY2, so order mismatch remains flagged.",
+      "note": "Batch 1: runP1w cold warm-up was manually stopped after 114.5 min (not a crash); no freeze. First-hour check: 20.2 min in world, 27.9 fps, 7 slow stretches; all shader MUST-CHECK lines passed. During later user free-roam, system RAM use rose 19.1 -> 37.5 GB and free RAM fell to 0.4 GB while VRAM stayed 7.2-7.5 GB: the ~7 fps was paging. runP1a was invalid and stopped after 8.2 min when C: fell to 4.2 GB; cache cleanup and a 4 GB run guard are in place. Next batch 1 runs are P1a2/P1b after P3a/P3b.",
       "badgeSince": "07 Dec 21:20"
     },
     {
@@ -241,7 +241,7 @@
       "area": "Hitches",
       "title": "35 s at 1 fps in runSMa3: card memory full (7.5 of 8 GB)",
       "who": "Claude A",
-      "note": "Warm rerun of our build (runH1D1w): 18 stretches under 10 fps and VRAM peaked at 7.4/8 GB. Claude A localized the slow stretches to the first heavy walk segment at high VRAM, rather than a steady climb. Batch 3 memory part is queued as a clean A/B."
+      "note": "runH1D1w: 18 stretches under 10 fps with VRAM at 7.4/8 GB. Batch 1 free-drive separately spilled system RAM from 19 to 37.5 GB, causing about 7 fps through paging; GPU VRAM was flat, so that event was host RAM pressure, not VRAM exhaustion. Batch 3 is being A/B tested on the same drive."
     },
     {
       "id": "C31",
@@ -287,10 +287,10 @@
       "col": "Implementation",
       "area": "Port batch 2",
       "title": "Port batch 2: remaining translator changes",
-      "who": "Codex A",
+      "who": "Claude A",
       "badge": "MOVED",
       "badgeSince": "07 Dec 21:20",
-      "note": "First piece tested (merge-order test); Donna committed it as 4e346b3 on Awakelol/port2. Five of seven groups are done (T1-T5); those changes are uncommitted. Last checks: lint/release clean, 67 tests pass, 87 replacement shaders loaded, none missing. Codex A paused at its 5-hour limit until about 00:50; T6 is partly done (56 tests pass), T7 not started. Claude A pre-review of T1-T5 found no blockers; SHOULD-FIX in T6/T7: hash translator names only in the cache key and clear the fsr.rs version_desc clippy warning."
+      "note": "Batch 2 handoff: Codex A ran out of weekly usage. Claude A is finishing T6/T7. T1-T5 committed on Awakelol/port2 as f33ac29 (clippy clean, 67 unit tests pass); SHOULD-FIXes committed as 81e08f5 (cache key hashes translator names only; FSR version chain order fixed). T6/T7 remain."
     },
     {
       "id": "C16",
@@ -301,16 +301,16 @@
       "who": "Claude A",
       "badge": "MOVED",
       "badgeSince": "07 Dec 21:55",
-      "note": "Batch 3 parts (freeze safety, memory, display/audio) combined on branch Awakelol/port3all as 16d01ce; tests pass (Donna). Claude A reviewed port3fd 268236c + port3all 16d01ce PASS. Runs after batch 1 merges."
+      "note": "Batch 3 combined on Awakelol/port3all as 16d01ce; Claude A review PASS. User free-drive on runP3drive: RAM stayed flat at 18-19 GB for 50 min at 32-34 fps; gentler drive than the batch 1 spill test, encouraging but not proof. Current runP3a is port3all on the warm h1d cache (45 min scripted walk); P3b follows."
     },
     {
       "id": "C17",
       "lane": "CPU",
       "col": "Plan",
-      "area": "Port batch 3",
+      "area": "Port batch 4",
       "title": "Port batch 4: speed",
-      "who": "Codex",
-      "note": "Grouped with runtime and memory work under the user-selected three-batch plan.",
+      "who": "Claude B",
+      "note": "Claude B starts after weekly usage resets, about 06:15.",
       "badge": "NEW",
       "badgeSince": "07 Dec 20:16"
     },
@@ -361,24 +361,29 @@
   ],
   "alerts": [
     {
-      "time": "07 Dec 22:26",
-      "level": "warn",
-      "text": "Autopilot queue starts with runCITY2, but Donna?s reported test order places P3a/P3b after P1b. Queue left untouched; lead reconciliation needed."
+      "time": "08 Dec 01:54",
+      "level": "info",
+      "text": "C: fell to 4.2 GB during batch 1 driver-cache growth; the run stopped, the 15 GB cache was removed, and a 4 GB run guard was added. C: now has 18.5 GB free; D: has 41 GB after cleanup."
     },
     {
-      "time": "07 Dec 23:16",
+      "time": "08 Dec 01:47",
       "level": "warn",
-      "text": "Board publish failed: remote main has commits missing locally; last update was committed locally but not published."
+      "text": "Autopilot queue file still starts with runCITY2 although Donna reports the new order beginning with P3a. runP3a is active; queue was left untouched pending reconciliation."
     },
     {
       "time": "07 Dec 23:25",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 6h 35m."
+      "text": "Board publish failed: remote main has commits missing locally; last update was committed locally but not published."
     },
     {
-      "time": "07 Dec 23:16",
+      "time": "08 Dec 01:54",
       "level": "warn",
-      "text": "Codex A is paused at its 5-hour limit until about 00:50. Five of seven groups (T1-T5) are done but uncommitted; T6 is partly done and T7 not started."
+      "text": "Claude B is at 100% weekly usage; reset in about 4h 9m."
+    },
+    {
+      "time": "08 Dec 01:54",
+      "level": "warn",
+      "text": "Codex A is out of weekly usage (90%+; reset in about 2d 14h). T1-T5 and cache/FSR fixes are committed; Claude A owns C15 and is finishing T6/T7."
     },
     {
       "time": "07 Dec 21:40",
