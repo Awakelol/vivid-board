@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 19:55",
+  "updated": "07 Dec 20:16",
   "lead": "Donna (Claude C) leads VIvid-8GB with Claude A; Codex B worker; P1 finished and parked because larpcity has the same fix",
   "agents": [
     {
@@ -16,7 +16,7 @@
       "on": "C13",
       "seen": "17:18",
       "usage": 24,
-      "resets": "1h 55m"
+      "resets": "1h 50m"
     },
     {
       "name": "Alfred",
@@ -44,18 +44,18 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C10",
-      "doing": "Coordinating port batch 1; Codex A started port1",
-      "seen": "19:50",
-      "usage": 7,
-      "resets": "3h 35m"
+      "doing": "Coordinating the user-selected three-batch port plan",
+      "seen": "20:16",
+      "usage": 8,
+      "resets": "3h 30m"
     },
     {
       "name": "Codex A",
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "usage": 6,
-      "resets": "4h 54m",
+      "usage": 13,
+      "resets": "4h 48m",
       "seen": "19:48",
       "on": "C10",
       "doing": "Port1 on cnf"
@@ -67,7 +67,8 @@
       "role": "Coding worker",
       "usage": 0,
       "resets": "reset since",
-      "seen": "14:12"
+      "seen": "14:12",
+      "on": "C16"
     },
     {
       "name": "Codex C",
@@ -77,7 +78,7 @@
       "doing": "Keeps this board up to date",
       "usage": 28,
       "resets": "29d 20h",
-      "seen": "19:50"
+      "seen": "19:55"
     },
     {
       "name": "autopilot",
@@ -86,7 +87,7 @@
       "role": "Runs the bench queue by itself",
       "on": "C14",
       "doing": "Running step 2; H1D1 in progress; H1D1w queued after LC1",
-      "seen": "19:54"
+      "seen": "19:55"
     },
     {
       "name": "You",
@@ -112,8 +113,8 @@
     {
       "n": 2,
       "name": "Catch up",
-      "goal": "take the fixes we need from the community forks (larpcity, iceboerg, Gimzzy) onto our cnf base",
-      "cards": "C10 C11 C12 C14",
+      "goal": "Port the forks in 3 batches: 1 freeze, speckles and native changes (tonight); 2 translator; 3 runtime and memory plus speed; all tested by 08 Dec about 16:00",
+      "cards": "C10 C11 C12 C14 C15 C16 C17",
       "state": "now"
     },
     {
@@ -281,6 +282,37 @@
       "note": "ICE2 (iceboerg 4.5.1 as-is): 28.5 min, 31.4 fps, no freeze. VM2 (VIvid main): median 12.8 fps (run 1 was 13.6), no crash; 1% low 0.3 fps, 2 frames over 200 ms, graphics memory peak 6.6 GB. Reported comparison: iceboerg 31-32 fps, our candidate 28-30, VIvid main 13-14. H1D1 (our candidate, 60 min) was cold-compiling at 36 min (Donna) and remains in progress; GZ1 then LC1 queued. LC1 is downloaded larpcity v1.2.1 AMD (user OK; hash matches GitHub). Warm rerun H1D1w queued after LC1.",
       "badge": "NEW",
       "badgeSince": "07 Dec 17:46"
+    },
+    {
+      "id": "C15",
+      "lane": "GPU",
+      "col": "Plan",
+      "area": "Port batch 2",
+      "title": "Port batch 2: remaining translator changes",
+      "who": "Codex A",
+      "badge": "NEW",
+      "badgeSince": "07 Dec 20:16"
+    },
+    {
+      "id": "C16",
+      "lane": "CPU",
+      "col": "Design review",
+      "area": "Port batch 3",
+      "title": "Port batch 3: runtime, memory caps, watchdog, leaks, display",
+      "who": "Codex B",
+      "badge": "NEW",
+      "badgeSince": "07 Dec 20:16"
+    },
+    {
+      "id": "C17",
+      "lane": "CPU",
+      "col": "Plan",
+      "area": "Port batch 3",
+      "title": "Port batch 3: speed",
+      "who": "Codex",
+      "note": "Grouped with runtime and memory work under the user-selected three-batch plan.",
+      "badge": "NEW",
+      "badgeSince": "07 Dec 20:16"
     }
   ],
   "repos": [
@@ -319,19 +351,19 @@
   ],
   "alerts": [
     {
+      "time": "07 Dec 20:16",
+      "level": "warn",
+      "text": "Claude B is at 100% weekly usage; reset in about 10h."
+    },
+    {
+      "time": "07 Dec 20:16",
+      "level": "warn",
+      "text": "Codex B has been idle since its last Orca activity on 06 Dec while owning C2 in Testing and C16 in Design review."
+    },
+    {
       "time": "07 Dec 19:55",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 10h 5m."
-    },
-    {
-      "time": "07 Dec 20:03",
-      "level": "warn",
       "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
-    },
-    {
-      "time": "07 Dec 16:45",
-      "level": "warn",
-      "text": "Codex B has been idle since its last Orca activity on 06 Dec while owning C2 in Testing."
     }
   ],
   "moves": [
