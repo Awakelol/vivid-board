@@ -1,6 +1,6 @@
 {
-  "updated": "07 Dec 20:56",
-  "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge. Morning report to user.",
+  "updated": "07 Dec 21:09",
+  "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge; watcher pauses if C: drops below 5 GB. Morning report to user.",
   "agents": [
     {
       "name": "Claude A",
@@ -16,7 +16,7 @@
       "on": "C10",
       "seen": "21:08",
       "usage": 42,
-      "resets": "56m"
+      "resets": "41m"
     },
     {
       "name": "Alfred",
@@ -29,7 +29,8 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "06:28"
+      "seen": "06:28",
+      "usage": 0
     },
     {
       "name": "Donna",
@@ -43,10 +44,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C14",
-      "doing": "Watcher restarted for LC1, H1D1w and five batch 1 runs; pauses if C: drops below 5 GB",
-      "seen": "20:46",
+      "doing": "Watcher restarted for LC1, H1D1w and five batch 1 runs; pauses if C: falls below 5 GB",
+      "seen": "21:01",
       "usage": 23,
-      "resets": "2h 35m"
+      "resets": "2h 20m"
     },
     {
       "name": "Codex A",
@@ -54,7 +55,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 20,
-      "resets": "3h 54m",
+      "resets": "3h 39m",
       "seen": "19:48",
       "on": "C15"
     },
@@ -64,7 +65,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 11,
-      "resets": "4h 9m",
+      "resets": "3h 54m",
       "seen": "20:03",
       "on": "C16",
       "doing": "Batch 3: Part F built; memory, display and audio-stall remain"
@@ -75,9 +76,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 33,
+      "usage": 35,
       "resets": "29d 19h",
-      "seen": "20:41"
+      "seen": "20:58"
     },
     {
       "name": "autopilot",
@@ -86,7 +87,7 @@
       "role": "Runs the bench queue by itself",
       "on": "C14",
       "doing": "Running step 2; LC1 in progress; H1D1w queued next",
-      "seen": "20:40"
+      "seen": "20:56"
     },
     {
       "name": "You",
@@ -334,7 +335,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip b423d5b (governance guidance and project goals). amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs include #2516 (log a lost hook return), #2515 (redact usernames in zip logs), and #2514 (keep compiled pipelines on restart/exit).",
+      "note": "Current main tip 3d5121c (API-only related PR grouper workflow). amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs include #2529 (shader cache cap reporting), #2527 (local pull request CI guardrails), and #2526 (ultrawide map cursor alignment).",
       "checked": "07 Dec"
     },
     {
@@ -361,19 +362,19 @@
   ],
   "alerts": [
     {
+      "time": "07 Dec 21:09",
+      "level": "warn",
+      "text": "Claude B is at 100% weekly usage; reset in about 8h 50m."
+    },
+    {
+      "time": "07 Dec 20:56",
+      "level": "warn",
+      "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
+    },
+    {
       "time": "07 Dec 20:56",
       "level": "warn",
       "text": "runICE0 exited on its own after 42.3 min (possible crash)."
-    },
-    {
-      "time": "07 Dec 20:56",
-      "level": "warn",
-      "text": "Claude B was last reported at 100% weekly usage; current usage is unavailable because sign-in expired."
-    },
-    {
-      "time": "07 Dec 21:40",
-      "level": "warn",
-      "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
     },
     {
       "time": "07 Dec 21:40",
