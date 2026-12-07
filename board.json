@@ -1,5 +1,5 @@
 {
-  "updated": "08 Dec 01:54",
+  "updated": "08 Dec 01:56",
   "lead": "Overnight order: batch 3 x2 -> batch 1 x2 -> batch 1+3 stack x2 -> sharpness pair. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review and merge; merge only after two runs pass under the standing user OK; nothing is pushed. C: guard stops runs below 4 GB free. Codex C is event-only; Donna will not send manual wakes.",
   "agents": [
     {
@@ -15,8 +15,8 @@
       "doing": "Finishing batch 2 T6/T7 after taking over from Codex A",
       "on": "C15",
       "seen": "01:46",
-      "usage": 17,
-      "resets": "59m"
+      "usage": 18,
+      "resets": "55m"
     },
     {
       "name": "Alfred",
@@ -47,9 +47,9 @@
       "accent": "#4100f5",
       "on": "C10",
       "doing": "Coordinating overnight test order, C: guard, and handoffs",
-      "seen": "01:50",
-      "usage": 15,
-      "resets": "2h 39m"
+      "seen": "01:55",
+      "usage": 18,
+      "resets": "2h 34m"
     },
     {
       "name": "Codex A",
@@ -73,9 +73,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 49,
+      "usage": 50,
       "resets": "29d 18h",
-      "seen": "23:25"
+      "seen": "01:55"
     },
     {
       "name": "autopilot",
@@ -84,7 +84,7 @@
       "role": "Runs the bench queue by itself",
       "on": "C16",
       "doing": "Running runP3a: port3all batch 3 A/B on warm h1d cache",
-      "seen": "01:52"
+      "seen": "01:55"
     },
     {
       "name": "You",
@@ -334,8 +334,8 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip 5807999 (perf/present execute_own fast path); amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs: #2640 (ended-view descriptor slots), #2639 (opt-in crash reports), #2638 (UTF-8 PR-group report), #2635 (draw state/barrier tracking/TLS caches), #2634 (alias-pool heap migration/eviction).",
-      "checked": "07 Dec"
+      "note": "Current main tip 6410ff7; amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs: #2802 (Radeon title-image crash docs), #2800 (reviewer suite), #2798 (AVX2 convolution), #2791 (audio decode offload), #2790 (zip log inclusion).",
+      "checked": "08 Dec"
     },
     {
       "repo": "iceboerg00/larp-amd",
@@ -369,11 +369,6 @@
       "time": "08 Dec 01:47",
       "level": "warn",
       "text": "Autopilot queue file still starts with runCITY2 although Donna reports the new order beginning with P3a. runP3a is active; queue was left untouched pending reconciliation."
-    },
-    {
-      "time": "07 Dec 23:25",
-      "level": "warn",
-      "text": "Board publish failed: remote main has commits missing locally; last update was committed locally but not published."
     },
     {
       "time": "08 Dec 01:54",
