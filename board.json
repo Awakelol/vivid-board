@@ -1,5 +1,5 @@
 {
-    "updated":  "07 Dec 17:55",
+    "updated":  "07 Dec 18:10",
     "lead":  "Donna (Claude C) leads VIvid-8GB with Claude A; Codex B worker; P1 finished and parked because larpcity has the same fix",
     "agents":  [
                    {
@@ -14,9 +14,9 @@
                                    ],
                        "doing":  "Adding Gimzzy to the fork-change inventory",
                        "on":  "C13",
-                       "seen":  "17:51",
                        "usage":  16,
-                       "resets":  "3h 55m"
+                       "resets":  "3h 40m",
+                       "seen":  "17:18"
                    },
                    {
                        "name":  "Alfred",
@@ -29,8 +29,8 @@
                        "aliases":  [
                                        "Claude B"
                                    ],
-                       "seen":  "06:28",
-                       "usage":  0
+                       "usage":  0,
+                       "seen":  "06:28"
                    },
                    {
                        "name":  "Donna",
@@ -43,11 +43,11 @@
                                    ],
                        "img":  "img/donna.png",
                        "accent":  "#4100f5",
-                       "on":  "C14",
-                       "doing":  "Coordinating the step 2 bench",
-                       "seen":  "17:51",
                        "usage":  31,
-                       "resets":  "36m"
+                       "resets":  "21m",
+                       "doing":  "Checking team usage and monitoring step 2",
+                       "on":  "C14",
+                       "seen":  "18:01"
                    },
                    {
                        "name":  "Codex A",
@@ -73,17 +73,17 @@
                        "kind":  "codex",
                        "role":  "Keeps this board up to date",
                        "doing":  "Keeps this board up to date",
-                       "usage":  8,
+                       "usage":  10,
                        "resets":  "29d 22h",
-                       "seen":  "17:46"
+                       "seen":  "17:56"
                    },
                    {
                        "name":  "autopilot",
                        "group":  "bench",
                        "kind":  "bot",
                        "role":  "Runs the bench queue by itself",
-                       "on":  "C14",
                        "doing":  "Running step 2; ICE2 in progress",
+                       "on":  "C14",
                        "seen":  "17:47"
                    },
                    {
@@ -289,14 +289,14 @@
                       "branch":  "amd-test",
                       "watch":  "v1.2.1 AMD",
                       "cards":  "C10 C11 C20 C21",
-                      "note":  "Donna reports main +34 commits since 17:00, including performance tweaks and fence-wait fix #2201. Current main tip 0d5e92c (XTaskQueueTerminate wait fix, 17:20 Manila); v1.2.3-linux.1 is a Linux pre-release. amd-test remains 0b5e87d and iceboerg main remains 52b2746.",
+                      "note":  "Current main tip 17ded006 (LARP_GPU_TIMING=0 is treated as off, preserving late submission; committed 17:53 Manila). v1.2.3-linux.1 is a Linux pre-release. amd-test remains 0b5e87d; iceboerg main remains 52b2746.",
                       "checked":  "07 Dec"
                   },
                   {
                       "repo":  "iceboerg00/larp-amd",
                       "name":  "iceboerg",
                       "role":  "Compare",
-                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ3 fps faster in one run.",
+                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“3 fps faster in one run.",
                       "watch":  "4.5.1",
                       "cards":  "C11 C31 C40"
                   },
@@ -315,6 +315,11 @@
                   }
               ],
     "alerts":  [
+                   {
+                       "time":  "07 Dec 18:10",
+                       "level":  "warn",
+                       "text":  "Claude B is at 100% weekly usage; reset in about 12 hours."
+                   },
                    {
                        "time":  "07 Dec 16:45",
                        "level":  "warn",
