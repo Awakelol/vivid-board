@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 19:48",
+  "updated": "07 Dec 20:03",
   "lead": "Donna (Claude C) leads VIvid-8GB with Claude A; Codex B worker; P1 finished and parked because larpcity has the same fix",
   "agents": [
     {
@@ -15,8 +15,8 @@
       "doing": "Adding Gimzzy to the fork-change inventory",
       "on": "C13",
       "seen": "17:18",
-      "usage": 19,
-      "resets": "2h 6m"
+      "usage": 23,
+      "resets": "2h 1m"
     },
     {
       "name": "Alfred",
@@ -44,10 +44,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C10",
-      "doing": "Leading port batch 1 design; monitoring H1D1 and its warm rerun queue",
-      "seen": "19:42",
-      "usage": 4,
-      "resets": "3h 46m"
+      "doing": "Coordinating port batch 1; Codex A started port1",
+      "seen": "20:03",
+      "usage": 6,
+      "resets": "3h 41m"
     },
     {
       "name": "Codex A",
@@ -55,8 +55,10 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 0,
-      "resets": "reset since",
-      "seen": "11:15"
+      "resets": "4h 59m",
+      "seen": "19:48",
+      "on": "C10",
+      "doing": "Port1 on cnf"
     },
     {
       "name": "Codex B",
@@ -74,8 +76,8 @@
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
       "usage": 27,
-      "resets": "29d 21h",
-      "seen": "19:42"
+      "resets": "29d 20h",
+      "seen": "19:45"
     },
     {
       "name": "autopilot",
@@ -83,8 +85,8 @@
       "kind": "bot",
       "role": "Runs the bench queue by itself",
       "on": "C14",
-      "doing": "Running step 2; H1D1 in progress",
-      "seen": "19:25"
+      "doing": "Running step 2; H1D1 in progress; H1D1w queued after LC1",
+      "seen": "19:43"
     },
     {
       "name": "You",
@@ -176,13 +178,13 @@
     {
       "id": "C10",
       "lane": "PORT",
-      "col": "Design review",
+      "col": "Implementation",
       "badge": "MOVED",
       "area": "Catch up",
       "title": "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
-      "who": "Claude A + Codex",
-      "note": "Claude A owns the task first; Codex follows.",
-      "badgeSince": "07 Dec 19:48"
+      "who": "Codex A",
+      "note": "Port1 started 07 Dec 20:03 (Codex A). Build and overnight runs follow step 2.",
+      "badgeSince": "07 Dec 20:03"
     },
     {
       "id": "C13",
@@ -290,7 +292,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip bcbd0f1 (settings: a key still held when the dialog wait times out does not fire). v1.2.3-linux.1 is a Linux pre-release. amd-test remains 0b5e87d; iceboerg main remains 52b2746.",
+      "note": "Current main tip bcbd0f1 (settings: a key still held when the dialog wait times out does not fire). amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs include #2450 (TLS callback bounds), #2448 (full-size captures), and #2442 (shader test diagnostics).",
       "checked": "07 Dec"
     },
     {
@@ -317,12 +319,12 @@
   ],
   "alerts": [
     {
-      "time": "07 Dec 19:48",
+      "time": "07 Dec 20:03",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 10h 16m."
+      "text": "Claude B is at 100% weekly usage; reset in about 10h 11m."
     },
     {
-      "time": "07 Dec 19:42",
+      "time": "07 Dec 19:48",
       "level": "warn",
       "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
     },
@@ -333,6 +335,13 @@
     }
   ],
   "moves": [
+    {
+      "time": "07 Dec 20:03",
+      "id": "C10",
+      "from": "Design review",
+      "to": "Implementation",
+      "who": "Donna"
+    },
     {
       "time": "07 Dec 19:48",
       "id": "C10",
