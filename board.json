@@ -1,5 +1,5 @@
 {
-    "updated":  "07 Dec 17:13",
+    "updated":  "07 Dec 17:19",
     "lead":  "Donna (Claude C) leads VIvid-8GB with Claude A; Codex B worker; P1 finished and parked because larpcity has the same fix",
     "agents":  [
                    {
@@ -12,9 +12,9 @@
                        "aliases":  [
                                        "Claude"
                                    ],
-                       "usage":  11,
-                       "resets":  "4h 39m",
-                       "seen":  "17:12"
+                       "usage":  14,
+                       "resets":  "4h 32m",
+                       "seen":  "17:19"
                    },
                    {
                        "name":  "Alfred",
@@ -28,7 +28,7 @@
                                        "Claude B"
                                    ],
                        "usage":  0,
-                       "seen":  "17:12"
+                       "seen":  "17:19"
                    },
                    {
                        "name":  "Donna",
@@ -41,11 +41,11 @@
                                    ],
                        "img":  "img/donna.png",
                        "accent":  "#4100f5",
-                       "usage":  23,
-                       "resets":  "1h 19m",
+                       "doing":  "Checking tracked repos and Codex usage",
                        "on":  "C10",
-                       "doing":  "Handling the fork plan and repo tracking",
-                       "seen":  "17:10"
+                       "usage":  25,
+                       "resets":  "1h 12m",
+                       "seen":  "17:19"
                    },
                    {
                        "name":  "Codex A",
@@ -71,9 +71,9 @@
                        "kind":  "codex",
                        "role":  "Keeps this board up to date",
                        "doing":  "Keeps this board up to date",
-                       "usage":  1,
+                       "usage":  3,
                        "resets":  "29d 23h",
-                       "seen":  "16:50"
+                       "seen":  "17:13"
                    },
                    {
                        "name":  "autopilot",
@@ -276,13 +276,15 @@
                       "why":  "Community fork of the same 05 Dec cnf drop, 506 commits on; two-heap shaders, AMD freeze work, and render scale are candidates to port.",
                       "branch":  "amd-test",
                       "watch":  "v1.2.1 AMD",
-                      "cards":  "C10 C11 C20 C21"
+                      "cards":  "C10 C11 C20 C21",
+                      "note":  "Donna reports main +34 commits since 17:00 (performance tweaks and fence-wait fix #2201); v1.2.3-linux.1 is Linux-only. amd-test and iceboerg unchanged.",
+                      "checked":  "07 Dec"
                   },
                   {
                       "repo":  "iceboerg00/larp-amd",
                       "name":  "iceboerg",
                       "role":  "Compare",
-                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2â€“3 fps faster in one run.",
+                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2Ã¢â‚¬â€œ3 fps faster in one run.",
                       "watch":  "4.5.1",
                       "cards":  "C11 C31 C40"
                   },
