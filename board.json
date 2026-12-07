@@ -1,6 +1,6 @@
 {
-  "updated": "07 Dec 23:16",
-  "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge; watcher pauses if C: drops below 5 GB. Morning report to user.",
+  "updated": "07 Dec 23:25",
+  "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge; watcher pauses if C: drops below 5 GB. Morning report to user. Donna will stop manual Codex C wake-ups; updates ride the scheduled sweep.",
   "agents": [
     {
       "name": "Claude A",
@@ -16,7 +16,7 @@
       "on": "C16",
       "seen": "22:19",
       "usage": 4,
-      "resets": "3h 33m"
+      "resets": "3h 25m"
     },
     {
       "name": "Alfred",
@@ -44,10 +44,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C10",
-      "doing": "Reported runP1w first-hour progress and updated C10/C11/C15/C17/C30",
-      "seen": "23:16",
-      "usage": 32,
-      "resets": "14m"
+      "doing": "Reported runP1w progress; stopped manual Codex C wake-ups per user plan",
+      "seen": "23:19",
+      "usage": 33,
+      "resets": "6m"
     },
     {
       "name": "Codex A",
@@ -64,7 +64,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 54,
-      "resets": "1h 47m",
+      "resets": "1h 39m",
       "seen": "20:03"
     },
     {
@@ -73,9 +73,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 47,
+      "usage": 48,
       "resets": "29d 18h",
-      "seen": "23:10"
+      "seen": "23:18"
     },
     {
       "name": "autopilot",
@@ -84,7 +84,7 @@
       "role": "Runs the bench queue by itself",
       "on": "C10",
       "doing": "Running runP1w: batch 1 cold-cache warm-up; no freeze at about 1 hour",
-      "seen": "23:16"
+      "seen": "23:24"
     },
     {
       "name": "You",
@@ -366,29 +366,14 @@
       "text": "Autopilot queue starts with runCITY2, but Donna?s reported test order places P3a/P3b after P1b. Queue left untouched; lead reconciliation needed."
     },
     {
-      "time": "07 Dec 23:10",
-      "level": "warn",
-      "text": "Board publish failed again: remote main has commits missing locally; this update was committed locally but not published."
-    },
-    {
-      "time": "07 Dec 22:55",
-      "level": "warn",
-      "text": "Board publish failed again: remote main has commits missing locally; this update was committed locally but not published."
-    },
-    {
-      "time": "07 Dec 22:40",
-      "level": "warn",
-      "text": "Board publish failed again: remote main has commits missing locally; this update was committed locally but not published."
-    },
-    {
-      "time": "07 Dec 22:26",
-      "level": "warn",
-      "text": "Board publish failed again: remote main still has commits missing locally; this update was committed locally but not published."
-    },
-    {
       "time": "07 Dec 23:16",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 6h 43m."
+      "text": "Board publish failed: remote main has commits missing locally; last update was committed locally but not published."
+    },
+    {
+      "time": "07 Dec 23:25",
+      "level": "warn",
+      "text": "Claude B is at 100% weekly usage; reset in about 6h 35m."
     },
     {
       "time": "07 Dec 23:16",
@@ -404,11 +389,6 @@
       "time": "07 Dec 20:56",
       "level": "warn",
       "text": "runICE0 exited on its own after 42.3 min (possible crash)."
-    },
-    {
-      "time": "07 Dec 21:40",
-      "level": "info",
-      "text": "GZ1 had about 33-36 fps in the world before the hang/device removal; one run only, not a verdict."
     }
   ],
   "moves": [
