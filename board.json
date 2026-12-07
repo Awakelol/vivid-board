@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 22:26",
+  "updated": "07 Dec 22:40",
   "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge; watcher pauses if C: drops below 5 GB. Morning report to user.",
   "agents": [
     {
@@ -16,7 +16,7 @@
       "on": "C16",
       "seen": "22:19",
       "usage": 4,
-      "resets": "4h 25m"
+      "resets": "4h 10m"
     },
     {
       "name": "Alfred",
@@ -45,9 +45,9 @@
       "accent": "#4100f5",
       "on": "C14",
       "doing": "Reported H1D1w results; coordinating P1w and batch 3 A/B order",
-      "seen": "22:20",
+      "seen": "22:31",
       "usage": 31,
-      "resets": "1h 5m"
+      "resets": "51m"
     },
     {
       "name": "Codex A",
@@ -64,7 +64,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 54,
-      "resets": "2h 39m",
+      "resets": "2h 24m",
       "seen": "20:03"
     },
     {
@@ -75,7 +75,7 @@
       "doing": "Keeps this board up to date",
       "usage": 45,
       "resets": "29d 18h",
-      "seen": "22:14"
+      "seen": "22:26"
     },
     {
       "name": "autopilot",
@@ -84,7 +84,7 @@
       "role": "Runs the bench queue by itself",
       "on": "C10",
       "doing": "Running runP1w: batch 1 cold-cache warm-up, unscored except freeze",
-      "seen": "22:25"
+      "seen": "22:40"
     },
     {
       "name": "You",
@@ -365,17 +365,17 @@
       "text": "Autopilot queue starts with runCITY2, but Donna?s reported test order places P3a/P3b after P1b. Queue left untouched; lead reconciliation needed."
     },
     {
-      "time": "07 Dec 22:14",
-      "level": "warn",
-      "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
-    },
-    {
       "time": "07 Dec 22:26",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 7h 35m."
+      "text": "Board publish failed again: remote main still has commits missing locally; this update was committed locally but not published."
     },
     {
-      "time": "07 Dec 22:26",
+      "time": "07 Dec 22:40",
+      "level": "warn",
+      "text": "Claude B is at 100% weekly usage; reset in about 7h 20m."
+    },
+    {
+      "time": "07 Dec 22:40",
       "level": "warn",
       "text": "Codex A exhausted its 5-hour usage mid-T6; resets at 00:48. Last weekly reading was 94%; current usage is unavailable. T1-T5 are uncommitted, T6 partly done (56 tests pass), and T7 is not started."
     },
