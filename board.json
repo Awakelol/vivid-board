@@ -1,6 +1,6 @@
 {
-  "updated": "08 Dec 06:46",
-  "lead": "Scored batch 1 default P1a3 passed; fix-off control P1b froze, so H1 stays on by default. S13a/S13b compare the batch 1+3 stack with P1; P1a4 supplies a second default run, then sharpness P1nat/P1sx. Compare identical walk segments and cache warming. Batch 2 is coded and awaiting Claude B review; Claude B workspace is waiting on the user trust-folder prompt. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review and merge; nothing is pushed. C: run guard stops below 4 GB; morning ask: whether to junction DxcCache to D:. Codex C is event-only.",
+  "updated": "08 Dec 07:34",
+  "lead": "P1a3 default scored PASS at 28.7 fps. P1b fix-off froze, but Claude A found its shader output byte-identical to P1a3, so it does not prove H1 caused the difference; keep H1 on by default as a precaution. Integrated S13a PASS at 30.6 fps, first run over the 30 fps floor; S13b repeat active, then P1a4 and the sharpness pair. Compare matching walk/cache segments. Batch 2 awaits Claude B review after the trust-folder prompt. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review/merge; nothing is pushed. C: run guard stops below 4 GB; morning ask: whether to junction DxcCache to D:. Codex C is event-only.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,10 +12,11 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Batch 2 complete; independent review is with Claude B",
-      "seen": "06:23",
-      "usage": 11,
-      "resets": "1h 34m"
+      "doing": "Reviewed P1b: its DXIL matches P1a3, so H1 causality is unproven; tracking LineWait watcher follow-up",
+      "seen": "06:48",
+      "usage": 13,
+      "resets": "48m",
+      "on": "C16"
     },
     {
       "name": "Alfred",
@@ -28,7 +29,7 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "06:40",
+      "seen": "07:30",
       "usage": 0,
       "doing": "Waiting for user trust-folder prompt before C15 review and C17 speed work",
       "on": "C15"
@@ -44,11 +45,11 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "on": "C10",
-      "doing": "Reported fix-off freeze; keeping H1 on by default; scored repeat and S13 comparison queued",
-      "seen": "06:45",
-      "usage": 9,
-      "resets": "2h 44m"
+      "on": "C16",
+      "doing": "Reported S13a PASS over 30 fps; monitoring S13b repeat",
+      "seen": "07:32",
+      "usage": 10,
+      "resets": "1h 57m"
     },
     {
       "name": "Codex A",
@@ -72,9 +73,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 54,
+      "usage": 56,
       "resets": "29d 18h",
-      "seen": "06:23"
+      "seen": "06:47"
     },
     {
       "name": "autopilot",
@@ -82,8 +83,8 @@
       "kind": "bot",
       "role": "Runs the bench queue by itself",
       "on": "C16",
-      "doing": "Running runS13a: stack13 batch 1+3 comparison",
-      "seen": "06:45"
+      "doing": "Running runS13b: stack13 batch 1+3 comparison repeat",
+      "seen": "07:33"
     },
     {
       "name": "You",
@@ -92,7 +93,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Bench active: runS13a, stack13 (batch 1 + batch 3), 45 min scripted walk on cache-port1, started 06:43. P1a3 default scored run passed (28.7 fps, no sub-10 intervals); P1b fix-off control froze, confirming H1 remains on by default. P1a4 second default run is queued.",
+  "waiting": "Bench active: runS13b, stack13 (batch 1+3) repeat, 45 min scripted walk, started 07:31. S13a passed at 30.6 fps, no freeze, and no intervals below 10 fps. P1a4 second default run follows. Claude B still awaits the user trust-folder prompt before C15 review/C17 speed.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -161,7 +162,7 @@
       "area": "Freeze",
       "title": "Our fix H1 (one heap index per wave) for a7cfe758",
       "who": "Codex B",
-      "note": "P1a3 confirms the default H1 path remains safe so far (no freeze). The intentional fix-off control runP1b (LARP_HEAP_LANE empty; fork heap-first-lane only) froze on a7cfe758 after 5.75 min in the world, then hit a null-write access violation. H1 stays enabled by default."
+      "note": "runP1b with LARP_HEAP_LANE empty froze on a7cfe758, but Claude A compared its shader output with P1a3 and found byte-identical DXIL. So this does not establish that H1 is required; keep H1 on by default as a precaution, not a proven fix. The freeze matches the known LineWait stall. LARP_STALL_REMOVE_S did not log or remove the device before the watchdog access violation; follow-up is to log early returns and test the watcher. port3all wait_mask targets this stall."
     },
     {
       "id": "C3",
@@ -180,7 +181,7 @@
       "area": "Catch up",
       "title": "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
       "who": "autopilot",
-      "note": "Batch 1 cold warm-up P1w3: 80 min, 48 min in world, no freeze/stalls or intervals below 10 fps; mean 27.3 fps. Scored default runP1a3 PASS: 45 min, 28.4 min in world at 28.7 fps vs H1D1w 26.9; 0 intervals below 10 fps, 1 below 20, low1 5, peak private 19 GB/GPU 7.5 GB. Intentional fix-off control runP1b (LARP_HEAP_LANE empty; fork rule only) froze on a7cfe758 after 5.75 min in world, then access-violated; this is not a batch 1 failure and confirms H1 must stay on by default. S13a stack13 comparison is now active; P1a4 second default run is queued before the sharpness pair.",
+      "note": "Batch 1 cold warm-up P1w3: 80 min, 48 min in world, no freeze/stalls or intervals below 10 fps; mean 27.3 fps. Scored default runP1a3 PASS: 45 min, 28.4 min in world at 28.7 fps vs H1D1w 26.9; 0 intervals below 10 fps, 1 below 20, low1 5, peak private 19 GB/GPU 7.5 GB. P1b fix-off control froze, but Claude A found byte-identical shader output to P1a3, so this does not prove H1 caused the difference; leave H1 on by default as a precaution. S13a (batch 1+3) PASS: 45 min, mean 30.6 fps vs P1a3 28.7/base 26.9; no freeze, 0 intervals below 10, 4 below 20, peak private 17.5 GB. S13b repeat is active; P1a4 second default run follows.",
       "badgeSince": "07 Dec 21:20"
     },
     {
@@ -294,13 +295,13 @@
     {
       "id": "C16",
       "lane": "CPU",
-      "col": "Review after build",
+      "col": "Testing",
       "area": "Port batch 3",
       "title": "Port batch 3: runtime, memory caps, watchdog, leaks, display",
       "who": "Claude A",
       "badge": "MOVED",
-      "badgeSince": "07 Dec 21:55",
-      "note": "Batch 3 combined on Awakelol/port3all as 16d01ce; Claude A review PASS. runP3drive: gentler 50-min drive, RAM flat at 18-19 GB and 32-34 fps (encouraging, not proof). runP3a (45 min) had two long no-frame stalls; Claude A and Donna traced them to the AMD driver cache having been cleared before the run, not batch 3. runP3b on the warmed cache (45 min): no stalls/device removal, 28 min in world at 27.7 fps vs H1D1w 26.9; intervals below 10 fps 7 vs 18, below 20 fps 9 vs 36; peak private memory 17.2 GB. P3c was dropped. Rejudge batch 3 through S13 vs P1 on the same renewed cache."
+      "badgeSince": "08 Dec 07:34",
+      "note": "Batch 3 combined on Awakelol/port3all as 16d01ce; Claude A review PASS. runP3drive: gentler 50-min drive, RAM flat at 18-19 GB and 32-34 fps (encouraging, not proof). P3a cold-cache stalls traced to the driver-cache purge, not batch 3. Warm-cache P3b: no stops/device removal, 27.7 fps, 7 intervals below 10 fps and 9 below 20 (vs base 18 and 36), peak private 17.2 GB. Integrated stack13 runS13a PASS (45 min): 30.6 fps, no freeze, no intervals below 10 fps, 4 below 20, peak private 17.5 GB. runS13b repeat is active."
     },
     {
       "id": "C17",
@@ -333,7 +334,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip 371c2af; amd-test remains 0b5e87d; iceboerg main remains 122dec1. Open PRs: #3170 (small streamed placements), #3169 (small host-copy batching on AMD), #3167 (ultrawide HUD), #3165 (system RAM in perf panel), #3162 (collapsible-if warnings/tests).",
+      "note": "Current main tip cb5d7f6; amd-test remains 0b5e87d; iceboerg main remains 122dec1. Open PRs: #3213 (scope zoom option), #3212 (flight-claimed input isolation), #3205 (Wine/FSR 4 setting), #3203 (Proton upscaler controls), #3202 (profile path redaction in zip logs).",
       "checked": "08 Dec"
     },
     {
@@ -360,9 +361,14 @@
   ],
   "alerts": [
     {
-      "time": "08 Dec 06:46",
+      "time": "08 Dec 07:34",
       "level": "warn",
-      "text": "runP1b fix-off control (LARP_HEAP_LANE empty) froze on a7cfe758 after 5.75 min in the world, followed by a null-write access violation. H1 stays on by default; this is not a batch 1 default-run failure."
+      "text": "runP1b fix-off control froze on a7cfe758, but Claude A found byte-identical shader output to P1a3, so it does not establish H1 causality. The LineWait freeze/watchdog path remains under investigation."
+    },
+    {
+      "time": "08 Dec 07:34",
+      "level": "info",
+      "text": "runS13a (batch 1+3) passed its first 45-min run at 30.6 fps with no freeze or sub-10 fps intervals; repeat S13b is running."
     },
     {
       "time": "08 Dec 05:36",
@@ -370,14 +376,19 @@
       "text": "P1w3 rebuilt cache-port1 after the driver-cache purge; C: had 12.8 GB free at completion. The 4 GB run guard remains active; current free space is not reported."
     },
     {
-      "time": "08 Dec 06:22",
+      "time": "08 Dec 07:34",
       "level": "warn",
-      "text": "Autopilot queue file still starts with runCITY2 despite the reported P1a3 -> P1b -> S13 sequence. runP1b is active; queue left untouched pending reconciliation."
+      "text": "Autopilot queue file still starts with runCITY2 despite the reported P1/S13 order. runS13b is active; queue left untouched pending reconciliation."
     },
     {
       "time": "08 Dec 06:46",
       "level": "warn",
       "text": "Codex A remains out of weekly usage (90%+; reset in about 2d 9h). Batch 2 coding is complete; Claude B review is waiting on the trust-folder prompt."
+    },
+    {
+      "time": "08 Dec 07:34",
+      "level": "warn",
+      "text": "Claude B has waited over 30 minutes at the trust-folder prompt; C15 review and C17 speed work are blocked until the user answers."
     },
     {
       "time": "07 Dec 21:40",
@@ -391,6 +402,13 @@
     }
   ],
   "moves": [
+    {
+      "time": "08 Dec 07:34",
+      "id": "C16",
+      "from": "Review after build",
+      "to": "Testing",
+      "who": "Donna"
+    },
     {
       "time": "08 Dec 05:19",
       "id": "C15",
