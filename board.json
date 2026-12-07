@@ -1,6 +1,6 @@
 {
-  "updated": "08 Dec 06:22",
-  "lead": "Overnight: cold warm-up P1w3 passed; scored batch 1 P1a3 passed (28.7 fps, no sub-10 intervals); P1b fix-off is running, then compare S13a/S13b against P1 on the renewed cache, then sharpness P1nat/P1sx. Claude A recommends interleaving P1 and S13 arms to control cache warming; compare identical walk segments. Batch 2 is coded and awaiting Claude B review after reset. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review/merge; merge only after two runs pass under standing user OK; nothing is pushed. C: guard stops below 4 GB; morning ask: whether to junction DxcCache to D:. Codex C is event-only.",
+  "updated": "08 Dec 06:46",
+  "lead": "Scored batch 1 default P1a3 passed; fix-off control P1b froze, so H1 stays on by default. S13a/S13b compare the batch 1+3 stack with P1; P1a4 supplies a second default run, then sharpness P1nat/P1sx. Compare identical walk segments and cache warming. Batch 2 is coded and awaiting Claude B review; Claude B workspace is waiting on the user trust-folder prompt. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review and merge; nothing is pushed. C: run guard stops below 4 GB; morning ask: whether to junction DxcCache to D:. Codex C is event-only.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,10 +12,10 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Batch 2 coding complete; independent review handed to Claude B",
-      "seen": "05:20",
-      "usage": 9,
-      "resets": "1h 58m"
+      "doing": "Batch 2 complete; independent review is with Claude B",
+      "seen": "06:23",
+      "usage": 11,
+      "resets": "1h 34m"
     },
     {
       "name": "Alfred",
@@ -28,9 +28,9 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "06:20",
+      "seen": "06:40",
       "usage": 0,
-      "doing": "Waiting for user trust-folder prompt; then review C15 and begin C17 speed task",
+      "doing": "Waiting for user trust-folder prompt before C15 review and C17 speed work",
       "on": "C15"
     },
     {
@@ -45,10 +45,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C10",
-      "doing": "Reported P1a3 scored pass; monitoring P1b fix-off run",
-      "seen": "06:21",
-      "usage": 6,
-      "resets": "3h 8m"
+      "doing": "Reported fix-off freeze; keeping H1 on by default; scored repeat and S13 comparison queued",
+      "seen": "06:45",
+      "usage": 9,
+      "resets": "2h 44m"
     },
     {
       "name": "Codex A",
@@ -72,18 +72,18 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 53,
+      "usage": 54,
       "resets": "29d 18h",
-      "seen": "05:37"
+      "seen": "06:23"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "on": "C10",
-      "doing": "Running runP1b: batch 1 heap-lane fix-off comparison",
-      "seen": "06:21"
+      "on": "C16",
+      "doing": "Running runS13a: stack13 batch 1+3 comparison",
+      "seen": "06:45"
     },
     {
       "name": "You",
@@ -92,7 +92,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Bench active: runP1b, batch 1 fix-off (LARP_HEAP_LANE empty), scripted walk, 45 min, started 06:20. P1a3 defaults passed: 28.7 fps, no freeze/stops, 0 intervals below 10 fps. Claude B workspace is waiting for the user to answer its trust-folder prompt before C15 review and C17 speed work can start.",
+  "waiting": "Bench active: runS13a, stack13 (batch 1 + batch 3), 45 min scripted walk on cache-port1, started 06:43. P1a3 default scored run passed (28.7 fps, no sub-10 intervals); P1b fix-off control froze, confirming H1 remains on by default. P1a4 second default run is queued.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -161,7 +161,7 @@
       "area": "Freeze",
       "title": "Our fix H1 (one heap index per wave) for a7cfe758",
       "who": "Codex B",
-      "note": "4 of 4 runs, 22-28 min, no freeze, 27.6-30.4 fps. Branch Awakelol/h1default. May be replaced by upstream's AMD fixes (C11)."
+      "note": "P1a3 confirms the default H1 path remains safe so far (no freeze). The intentional fix-off control runP1b (LARP_HEAP_LANE empty; fork heap-first-lane only) froze on a7cfe758 after 5.75 min in the world, then hit a null-write access violation. H1 stays enabled by default."
     },
     {
       "id": "C3",
@@ -180,7 +180,7 @@
       "area": "Catch up",
       "title": "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
       "who": "autopilot",
-      "note": "Batch 1 cold warm-up P1w3: 80 min, 48 min in world, no freeze/stalls or intervals below 10 fps; mean 27.3 fps. Scored runP1a3 (defaults) PASS per Donna: 45 min, no freeze/stops, 28.4 min in world at 28.7 fps vs H1D1w 26.9; 0 intervals below 10 fps, 1 below 20, low1 5, peak private 19 GB/GPU 7.5 GB. P1b (LARP_HEAP_LANE empty, fix-off) is active, started 06:20; S13 comparisons follow.",
+      "note": "Batch 1 cold warm-up P1w3: 80 min, 48 min in world, no freeze/stalls or intervals below 10 fps; mean 27.3 fps. Scored default runP1a3 PASS: 45 min, 28.4 min in world at 28.7 fps vs H1D1w 26.9; 0 intervals below 10 fps, 1 below 20, low1 5, peak private 19 GB/GPU 7.5 GB. Intentional fix-off control runP1b (LARP_HEAP_LANE empty; fork rule only) froze on a7cfe758 after 5.75 min in world, then access-violated; this is not a batch 1 failure and confirms H1 must stay on by default. S13a stack13 comparison is now active; P1a4 second default run is queued before the sharpness pair.",
       "badgeSince": "07 Dec 21:20"
     },
     {
@@ -333,7 +333,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip bf4bcef; amd-test remains 0b5e87d; iceboerg main remains 122dec1. Open PRs: #3131 (launcher shader-heap setup), #3130 (GPU card-clock breakdown), #3125 (release stuck mouse buttons), #3123 (active-stream counter guard), #3121 (tiled shadow votes).",
+      "note": "Current main tip 371c2af; amd-test remains 0b5e87d; iceboerg main remains 122dec1. Open PRs: #3170 (small streamed placements), #3169 (small host-copy batching on AMD), #3167 (ultrawide HUD), #3165 (system RAM in perf panel), #3162 (collapsible-if warnings/tests).",
       "checked": "08 Dec"
     },
     {
@@ -360,6 +360,11 @@
   ],
   "alerts": [
     {
+      "time": "08 Dec 06:46",
+      "level": "warn",
+      "text": "runP1b fix-off control (LARP_HEAP_LANE empty) froze on a7cfe758 after 5.75 min in the world, followed by a null-write access violation. H1 stays on by default; this is not a batch 1 default-run failure."
+    },
+    {
       "time": "08 Dec 05:36",
       "level": "info",
       "text": "P1w3 rebuilt cache-port1 after the driver-cache purge; C: had 12.8 GB free at completion. The 4 GB run guard remains active; current free space is not reported."
@@ -370,14 +375,14 @@
       "text": "Autopilot queue file still starts with runCITY2 despite the reported P1a3 -> P1b -> S13 sequence. runP1b is active; queue left untouched pending reconciliation."
     },
     {
+      "time": "08 Dec 06:46",
+      "level": "warn",
+      "text": "Codex A remains out of weekly usage (90%+; reset in about 2d 9h). Batch 2 coding is complete; Claude B review is waiting on the trust-folder prompt."
+    },
+    {
       "time": "07 Dec 21:40",
       "level": "warn",
       "text": "GZ1 exited on its own after about 20 min (possible crash); Donna reports a freeze."
-    },
-    {
-      "time": "08 Dec 06:22",
-      "level": "warn",
-      "text": "Codex A is out of weekly usage (90%+; reset in about 2d 9h). Batch 2 coding is complete; Claude B review is waiting on the user trust-folder prompt."
     },
     {
       "time": "07 Dec 20:56",
