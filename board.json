@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 21:55",
+  "updated": "07 Dec 22:14",
   "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge; watcher pauses if C: drops below 5 GB. Morning report to user.",
   "agents": [
     {
@@ -12,11 +12,11 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Reviewing completed batch 3",
+      "doing": "Reviewed port3fd/port3all PASS; port2 T1-T5 pre-review found no blockers, follow-ups noted for T6/T7",
       "on": "C16",
-      "seen": "21:55",
+      "seen": "21:50",
       "usage": 2,
-      "resets": "4h 55m"
+      "resets": "4h 40m"
     },
     {
       "name": "Alfred",
@@ -44,10 +44,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C15",
-      "doing": "Coordinating batch 2 pause; Codex A T1-T5 done uncommitted, T6-T7 remain",
-      "seen": "21:53",
+      "doing": "Coordinating overnight ports; Codex A resumes T6/T7 after reset at 00:48",
+      "seen": "22:01",
       "usage": 29,
-      "resets": "1h 35m"
+      "resets": "1h 20m"
     },
     {
       "name": "Codex A",
@@ -56,7 +56,7 @@
       "role": "Coding worker",
       "seen": "19:48",
       "on": "C15",
-      "doing": "T1-T5 complete but uncommitted; T6-T7 remain until usage reset"
+      "doing": "T1-T5 done but uncommitted; T6 partly done (56 tests pass); T7 not started; resume after 00:48 reset"
     },
     {
       "name": "Codex B",
@@ -64,7 +64,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 54,
-      "resets": "3h 9m",
+      "resets": "2h 54m",
       "seen": "20:03"
     },
     {
@@ -73,9 +73,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 41,
+      "usage": 42,
       "resets": "29d 18h",
-      "seen": "21:51"
+      "seen": "21:56"
     },
     {
       "name": "autopilot",
@@ -84,7 +84,7 @@
       "role": "Runs the bench queue by itself",
       "on": "C14",
       "doing": "Running step 2; H1D1w warm rerun in progress",
-      "seen": "21:55"
+      "seen": "22:12"
     },
     {
       "name": "You",
@@ -276,7 +276,7 @@
       "area": "Fork test",
       "title": "Step 2: each fork as-is on the RX 7600",
       "who": "autopilot",
-      "note": "ICE2 (iceboerg 4.5.1 as-is): 28.5 min, 31.4 fps, no freeze. H1D1 finished its 60-minute run (results recorded; no lead-reported summary yet). GZ1 (Gimzzy 3.0.0) froze at about 20 min; one run only, not a verdict. LC1 (larpcity v1.2.1 AMD as-is) completed 60 min with no freeze, about 27.7 fps in the world and 6.9 GB peak VRAM. H1D1w, our warm rerun, is now running; P1w/P1a/P1b and the native/Series X sharpness pair remain queued after the fork runs.",
+      "note": "ICE2 (iceboerg 4.5.1 as-is): 28.5 min, 31.4 fps, no freeze. H1D1 finished its 60-minute run (results recorded; no lead-reported summary yet). GZ1 (Gimzzy 3.0.0) froze at about 20 min; one run only, not a verdict. LC1 (larpcity v1.2.1 AMD as-is) completed 60 min with no freeze, about 27.7 fps in the world and 6.9 GB peak VRAM. H1D1w, our warm rerun, is running (mem.csv updated 22:12); P1w/P1a/P1b and the native/Series X sharpness pair remain queued after the fork runs.",
       "badge": "NEW",
       "badgeSince": "07 Dec 17:46"
     },
@@ -289,7 +289,7 @@
       "who": "Codex A",
       "badge": "MOVED",
       "badgeSince": "07 Dec 21:20",
-      "note": "First piece tested (the merge-order test requested in batch 1 review); checks passed and Donna committed it as 4e346b3 on port2. Groups T1-T5 are done but uncommitted; at last check lint and release build were clean, 67 tests passed, and all 87 replacement shaders loaded with none missing. Codex A ran out of 5-hour usage during batch 2; T6-T7 remain."
+      "note": "First piece tested (the merge-order test requested in batch 1 review); Donna committed it as 4e346b3 on Awakelol/port2. T1-T5 are done but uncommitted; last checks: lint/release clean, 67 tests pass, 87 replacement shaders loaded, none missing. Codex A hit its 5-hour limit mid-T6; T6 is partly done (56 tests pass), T7 not started. Claude A pre-review of T1-T5 found no blockers; SHOULD-FIX in T6/T7: hash translator names only in the cache key (runtime-only LARP_PORT_OFF arms currently trigger ~30-minute cold shader rebuilds), and clear the fsr.rs version_desc clippy warning. Resume after 00:48."
     },
     {
       "id": "C16",
@@ -300,7 +300,7 @@
       "who": "Claude A",
       "badge": "MOVED",
       "badgeSince": "07 Dec 21:55",
-      "note": "All three parts (freeze safety, memory, display/audio) are coded and combined on main as 16d01ce; tests pass (Donna). Claude A reviewing; runs after batch 1 merges."
+      "note": "Batch 3 parts (freeze safety, memory, display/audio) combined on branch Awakelol/port3all as 16d01ce; tests pass (Donna). Claude A reviewed port3fd 268236c + port3all 16d01ce PASS. Runs after batch 1 merges."
     },
     {
       "id": "C17",
@@ -333,7 +333,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip ecbd66e (GPU pipeline warming and worker boosts). amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs include #2566 (prebuild list scratch chunks), #2565 (drop superseded fed-heap copies), and #2564 (hoist loop-invariant shader instructions).",
+      "note": "Current main tip ecbd66e; amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs: #2583 (GE-Proton tarballs), #2582 (DirectStorage prefetch), #2581 (batch graphics helper lists), #2580 (RDNA4 f16 narrowing), #2578 (upload heaps ahead).",
       "checked": "07 Dec"
     },
     {
@@ -360,19 +360,19 @@
   ],
   "alerts": [
     {
-      "time": "07 Dec 21:55",
-      "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 8h 5m."
-    },
-    {
-      "time": "07 Dec 21:55",
-      "level": "warn",
-      "text": "Codex A exhausted its 5-hour usage during batch 2; resets at 00:48. Last weekly reading was 94%; current usage is unavailable. T1-T5 are uncommitted and T6-T7 remain."
-    },
-    {
-      "time": "07 Dec 21:55",
+      "time": "07 Dec 22:14",
       "level": "warn",
       "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
+    },
+    {
+      "time": "07 Dec 22:14",
+      "level": "warn",
+      "text": "Claude B is at 100% weekly usage; reset in about 7h 50m."
+    },
+    {
+      "time": "07 Dec 22:14",
+      "level": "warn",
+      "text": "Codex A exhausted its 5-hour usage mid-T6; resets at 00:48. Last weekly reading was 94%; current usage is unavailable. T1-T5 are uncommitted, T6 partly done (56 tests pass), and T7 is not started."
     },
     {
       "time": "07 Dec 21:40",
