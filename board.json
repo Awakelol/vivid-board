@@ -15,8 +15,8 @@
       "doing": "Reviewing completed batch 3",
       "on": "C16",
       "seen": "21:55",
-      "usage": 45,
-      "resets": "now"
+      "usage": 2,
+      "resets": "4h 55m"
     },
     {
       "name": "Alfred",
@@ -43,22 +43,20 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "on": "C16",
-      "doing": "Coordinating batch 3 review; H1D1w remains active",
-      "seen": "21:55",
-      "usage": 28,
-      "resets": "1h 40m"
+      "on": "C15",
+      "doing": "Coordinating batch 2 pause; Codex A T1-T5 done uncommitted, T6-T7 remain",
+      "seen": "21:53",
+      "usage": 29,
+      "resets": "1h 35m"
     },
     {
       "name": "Codex A",
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "usage": 91,
-      "resets": "2h 58m",
       "seen": "19:48",
       "on": "C15",
-      "doing": "Continuing batch 2 T1-T7"
+      "doing": "T1-T5 complete but uncommitted; T6-T7 remain until usage reset"
     },
     {
       "name": "Codex B",
@@ -66,7 +64,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 54,
-      "resets": "3h 13m",
+      "resets": "3h 9m",
       "seen": "20:03"
     },
     {
@@ -75,9 +73,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 40,
+      "usage": 41,
       "resets": "29d 18h",
-      "seen": "21:41"
+      "seen": "21:51"
     },
     {
       "name": "autopilot",
@@ -86,7 +84,7 @@
       "role": "Runs the bench queue by itself",
       "on": "C14",
       "doing": "Running step 2; H1D1w warm rerun in progress",
-      "seen": "21:50"
+      "seen": "21:55"
     },
     {
       "name": "You",
@@ -291,7 +289,7 @@
       "who": "Codex A",
       "badge": "MOVED",
       "badgeSince": "07 Dec 21:20",
-      "note": "First piece tested (the merge-order test requested in batch 1 review); checks passed. Donna committed it as 4e346b3 on port2; Codex A continues T1-T7 without attempting commits."
+      "note": "First piece tested (the merge-order test requested in batch 1 review); checks passed and Donna committed it as 4e346b3 on port2. Groups T1-T5 are done but uncommitted; at last check lint and release build were clean, 67 tests passed, and all 87 replacement shaders loaded with none missing. Codex A ran out of 5-hour usage during batch 2; T6-T7 remain."
     },
     {
       "id": "C16",
@@ -335,7 +333,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip ecbd66e (GPU pipeline warming and worker boosts). amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs include #2563 (live crowd/traffic/draw-distance sliders), #2562 (opt-in rehydrated RT reuse), and #2557 (reversible NVIDIA shader heap setup).",
+      "note": "Current main tip ecbd66e (GPU pipeline warming and worker boosts). amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs include #2566 (prebuild list scratch chunks), #2565 (drop superseded fed-heap copies), and #2564 (hoist loop-invariant shader instructions).",
       "checked": "07 Dec"
     },
     {
@@ -364,15 +362,15 @@
     {
       "time": "07 Dec 21:55",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 8h 10m."
+      "text": "Claude B is at 100% weekly usage; reset in about 8h 5m."
     },
     {
       "time": "07 Dec 21:55",
       "level": "warn",
-      "text": "Codex A is at 91% 5-hour and 94% weekly usage; resets in about 2h 58m and 2d 19h."
+      "text": "Codex A exhausted its 5-hour usage during batch 2; resets at 00:48. Last weekly reading was 94%; current usage is unavailable. T1-T5 are uncommitted and T6-T7 remain."
     },
     {
-      "time": "07 Dec 21:40",
+      "time": "07 Dec 21:55",
       "level": "warn",
       "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
     },
