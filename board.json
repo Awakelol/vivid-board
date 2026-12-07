@@ -1,6 +1,6 @@
 {
-    "updated":  "07 Dec 16:45",
-    "lead":  "Donna (Claude C) with Claude A; Codex B worker",
+    "updated":  "07 Dec 17:12",
+    "lead":  "Donna (Claude C) leads VIvid-8GB with Claude A; Codex B worker; P1 finished and parked because larpcity has the same fix",
     "agents":  [
                    {
                        "name":  "Claude A",
@@ -12,9 +12,9 @@
                        "aliases":  [
                                        "Claude"
                                    ],
-                       "usage":  89,
-                       "resets":  "7m",
-                       "seen":  "16:45"
+                       "usage":  11,
+                       "resets":  "4h 39m",
+                       "seen":  "17:12"
                    },
                    {
                        "name":  "Alfred",
@@ -28,7 +28,7 @@
                                        "Claude B"
                                    ],
                        "usage":  0,
-                       "seen":  "16:45"
+                       "seen":  "17:12"
                    },
                    {
                        "name":  "Donna",
@@ -41,9 +41,9 @@
                                    ],
                        "img":  "img/donna.png",
                        "accent":  "#4100f5",
-                       "usage":  16,
-                       "resets":  "1h 46m",
-                       "seen":  "16:45"
+                       "usage":  23,
+                       "resets":  "1h 19m",
+                       "seen":  "17:12"
                    },
                    {
                        "name":  "Codex A",
@@ -68,7 +68,10 @@
                        "group":  "keeper",
                        "kind":  "codex",
                        "role":  "Keeps this board up to date",
-                       "doing":  "Keeps this board up to date"
+                       "doing":  "Keeps this board up to date",
+                       "usage":  1,
+                       "resets":  "29d 23h",
+                       "seen":  "16:50"
                    },
                    {
                        "name":  "autopilot",
@@ -87,7 +90,7 @@
                        "role":  "Final call on plans and merges"
                    }
                ],
-    "waiting":  "YOU: the plan (stay on cnf, port the forks\u0027 fixes). Bench paused on your order; no runs until you say continue.",
+    "waiting":  "Bench paused by order since 15:00; no runs until the user says continue. Plan: stay on cnf and port the forks improvements by default after testing each fork as-is.",
     "lanes":  {
                   "PORT":  "the base, forks, tools and the public repository",
                   "CPU":  "speed and memory: waits, streaming, 8 GB",
@@ -175,7 +178,7 @@
                       "area":  "Catch up",
                       "title":  "Port larpcity\u0027s fixes onto our cnf base (two-heap shaders, AMD freeze, render scale)",
                       "who":  "Donna",
-                      "note":  "larpcity/larp is a community fork of the same 05 Dec cnf drop, 506 commits on. We copy what we need (GPL-3.0, with credit)."
+                      "note":  "Fork inventory complete (reading only, no runs): tasks/FORK-INVENTORY-CNF.md covers larpcity amd-test and iceboerg 4.5.1 across 8 areas with a port order. larpcity/larp is a community fork of the same 05 Dec cnf drop; candidate fixes are ported after testing each fork as-is."
                   },
                   {
                       "id":  "C13",
@@ -203,7 +206,7 @@
                       "area":  "Forks",
                       "title":  "Forks cloned and read",
                       "who":  "Donna",
-                      "note":  "larpcity/larp (19 MB) and iceboerg00/larp-amd (9 MB), both GPL-3.0, in XboxGameTest\forks."
+                      "note":  "Forks cloned locally and read-only: larpcity/larp and iceboerg00/larp-amd."
                   },
                   {
                       "id":  "C20",
@@ -213,7 +216,7 @@
                       "area":  "Speckles",
                       "title":  "Speckled water/smoke/reflections: replacements built for the wrong heap size",
                       "who":  "Codex B",
-                      "note":  "Our P1 works; larpcity did the same on 05 Dec (9c0d435). We take whichever ports cleaner."
+                      "note":  "Our P1 works; larpcity did the same on 05 Dec (9c0d435). Codex B finished this P1; it is parked because larpcity has the same fix."
                   },
                   {
                       "id":  "C21",
@@ -264,7 +267,36 @@
                   }
               ],
     "repos":  [
-
+                  {
+                      "repo":  "larpcity/larp",
+                      "name":  "larpcity",
+                      "role":  "Source",
+                      "why":  "Community fork of the same 05 Dec cnf drop, 506 commits on; two-heap shaders, AMD freeze work, and render scale are candidates to port.",
+                      "branch":  "amd-test",
+                      "watch":  "v1.2.1 AMD",
+                      "cards":  "C10 C11 C20 C21"
+                  },
+                  {
+                      "repo":  "iceboerg00/larp-amd",
+                      "name":  "iceboerg",
+                      "role":  "Compare",
+                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2–3 fps faster in one run.",
+                      "watch":  "4.5.1",
+                      "cards":  "C11 C31 C40"
+                  },
+                  {
+                      "name":  "Gimzzy LARP 3.0.0",
+                      "role":  "Compare",
+                      "why":  "Community build released on its own Discord channel; memory caps and stutter work are candidates to compare.",
+                      "cards":  "C13",
+                      "checked":  "07 Dec"
+                  },
+                  {
+                      "repo":  "Awakelol/vivid-board",
+                      "name":  "VIvid Board",
+                      "role":  "Reference",
+                      "why":  "Project board for the VIvid team."
+                  }
               ],
     "alerts":  [
                    {
