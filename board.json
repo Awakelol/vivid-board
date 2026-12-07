@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 22:14",
+  "updated": "07 Dec 22:26",
   "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge; watcher pauses if C: drops below 5 GB. Morning report to user.",
   "agents": [
     {
@@ -12,11 +12,11 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Reviewed port3fd/port3all PASS; port2 T1-T5 pre-review found no blockers, follow-ups noted for T6/T7",
+      "doing": "Reviewed port3all PASS and confirmed the P3a/P3b cache comparison plan",
       "on": "C16",
-      "seen": "21:50",
-      "usage": 2,
-      "resets": "4h 40m"
+      "seen": "22:19",
+      "usage": 4,
+      "resets": "4h 25m"
     },
     {
       "name": "Alfred",
@@ -43,11 +43,11 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "on": "C15",
-      "doing": "Coordinating overnight ports; Codex A resumes T6/T7 after reset at 00:48",
-      "seen": "22:01",
-      "usage": 29,
-      "resets": "1h 20m"
+      "on": "C14",
+      "doing": "Reported H1D1w results; coordinating P1w and batch 3 A/B order",
+      "seen": "22:20",
+      "usage": 31,
+      "resets": "1h 5m"
     },
     {
       "name": "Codex A",
@@ -64,7 +64,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 54,
-      "resets": "2h 54m",
+      "resets": "2h 39m",
       "seen": "20:03"
     },
     {
@@ -73,18 +73,18 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 42,
+      "usage": 45,
       "resets": "29d 18h",
-      "seen": "21:56"
+      "seen": "22:14"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "on": "C14",
-      "doing": "Running step 2; H1D1w warm rerun in progress",
-      "seen": "22:12"
+      "on": "C10",
+      "doing": "Running runP1w: batch 1 cold-cache warm-up, unscored except freeze",
+      "seen": "22:25"
     },
     {
       "name": "You",
@@ -93,7 +93,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "",
+  "waiting": "Bench active: runP1w, batch 1 cold-cache warm-up (120 min; unscored except freeze), started 22:15. Queue currently begins with runCITY2, while Donna?s 22:18 update places P3a/P3b after P1b; schedule discrepancy flagged for lead reconciliation.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -181,7 +181,7 @@
       "area": "Catch up",
       "title": "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
       "who": "autopilot",
-      "note": "Reviewed PASS by Claude A. Waiting for batch 1 runs after the fork runs: P1w cold warm-up, P1a defaults, P1b fix-off, then the native/Series X sharpness pair.",
+      "note": "Reviewed PASS by Claude A. Batch 1 runP1w is active (cold-cache warm-up, 120 min, unscored except freeze). Donna?s intended sequence is P1w -> P1a -> P1b, then batch 3 P3a/P3b before the sharpness pair. However, autopilot-queue.txt currently starts with runCITY2; order mismatch flagged for lead reconciliation.",
       "badgeSince": "07 Dec 21:20"
     },
     {
@@ -276,7 +276,7 @@
       "area": "Fork test",
       "title": "Step 2: each fork as-is on the RX 7600",
       "who": "autopilot",
-      "note": "ICE2 (iceboerg 4.5.1 as-is): 28.5 min, 31.4 fps, no freeze. H1D1 finished its 60-minute run (results recorded; no lead-reported summary yet). GZ1 (Gimzzy 3.0.0) froze at about 20 min; one run only, not a verdict. LC1 (larpcity v1.2.1 AMD as-is) completed 60 min with no freeze, about 27.7 fps in the world and 6.9 GB peak VRAM. H1D1w, our warm rerun, is running (mem.csv updated 22:12); P1w/P1a/P1b and the native/Series X sharpness pair remain queued after the fork runs.",
+      "note": "ICE2 (iceboerg 4.5.1 as-is): 28.5 min, 31.4 fps, no freeze. H1D1w (warm h1d candidate): full 45 min, no freeze (5/5 freeze-fix runs); 28.3 min in world at 26.9 fps mean, 18 five-second intervals below 10 fps clustered in the first ~11 min after world entry, low1 0.4 fps, peak VRAM 7.4 GB. Claude A sees a location/stream-in effect at high VRAM; compare the early walk segment and peak memory in batch 3. GZ1 froze at about 20 min (one run only); LC1 completed 60 min without freeze at ~27.7 fps, peak VRAM 6.9 GB. runP1w batch 1 cold-cache warm-up is now running; Donna plans P3a/P3b after P1b and before the sharpness pair.",
       "badge": "NEW",
       "badgeSince": "07 Dec 17:46"
     },
@@ -360,17 +360,22 @@
   ],
   "alerts": [
     {
+      "time": "07 Dec 22:26",
+      "level": "warn",
+      "text": "Autopilot queue starts with runCITY2, but Donna?s reported test order places P3a/P3b after P1b. Queue left untouched; lead reconciliation needed."
+    },
+    {
       "time": "07 Dec 22:14",
       "level": "warn",
       "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
     },
     {
-      "time": "07 Dec 22:14",
+      "time": "07 Dec 22:26",
       "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 7h 50m."
+      "text": "Claude B is at 100% weekly usage; reset in about 7h 35m."
     },
     {
-      "time": "07 Dec 22:14",
+      "time": "07 Dec 22:26",
       "level": "warn",
       "text": "Codex A exhausted its 5-hour usage mid-T6; resets at 00:48. Last weekly reading was 94%; current usage is unavailable. T1-T5 are uncommitted, T6 partly done (56 tests pass), and T7 is not started."
     },
