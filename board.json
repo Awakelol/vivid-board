@@ -1,6 +1,6 @@
 {
-  "updated": "08 Dec 01:56",
-  "lead": "Overnight order: batch 3 x2 -> batch 1 x2 -> batch 1+3 stack x2 -> sharpness pair. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review and merge; merge only after two runs pass under the standing user OK; nothing is pushed. C: guard stops runs below 4 GB free. Codex C is event-only; Donna will not send manual wakes.",
+  "updated": "08 Dec 02:40",
+  "lead": "Overnight order: batch 3 x2 -> P3c isolation (lasting_pipelines/compiler_crash off) -> batch 1 x2 -> batch 1+3 stack x2 -> sharpness pair. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review and merge; merge only after two runs pass under the standing user OK; nothing is pushed. C: guard stops runs below 4 GB free. Codex C is event-only; Donna will not send manual wakes.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,11 +12,11 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Finishing batch 2 T6/T7 after taking over from Codex A",
+      "doing": "Reading the port3all pipeline-stall stacks; owns batch 2 T6/T7",
       "on": "C15",
-      "seen": "01:46",
-      "usage": 18,
-      "resets": "55m"
+      "seen": "02:38",
+      "usage": 21,
+      "resets": "11m"
     },
     {
       "name": "Alfred",
@@ -31,7 +31,7 @@
       ],
       "seen": "01:38",
       "usage": 0,
-      "doing": "Queued for batch 4 speed after Claude B weekly reset, about 06:15",
+      "doing": "Queued for batch 4 speed after weekly reset, about 06:15",
       "on": "C17"
     },
     {
@@ -45,11 +45,11 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "on": "C10",
-      "doing": "Coordinating overnight test order, C: guard, and handoffs",
-      "seen": "01:55",
-      "usage": 18,
-      "resets": "2h 34m"
+      "on": "C16",
+      "doing": "Reported batch 3 run 1 stalls; coordinating P3b defaults and P3c isolation",
+      "seen": "02:38",
+      "usage": 21,
+      "resets": "1h 51m"
     },
     {
       "name": "Codex A",
@@ -73,9 +73,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 50,
+      "usage": 51,
       "resets": "29d 18h",
-      "seen": "01:55"
+      "seen": "01:56"
     },
     {
       "name": "autopilot",
@@ -83,8 +83,8 @@
       "kind": "bot",
       "role": "Runs the bench queue by itself",
       "on": "C16",
-      "doing": "Running runP3a: port3all batch 3 A/B on warm h1d cache",
-      "seen": "01:55"
+      "doing": "Running runP3b: port3all batch 3 defaults on warm h1d cache",
+      "seen": "02:39"
     },
     {
       "name": "You",
@@ -93,7 +93,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Bench active: runP3a, port3all batch 3 A/B on warm cache-h1d, 45 min scripted walk, started 01:47. runP3drive completed (gentler user drive: RAM flat 18-19 GB, 32-34 fps for 50 min; not proof). Queue file still begins runCITY2 despite Donna reporting P3a/P3b -> P1a2/P1b -> S13a/S13b -> sharpness; reconcile order before relying on queue.",
+  "waiting": "Bench active: runP3b, port3all batch 3 defaults on warm cache-h1d, 45 min scripted walk, started 02:34. runP3a completed with two long pipeline stalls; P3c isolation with lasting_pipelines and compiler_crash off is queued after P3b.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -301,7 +301,7 @@
       "who": "Claude A",
       "badge": "MOVED",
       "badgeSince": "07 Dec 21:55",
-      "note": "Batch 3 combined on Awakelol/port3all as 16d01ce; Claude A review PASS. User free-drive on runP3drive: RAM stayed flat at 18-19 GB for 50 min at 32-34 fps; gentler drive than the batch 1 spill test, encouraging but not proof. Current runP3a is port3all on the warm h1d cache (45 min scripted walk); P3b follows."
+      "note": "Batch 3 combined on Awakelol/port3all as 16d01ce; Claude A review PASS. runP3drive: gentler 50-min user drive, RAM flat at 18-19 GB and 32-34 fps (encouraging, not proof). runP3a (45 min): no device removal; mean 25.6 fps, 15 intervals below 10 fps (vs 18 on H1D1w), 24 below 20 (vs 36), over200=10 (vs 1), peak private memory 20 GB. Two long no-frame picture stalls of 37-60+ seconds occurred while pipeline workers were busy (none on base). runP3b defaults is active; runP3c isolation with LARP_PORT_OFF=lasting_pipelines,compiler_crash is queued."
     },
     {
       "id": "C17",
@@ -334,7 +334,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip 6410ff7; amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs: #2802 (Radeon title-image crash docs), #2800 (reviewer suite), #2798 (AVX2 convolution), #2791 (audio decode offload), #2790 (zip log inclusion).",
+      "note": "Current main tip 7c24b49; amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs: #2843 (warm cached pipeline startup), #2840 (RT local-shadow setting note), #2839 (heap pass avoids revisiting own slots), #2838 (matching PR patches tool), #2837 (deferred translation/audio offload).",
       "checked": "08 Dec"
     },
     {
@@ -361,24 +361,29 @@
   ],
   "alerts": [
     {
+      "time": "08 Dec 02:40",
+      "level": "warn",
+      "text": "runP3a (batch 3) had two no-frame stalls lasting 37-60+ seconds while pipeline workers were busy; no device removal. P3c isolation with lasting_pipelines and compiler_crash disabled is queued."
+    },
+    {
       "time": "08 Dec 01:54",
       "level": "info",
       "text": "C: fell to 4.2 GB during batch 1 driver-cache growth; the run stopped, the 15 GB cache was removed, and a 4 GB run guard was added. C: now has 18.5 GB free; D: has 41 GB after cleanup."
     },
     {
+      "time": "08 Dec 02:40",
+      "level": "warn",
+      "text": "Claude B is at 100% weekly usage; reset in about 3h 21m."
+    },
+    {
+      "time": "08 Dec 02:40",
+      "level": "warn",
+      "text": "Codex A is out of weekly usage (90%+; reset in about 2d 13h). T1-T5 and cache/FSR fixes are committed; Claude A owns C15 and is finishing T6/T7."
+    },
+    {
       "time": "08 Dec 01:47",
       "level": "warn",
       "text": "Autopilot queue file still starts with runCITY2 although Donna reports the new order beginning with P3a. runP3a is active; queue was left untouched pending reconciliation."
-    },
-    {
-      "time": "08 Dec 01:54",
-      "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 4h 9m."
-    },
-    {
-      "time": "08 Dec 01:54",
-      "level": "warn",
-      "text": "Codex A is out of weekly usage (90%+; reset in about 2d 14h). T1-T5 and cache/FSR fixes are committed; Claude A owns C15 and is finishing T6/T7."
     },
     {
       "time": "07 Dec 21:40",
