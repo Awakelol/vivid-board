@@ -1,5 +1,5 @@
 {
-  "updated": "07 Dec 21:40",
+  "updated": "07 Dec 20:56",
   "lead": "Overnight: fork runs, then batch 1 runs (cold warm-up, defaults, fix-off), then the sharpness pair (native vs Series X). Batches 2 and 3-rest are coded/reviewed overnight; merge each into main only after its two runs pass (standing user OK); nothing is pushed. User asleep: Claude A gives a second opinion on every review and merge. Morning report to user.",
   "agents": [
     {
@@ -16,7 +16,7 @@
       "on": "C10",
       "seen": "21:08",
       "usage": 42,
-      "resets": "1h 10m"
+      "resets": "56m"
     },
     {
       "name": "Alfred",
@@ -29,8 +29,7 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "06:28",
-      "usage": 0
+      "seen": "06:28"
     },
     {
       "name": "Donna",
@@ -44,10 +43,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C14",
-      "doing": "Monitoring fork runs; reported GZ1 hang and LC1 is running",
-      "seen": "21:40",
+      "doing": "Watcher restarted for LC1, H1D1w and five batch 1 runs; pauses if C: drops below 5 GB",
+      "seen": "20:46",
       "usage": 23,
-      "resets": "2h 50m"
+      "resets": "2h 35m"
     },
     {
       "name": "Codex A",
@@ -55,7 +54,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 20,
-      "resets": "4h 9m",
+      "resets": "3h 54m",
       "seen": "19:48",
       "on": "C15"
     },
@@ -65,7 +64,7 @@
       "kind": "codex",
       "role": "Coding worker",
       "usage": 11,
-      "resets": "4h 24m",
+      "resets": "4h 9m",
       "seen": "20:03",
       "on": "C16",
       "doing": "Batch 3: Part F built; memory, display and audio-stall remain"
@@ -76,9 +75,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 32,
-      "resets": "29d 20h",
-      "seen": "20:26"
+      "usage": 33,
+      "resets": "29d 19h",
+      "seen": "20:41"
     },
     {
       "name": "autopilot",
@@ -279,7 +278,7 @@
       "area": "Fork test",
       "title": "Step 2: each fork as-is on the RX 7600",
       "who": "autopilot",
-      "note": "ICE2 (iceboerg 4.5.1 as-is): 28.5 min, 31.4 fps, no freeze. H1D1 finished its 60-minute run (results recorded; no lead-reported summary yet). GZ1 (Gimzzy 3.0.0): exited on its own after 20.5 min; Donna reports a GPU hang then device removal, with about 33-36 fps in the world beforehand. One run only, not a verdict. LC1 (larpcity v1.2.1 AMD as-is, 60 min) is running; H1D1w follows, then P1w/P1a/P1b and the native/Series X sharpness pair.",
+      "note": "ICE2 (iceboerg 4.5.1 as-is): 28.5 min, 31.4 fps, no freeze. H1D1 finished its 60-minute run (results recorded; no lead-reported summary yet). GZ1 (Gimzzy 3.0.0): exited on its own after 20.5 min; Donna reports a GPU hang then device removal, with about 33-36 fps in the world beforehand. One run only, not a verdict. LC1 (larpcity v1.2.1 AMD as-is, 60 min) started at 20:27 and remains active; H1D1w follows, then P1w/P1a/P1b and the native/Series X sharpness pair.",
       "badge": "NEW",
       "badgeSince": "07 Dec 17:46"
     },
@@ -335,7 +334,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip b12e587 (CODEOWNERS and CI source guard). amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs include #2493 (empty buffer views), #2491 (gamepad cursor toggle), and #2490 (DualSense/DS4 touchpad support).",
+      "note": "Current main tip b423d5b (governance guidance and project goals). amd-test remains 0b5e87d; iceboerg main remains 52b2746. Open PRs include #2516 (log a lost hook return), #2515 (redact usernames in zip logs), and #2514 (keep compiled pipelines on restart/exit).",
       "checked": "07 Dec"
     },
     {
@@ -362,6 +361,21 @@
   ],
   "alerts": [
     {
+      "time": "07 Dec 20:56",
+      "level": "warn",
+      "text": "runICE0 exited on its own after 42.3 min (possible crash)."
+    },
+    {
+      "time": "07 Dec 20:56",
+      "level": "warn",
+      "text": "Claude B was last reported at 100% weekly usage; current usage is unavailable because sign-in expired."
+    },
+    {
+      "time": "07 Dec 21:40",
+      "level": "warn",
+      "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
+    },
+    {
       "time": "07 Dec 21:40",
       "level": "warn",
       "text": "GZ1 exited on its own after 20.5 min (possible crash); Donna reports a GPU hang followed by device removal."
@@ -370,16 +384,6 @@
       "time": "07 Dec 21:40",
       "level": "info",
       "text": "GZ1 had about 33-36 fps in the world before the hang/device removal; one run only, not a verdict."
-    },
-    {
-      "time": "07 Dec 21:40",
-      "level": "warn",
-      "text": "Claude B is at 100% weekly usage; reset in about 9h 20m."
-    },
-    {
-      "time": "07 Dec 21:30",
-      "level": "warn",
-      "text": "Board publish failed: remote main has commits missing locally, so this update was not published."
     }
   ],
   "moves": [
