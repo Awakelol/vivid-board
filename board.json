@@ -1,515 +1,510 @@
 {
-  "updated": "08 Dec 22:47",
-  "lead": "Iceboerg amd-4.6.1 (42f2cf5) adopted. Step 2 residency priority stays on (A2 26.0 fps/4% under 20 vs A2b off 25.2/10%). Settings sweep on new walk found no reliable memory-setting gain. 720p profile: GPU-bound, ~4.5 ms/frame waiting on ~6800 small texture copies; Alfred?s merge/fence fix is in progress. runA461 (step 3 on 4.6.1) is active; A5 step 4 follows, then cold A6w/A6 step 5. Goal stable 30 fps floor, aim higher, RT on, render >=720p. Nothing merged or pushed without user GO; Claude A second opinion on each review. Morning ask remains DxcCache placement on D:.",
-  "agents": [
-    {
-      "name": "Claude A",
-      "group": "lead",
-      "kind": "claude",
-      "role": "Lead",
-      "img": "img/claude-a.png",
-      "accent": "#ff4632",
-      "aliases": [
-        "Claude"
-      ],
-      "doing": "Carrying selected fixes on iceboerg 4.6.1; step 3 A461 running, step 4 A5 queued",
-      "seen": "20:21",
-      "on": "C42",
-      "usage": 12,
-      "resets": "1h 44m"
-    },
-    {
-      "name": "Alfred",
-      "group": "lead",
-      "kind": "claude",
-      "role": "Lead",
-      "sub": "Claude B",
-      "img": "img/alfred.png",
-      "accent": "#cdf564",
-      "aliases": [
-        "Claude B"
-      ],
-      "seen": "22:45",
-      "doing": "Implementing copy-queue batching and early fence signal from the 720p profile",
-      "on": "C30",
-      "usage": 17,
-      "resets": "1h 44m"
-    },
-    {
-      "name": "Donna",
-      "sub": "Claude C",
-      "group": "lead",
-      "kind": "claude",
-      "role": "Lead",
-      "aliases": [
-        "Claude C"
-      ],
-      "img": "img/donna.png",
-      "accent": "#4100f5",
-      "on": "C42",
-      "doing": "Reported settings sweep, profile result, and 4.6.1 adoption; coordinating A461/A5/A6",
-      "seen": "22:47",
-      "usage": 9,
-      "resets": "1h 57m"
-    },
-    {
-      "name": "Codex A",
-      "group": "worker",
-      "kind": "codex",
-      "role": "Coding worker",
-      "seen": "19:48",
-      "doing": "Reserved for tiny tasks; batch 2 old-base work superseded"
-    },
-    {
-      "name": "Codex B",
-      "group": "worker",
-      "kind": "codex",
-      "role": "Coding worker",
-      "seen": "20:03",
-      "doing": "Reserved for tiny tasks; no current assignment"
-    },
-    {
-      "name": "Codex C",
-      "group": "keeper",
-      "kind": "codex",
-      "role": "Keeps this board up to date",
-      "doing": "Keeps this board up to date",
-      "usage": 59,
-      "seen": "17:12"
-    },
-    {
-      "name": "autopilot",
-      "group": "bench",
-      "kind": "bot",
-      "role": "Runs the bench queue by itself",
-      "on": "C42",
-      "doing": "Running runA461: iceboerg 4.6.1 step 3 on back-and-forth 720p walk",
-      "seen": "22:45"
-    },
-    {
-      "name": "You",
-      "group": "you",
-      "kind": "you",
-      "role": "Final call on plans and merges"
-    }
-  ],
-  "waiting": "Bench active: runA461, cnf-ice461-3 (4.6.1 + step 3), back-and-forth 720p walk, started 22:43. runA5 step 4 is queued next; A6w cold shader warm-up and A6 scored step 5 are queued after it. Alfred is building the copy-queue fix at below-normal priority during A461.",
-  "lanes": {
-    "PORT": "the base, forks, tools and the public repository",
-    "CPU": "speed and memory: waits, streaming, 8 GB",
-    "GPU": "picture, shaders, freezes, ray tracing"
-  },
-  "phases": [
-    {
-      "n": 1,
-      "name": "Make it run",
-      "goal": "cnf draws the world on the RX 7600 with no freeze",
-      "cards": "C1 C2 C3",
-      "state": "done"
-    },
-    {
-      "n": 2,
-      "name": "Rebase on iceboerg 4.6.1",
-      "goal": "Carry selected VIvid fixes onto iceboerg 4.6.1; validate the 30 fps floor, no hitches, RT on, and at least 720p against matched warm baselines.",
-      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42",
-      "state": "now"
-    },
-    {
-      "n": 3,
-      "name": "Clean picture",
-      "goal": "no speckles, sharp image",
-      "cards": "C20 C21",
-      "state": "next"
-    },
-    {
-      "n": 4,
-      "name": "Steady 30",
-      "goal": "30 fps with steady frame times, no 1 fps drops",
-      "cards": "C30 C31",
-      "state": "later"
-    },
-    {
-      "n": 5,
-      "name": "Compare and ship",
-      "goal": "Compare the tested VIvid carry-over build with the iceboerg 4.6 baseline and tracked forks; user GO before any merge or ship.",
-      "cards": "C40 C41",
-      "state": "later"
-    }
-  ],
-  "columns": [
-    "Plan",
-    "Design review",
-    "Implementation",
-    "Review after build",
-    "Testing",
-    "Merged",
-    "Seen by you"
-  ],
-  "cards": [
-    {
-      "id": "C1",
-      "lane": "GPU",
-      "col": "Seen by you",
-      "area": "Freeze",
-      "title": "Found the freeze: lighting shader a7cfe758 hangs the card",
-      "who": "Donna + Claude A",
-      "note": "Device removal or silent hang, every run, 5 s to 12 min."
-    },
-    {
-      "id": "C2",
-      "lane": "GPU",
-      "col": "Testing",
-      "area": "Freeze",
-      "title": "Our fix H1 (one heap index per wave) for a7cfe758",
-      "who": "Codex B",
-      "note": "CNF-only freeze investigation: P1b fix-off froze, but its DXIL matched P1a3; P1a4 also later froze with H1 on. H1 is not a proven fix. User decision: carry H1 onto iceboerg 4.6 only if that base still freezes; investigate the LineWait/watchdog path there."
-    },
-    {
-      "id": "C3",
-      "lane": "PORT",
-      "col": "Seen by you",
-      "area": "Decision",
-      "title": "GO: cnf is our base",
-      "who": "You",
-      "note": "07 Dec 14:08."
-    },
-    {
-      "id": "C10",
-      "lane": "PORT",
-      "col": "Seen by you",
-      "badge": "MOVED",
-      "area": "Catch up",
-      "title": "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
-      "who": "autopilot",
-      "note": "Legacy CNF batch 1 experiments, superseded as the base by the user?s iceboerg 4.6 rebase decision. P1a3 default passed at 28.7 fps/no sub-10 intervals; P1a4 later froze at 40.3 min, so default was 1/2. P1b fix-off froze but had byte-identical DXIL to P1a3. Stack13 (batches 1+3) passed 2/2 without freeze, but those commits were not merged; carry only selected VIvid-owned fixes to ice46.",
-      "badgeSince": "08 Dec 16:07"
-    },
-    {
-      "id": "C13",
-      "lane": "PORT",
-      "col": "Seen by you",
-      "area": "Forks",
-      "title": "Gimzzy 3.0.0 source read",
-      "who": "Donna + Claude A",
-      "note": "Gimzzy 3.0.0 source read: about 63,800 extra lines versus the 05 Dec base. Claude A read-only inventory against cnf source 85b5b41 found 106 changed files, 68 added files or folders, and about 170 new LARP_* switches. No builds or runs. Details: tasks/FORK-INVENTORY-CNF.md."
-    },
-    {
-      "id": "C11",
-      "lane": "GPU",
-      "col": "Seen by you",
-      "badge": "MOVED",
-      "area": "Freeze",
-      "title": "Run larpcity v1.2.1 AMD as-is: does a7cfe758 still freeze there?",
-      "who": "autopilot",
-      "note": "larpcity v1.2.1 AMD as-is: full 60 min, no freeze, 27.7 fps in the world. Reported by Donna.",
-      "badgeSince": "07 Dec 23:16"
-    },
-    {
-      "id": "C12",
-      "lane": "PORT",
-      "col": "Seen by you",
-      "area": "Forks",
-      "title": "Forks cloned and read",
-      "who": "Donna",
-      "note": "Forks cloned locally and read-only: larpcity/larp and iceboerg00/larp-amd."
-    },
-    {
-      "id": "C20",
-      "lane": "GPU",
-      "col": "Plan",
-      "badge": "MOVED",
-      "area": "Speckles",
-      "title": "Speckled water/smoke/reflections: replacements built for the wrong heap size",
-      "who": "Codex B",
-      "note": "Our P1 works; larpcity did the same on 05 Dec (9c0d435). Codex B finished this P1; it is parked because larpcity has the same fix."
-    },
-    {
-      "id": "C21",
-      "lane": "GPU",
-      "col": "Plan",
-      "badge": "NEW",
-      "area": "Blur",
-      "title": "Smeared picture: renders 960x544, FSR stretches to 1080p",
-      "who": "Donna",
-      "note": "Image-quality comparison stays on the plan after the copy-queue and speed work. User requires at least 720p render; test native and Series X profiles, then report render resolution."
-    },
-    {
-      "id": "C30",
-      "lane": "CPU",
-      "col": "Implementation",
-      "badge": "MOVED",
-      "area": "Hitches",
-      "title": "720p frame time: graphics queue waits on thousands of tiny texture copies",
-      "who": "Alfred",
-      "note": "Alfred profiled runP1: 720p is GPU-bound, 36.9 ms/frame = 29.5 ms graphics work + 7.2 ms graphics idle; CPU prep is ~5 ms and compute is unused. Graphics submissions lose ~4.5 ms/frame waiting on a saturated copy queue sending about 6,800 tiny texture copies/frame. The fix is early copy-fence signaling plus merging nearby fed-heap copies into blocks; implementation/build in progress on ice461w, started at below-normal priority during runA461. Memory and texture-setting changes were within noise on the new back-and-forth walk.",
-      "badgeSince": "08 Dec 22:09"
-    },
-    {
-      "id": "C31",
-      "lane": "CPU",
-      "col": "Plan",
-      "area": "Speed",
-      "title": "iceboerg is 2-3 fps faster; find why",
-      "who": "Claude A",
-      "note": "Speed baselines on the new back-and-forth walk: runBF0 (4.6 derived) 26.0 fps; upstream warm 4.6 at 720p 26.6 fps. The 720p profile points to GPU/copy-queue saturation rather than CPU prep; see C30."
-    },
-    {
-      "id": "C40",
-      "lane": "PORT",
-      "col": "Plan",
-      "area": "Compare",
-      "title": "Compare the 4.6.1 carry-over with the upstream baseline",
-      "who": "Donna",
-      "note": "Use the warm 4.6/4.6.1 walks and runBF0 back-and-forth baseline; compare each carry-over build at the same resolution and route. The goal is a stable 30 fps floor without blind porting."
-    },
-    {
-      "id": "C41",
-      "lane": "PORT",
-      "col": "Plan",
-      "area": "Ship",
-      "title": "Merge tested iceboerg 4.6.1 carry-over after your OK",
-      "who": "You",
-      "note": "4.6.1 is the adopted base. No merge or push yet; wait for the staged A/B results, reviews, and your GO."
-    },
-    {
-      "id": "C14",
-      "lane": "PORT",
-      "col": "Testing",
-      "area": "Fork test",
-      "title": "Step 2: each fork as-is on the RX 7600",
-      "who": "autopilot",
-      "note": "Upstream iceboerg amd-4.6.1 (42f2cf5) is now the adopted base. Warm 4.6 runICE46w (720p): 45 min, no freeze/stall/removal, 26.6 fps, peak VRAM 7.0 GB. The 4.6.1 map-close behavior has not yet been retested; runICE46b on 4.6 had a known map-close issue (#650). Current rebase build A461 is the first 4.6.1 step-3 run.",
-      "badge": "NEW",
-      "badgeSince": "07 Dec 17:46"
-    },
-    {
-      "id": "C15",
-      "lane": "GPU",
-      "col": "Seen by you",
-      "area": "Port batch 2",
-      "title": "Port batch 2: remaining translator changes",
-      "who": "You",
-      "badge": "MOVED",
-      "badgeSince": "08 Dec 16:07",
-      "note": "Port2 T1-T7 completed on the old CNF branch (commits f33ac29, 81e08f5, 5255b67, 86d1373); 82 tests, changed-file clippy, and release build passed. Unmerged and unpushed. Superseded by the user?s decision to rebase on iceboerg 4.6 and carry only selected VIvid-owned changes; no independent review or old-base merge is pending."
-    },
-    {
-      "id": "C16",
-      "lane": "CPU",
-      "col": "Seen by you",
-      "area": "Port batch 3",
-      "title": "Port batch 3: runtime, memory caps, watchdog, leaks, display",
-      "who": "You",
-      "badge": "MOVED",
-      "badgeSince": "08 Dec 16:07",
-      "note": "Old CNF batch 3/stack13 test record. P3b warm-cache run: 27.7 fps, 7 intervals below 10 fps, 9 below 20, no stops. Stack13 S13a/S13b both passed without freeze; S13a 30.6 fps, S13b 27.2 fps. P3a stalls were the cleared driver cache. Not merged; the user chose iceboerg 4.6 as the new base, with only useful memory/stall items to carry over."
-    },
-    {
-      "id": "C17",
-      "lane": "CPU",
-      "col": "Testing",
-      "area": "Port batch 4",
-      "title": "iceboerg 4.6.1 step 4: runtime speed improvements",
-      "who": "Claude A",
-      "note": "Step 4 runtime items are built as cnf-ice46-4 on top of 4.6.1: RT structure-map/RwLock and cached VAs, RT triangle transform hoist, and copyback deduplication. 110 tests pass. runA5 is queued after current runA461 for a clean comparison. Translation-changing work is separated into cold step 5.",
-      "badge": "MOVED",
-      "badgeSince": "08 Dec 20:11"
-    },
-    {
-      "id": "C18",
-      "lane": "PORT",
-      "col": "Plan",
-      "area": "Backlog",
-      "title": "Fullscreen compatibility",
-      "note": "Low priority. User reports fullscreen crashes; fixes found in larpcity and iceboerg. Testing requires the user present.",
-      "badge": "NEW",
-      "badgeSince": "07 Dec 21:30"
-    },
-    {
-      "id": "C42",
-      "lane": "PORT",
-      "col": "Implementation",
-      "area": "Rebase",
-      "title": "Rebase selected VIvid fixes onto iceboerg LARP 4.6.1",
-      "who": "Claude A + Alfred",
-      "badge": "NEW",
-      "badgeSince": "08 Dec 17:10",
-      "note": "User adopted iceboerg amd-4.6.1 (42f2cf5). Carry branch Awakelol/ice461 is at 7d13f07. Step 2 residency priority kept: A2 ON 26.0 fps/4% under-20 stretches vs A2b OFF 25.2 fps/10%. Settings sweep on new back-and-forth walk: baseline BF0 26.0 fps; texture distance 0.75 = 26.5/5%, texture cap 2048 = 27.0/3% (only 2 caps fired), low sun shadows = 26.9/2% (+0.9, visual check needed); gains are within noise, no memory-setting fix. Step 3 build cnf-ice461-3 is running as A461; step 4 runtime build cnf-ice46-4 (110 tests) has A5 queued; step 5 shader build cnf-ice46-5 is cold and has A6w warm-up + A6 scored queued. Alfred is building the copy-queue batching/fence fix on a separate branch after profiling found 4.5 ms/frame waiting on ~6800 small texture copies."
-    }
-  ],
-  "repos": [
-    {
-      "repo": "larpcity/larp",
-      "name": "larpcity",
-      "role": "Source",
-      "why": "Community fork of the same 05 Dec cnf drop, 506 commits on; two-heap shaders, AMD freeze work, and render scale are candidates to port.",
-      "branch": "amd-test",
-      "watch": "v1.2.1 AMD",
-      "cards": "C10 C11 C20 C21",
-      "note": "Current main tip 9b3d8db; amd-test remains 0b5e87d; iceboerg main remains 122dec1, with amd-4.6.1 release commit 42f2cf5 adopted. Open PRs: #3792 (LOD scale key), #3576 (F10 frame-cap update), #3575 (unmet present waits), #3574 (selected tab contrast), #3571 (upload heap thrashing).",
-      "checked": "08 Dec"
-    },
-    {
-      "repo": "iceboerg00/larp-amd",
-      "name": "iceboerg",
-      "role": "Compare",
-      "why": "Community AMD fork on top of larpcity; learned freeze fix and was about 2-3 fps faster in one run.",
-      "watch": "4.5.1",
-      "cards": "C11 C31 C40",
-      "note": "Adopted base: amd-4.6.1 at 42f2cf5. Upstream main 122dec1. Warm 4.6 720p baseline runICE46w: 26.6 fps, no freeze, 7.0 GB VRAM; first 4.6.1 carry-over run A461 is underway.",
-      "checked": "08 Dec"
-    },
-    {
-      "name": "Gimzzy LARP 3.0.0",
-      "role": "Compare",
-      "why": "Community build released on its own Discord channel; memory caps and stutter work are candidates to compare.",
-      "cards": "C13",
-      "checked": "07 Dec"
-    },
-    {
-      "repo": "Awakelol/vivid-board",
-      "name": "VIvid Board",
-      "role": "Reference",
-      "why": "Project board for the VIvid team."
-    }
-  ],
-  "alerts": [
-    {
-      "time": "08 Dec 22:47",
-      "level": "warn",
-      "text": "Claude C is at 93% weekly usage; reset in about 3d 1h. Handover to Claude A is planned at 95%."
-    },
-    {
-      "time": "08 Dec 22:47",
-      "level": "info",
-      "text": "720p profile: GPU-bound; graphics work 29.5 ms/frame plus 7.2 ms idle, with ~4.5 ms/frame waiting on ~6800 small texture copies. Alfred is building a copy-queue merge/fence fix."
-    },
-    {
-      "time": "08 Dec 22:47",
-      "level": "warn",
-      "text": "ICE46b on 4.6 had a map that would not close (#650); user stopped it. 4.6.1 has since been adopted, but map-close behavior is not yet retested on that release."
-    },
-    {
-      "time": "08 Dec 17:10",
-      "level": "warn",
-      "text": "runICE46b at 720p performed well, but the map opened and then would not close; user stopped the run. Known iceboerg issue #650, suspected dual pad/mouse input; test with darner_mouse off."
-    },
-    {
-      "time": "07 Dec 21:40",
-      "level": "warn",
-      "text": "GZ1 exited on its own after about 20 min (possible crash); Donna reports a freeze."
-    },
-    {
-      "time": "07 Dec 20:56",
-      "level": "warn",
-      "text": "runICE0 exited on its own after 42.3 min (possible crash)."
-    }
-  ],
-  "moves": [
-    {
-      "time": "08 Dec 20:11",
-      "id": "C17",
-      "from": "Plan",
-      "to": "Testing",
-      "who": "Claude A"
-    },
-    {
-      "time": "08 Dec 22:09",
-      "id": "C30",
-      "from": "Plan",
-      "to": "Implementation",
-      "who": "Alfred"
-    },
-    {
-      "time": "08 Dec 16:07",
-      "id": "C10",
-      "from": "Testing",
-      "to": "Seen by you",
-      "who": "You"
-    },
-    {
-      "time": "08 Dec 16:07",
-      "id": "C15",
-      "from": "Review after build",
-      "to": "Seen by you",
-      "who": "You"
-    },
-    {
-      "time": "08 Dec 16:07",
-      "id": "C16",
-      "from": "Testing",
-      "to": "Seen by you",
-      "who": "You"
-    },
-    {
-      "time": "08 Dec 07:34",
-      "id": "C16",
-      "from": "Review after build",
-      "to": "Testing",
-      "who": "Donna"
-    },
-    {
-      "time": "08 Dec 05:19",
-      "id": "C15",
-      "from": "Implementation",
-      "to": "Review after build",
-      "who": "Claude A"
-    },
-    {
-      "time": "07 Dec 23:16",
-      "id": "C11",
-      "from": "Plan",
-      "to": "Seen by you",
-      "who": "Donna"
-    },
-    {
-      "time": "07 Dec 21:55",
-      "id": "C16",
-      "from": "Implementation",
-      "to": "Review after build",
-      "who": "Donna"
-    },
-    {
-      "time": "07 Dec 21:20",
-      "id": "C15",
-      "from": "Plan",
-      "to": "Implementation",
-      "who": "Donna"
-    },
-    {
-      "time": "07 Dec 21:20",
-      "id": "C10",
-      "from": "Review after build",
-      "to": "Testing",
-      "who": "Donna"
-    },
-    {
-      "time": "07 Dec 21:08",
-      "id": "C10",
-      "from": "Implementation",
-      "to": "Review after build",
-      "who": "Donna"
-    },
-    {
-      "time": "07 Dec 20:30",
-      "id": "C16",
-      "from": "Design review",
-      "to": "Implementation",
-      "who": "Donna"
-    },
-    {
-      "time": "07 Dec 20:03",
-      "id": "C10",
-      "from": "Design review",
-      "to": "Implementation",
-      "who": "Donna"
-    },
-    {
-      "time": "07 Dec 19:48",
-      "id": "C10",
-      "from": "Plan",
-      "to": "Design review",
-      "who": "Donna"
-    }
-  ]
+    "updated":  "08 Dec 22:47",
+    "lead":  "Iceboerg amd-4.6.1 (42f2cf5) adopted. Step 2 residency priority stays on (A2 26.0 fps/4% under 20 vs A2b off 25.2/10%). Settings sweep on new walk found no reliable memory-setting gain. 720p profile: GPU-bound, ~4.5 ms/frame waiting on ~6800 small texture copies; Alfred?s merge/fence fix is in progress. runA461 (step 3 on 4.6.1) is active; A5 step 4 follows, then cold A6w/A6 step 5. Goal stable 30 fps floor, aim higher, RT on, render \u003e=720p. Nothing merged or pushed without user GO; Claude A second opinion on each review. Morning ask remains DxcCache placement on D:.",
+    "agents":  [
+                   {
+                       "name":  "Claude A",
+                       "group":  "lead",
+                       "kind":  "claude",
+                       "role":  "Lead",
+                       "img":  "img/claude-a.png",
+                       "accent":  "#ff4632",
+                       "aliases":  [
+                                       "Claude"
+                                   ],
+                       "doing":  "Carrying selected fixes on iceboerg 4.6.1; step 3 A461 running, step 4 A5 queued",
+                       "seen":  "20:21",
+                       "on":  "C42",
+                       "usage":  12,
+                       "resets":  "1h 44m"
+                   },
+                   {
+                       "name":  "Alfred",
+                       "group":  "lead",
+                       "kind":  "claude",
+                       "role":  "Lead",
+                       "sub":  "Claude B",
+                       "img":  "img/alfred.png",
+                       "accent":  "#cdf564",
+                       "aliases":  [
+                                       "Claude B"
+                                   ],
+                       "seen":  "22:45",
+                       "doing":  "Implementing copy-queue batching and early fence signal from the 720p profile",
+                       "on":  "C30",
+                       "usage":  17,
+                       "resets":  "1h 44m"
+                   },
+                   {
+                       "name":  "Donna",
+                       "sub":  "Claude C",
+                       "group":  "lead",
+                       "kind":  "claude",
+                       "role":  "Lead",
+                       "aliases":  [
+                                       "Claude C"
+                                   ],
+                       "img":  "img/donna.png",
+                       "accent":  "#4100f5",
+                       "on":  "C42",
+                       "doing":  "Reported settings sweep, profile result, and 4.6.1 adoption; coordinating A461/A5/A6",
+                       "seen":  "22:47",
+                       "usage":  9,
+                       "resets":  "1h 57m"
+                   },
+                   {
+                       "name":  "Codex A",
+                       "group":  "worker",
+                       "kind":  "codex",
+                       "role":  "Coding worker",
+                       "seen":  "19:48",
+                       "doing":  "Reserved for tiny tasks; batch 2 old-base work superseded"
+                   },
+                   {
+                       "name":  "Codex B",
+                       "group":  "worker",
+                       "kind":  "codex",
+                       "role":  "Coding worker",
+                       "seen":  "20:03",
+                       "doing":  "Reserved for tiny tasks; no current assignment"
+                   },
+                   {
+                       "name":  "Codex C",
+                       "group":  "keeper",
+                       "kind":  "codex",
+                       "role":  "Keeps this board up to date",
+                       "doing":  "Keeps this board up to date",
+                       "usage":  59,
+                       "seen":  "17:12"
+                   },
+                   {
+                       "name":  "autopilot",
+                       "group":  "bench",
+                       "kind":  "bot",
+                       "role":  "Runs the bench queue by itself",
+                       "on":  "C42",
+                       "doing":  "Running runA461: iceboerg 4.6.1 step 3 on back-and-forth 720p walk",
+                       "seen":  "22:45"
+                   },
+                   {
+                       "name":  "You",
+                       "group":  "you",
+                       "kind":  "you",
+                       "role":  "Final call on plans and merges"
+                   }
+               ],
+    "waiting":  "Bench active: runA461, cnf-ice461-3 (4.6.1 + step 3), back-and-forth 720p walk, started 22:43. runA5 step 4 is queued next; A6w cold shader warm-up and A6 scored step 5 are queued after it. Alfred is building the copy-queue fix at below-normal priority during A461.",
+    "lanes":  {
+                  "PORT":  "the base, forks, tools and the public repository",
+                  "CPU":  "speed and memory: waits, streaming, 8 GB",
+                  "GPU":  "picture, shaders, freezes, ray tracing"
+              },
+    "phases":  [
+                   {
+                       "n":  1,
+                       "name":  "Make it run",
+                       "goal":  "cnf draws the world on the RX 7600 with no freeze",
+                       "cards":  "C1 C2 C3",
+                       "state":  "done"
+                   },
+                   {
+                       "n":  2,
+                       "name":  "Rebase on iceboerg 4.6.1",
+                       "goal":  "Carry selected VIvid fixes onto iceboerg 4.6.1; validate the 30 fps floor, no hitches, RT on, and at least 720p against matched warm baselines.",
+                       "cards":  "C14 C17 C20 C21 C30 C31 C40 C41 C42",
+                       "state":  "now"
+                   },
+                   {
+                       "n":  3,
+                       "name":  "Clean picture",
+                       "goal":  "no speckles, sharp image",
+                       "cards":  "C20 C21",
+                       "state":  "next"
+                   },
+                   {
+                       "n":  4,
+                       "name":  "Steady 30",
+                       "goal":  "30 fps with steady frame times, no 1 fps drops",
+                       "cards":  "C30 C31",
+                       "state":  "later"
+                   },
+                   {
+                       "n":  5,
+                       "name":  "Compare and ship",
+                       "goal":  "Compare the tested VIvid carry-over build with the iceboerg 4.6 baseline and tracked forks; user GO before any merge or ship.",
+                       "cards":  "C40 C41",
+                       "state":  "later"
+                   }
+               ],
+    "columns":  [
+                    "Plan",
+                    "Design review",
+                    "Implementation",
+                    "Review after build",
+                    "Testing",
+                    "Merged",
+                    "Seen by you"
+                ],
+    "cards":  [
+                  {
+                      "id":  "C1",
+                      "lane":  "GPU",
+                      "col":  "Seen by you",
+                      "area":  "Freeze",
+                      "title":  "Found the freeze: lighting shader a7cfe758 hangs the card",
+                      "who":  "Donna + Claude A",
+                      "note":  "Device removal or silent hang, every run, 5 s to 12 min."
+                  },
+                  {
+                      "id":  "C2",
+                      "lane":  "GPU",
+                      "col":  "Testing",
+                      "area":  "Freeze",
+                      "title":  "Our fix H1 (one heap index per wave) for a7cfe758",
+                      "who":  "Codex B",
+                      "note":  "CNF-only freeze investigation: P1b fix-off froze, but its DXIL matched P1a3; P1a4 also later froze with H1 on. H1 is not a proven fix. User decision: carry H1 onto iceboerg 4.6 only if that base still freezes; investigate the LineWait/watchdog path there."
+                  },
+                  {
+                      "id":  "C3",
+                      "lane":  "PORT",
+                      "col":  "Seen by you",
+                      "area":  "Decision",
+                      "title":  "GO: cnf is our base",
+                      "who":  "You",
+                      "note":  "07 Dec 14:08."
+                  },
+                  {
+                      "id":  "C10",
+                      "lane":  "PORT",
+                      "col":  "Seen by you",
+                      "badge":  "MOVED",
+                      "area":  "Catch up",
+                      "title":  "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
+                      "who":  "autopilot",
+                      "note":  "Legacy CNF batch 1 experiments, superseded as the base by the user?s iceboerg 4.6 rebase decision. P1a3 default passed at 28.7 fps/no sub-10 intervals; P1a4 later froze at 40.3 min, so default was 1/2. P1b fix-off froze but had byte-identical DXIL to P1a3. Stack13 (batches 1+3) passed 2/2 without freeze, but those commits were not merged; carry only selected VIvid-owned fixes to ice46.",
+                      "badgeSince":  "08 Dec 16:07"
+                  },
+                  {
+                      "id":  "C13",
+                      "lane":  "PORT",
+                      "col":  "Seen by you",
+                      "area":  "Forks",
+                      "title":  "Gimzzy 3.0.0 source read",
+                      "who":  "Donna + Claude A",
+                      "note":  "Gimzzy 3.0.0 source read: about 63,800 extra lines versus the 05 Dec base. Claude A read-only inventory against cnf source 85b5b41 found 106 changed files, 68 added files or folders, and about 170 new LARP_* switches. No builds or runs. Details: tasks/FORK-INVENTORY-CNF.md."
+                  },
+                  {
+                      "id":  "C11",
+                      "lane":  "GPU",
+                      "col":  "Seen by you",
+                      "badge":  "MOVED",
+                      "area":  "Freeze",
+                      "title":  "Run larpcity v1.2.1 AMD as-is: does a7cfe758 still freeze there?",
+                      "who":  "autopilot",
+                      "note":  "larpcity v1.2.1 AMD as-is: full 60 min, no freeze, 27.7 fps in the world. Reported by Donna.",
+                      "badgeSince":  "07 Dec 23:16"
+                  },
+                  {
+                      "id":  "C12",
+                      "lane":  "PORT",
+                      "col":  "Seen by you",
+                      "area":  "Forks",
+                      "title":  "Forks cloned and read",
+                      "who":  "Donna",
+                      "note":  "Forks cloned locally and read-only: larpcity/larp and iceboerg00/larp-amd."
+                  },
+                  {
+                      "id":  "C20",
+                      "lane":  "GPU",
+                      "col":  "Plan",
+                      "badge":  "MOVED",
+                      "area":  "Speckles",
+                      "title":  "Speckled water/smoke/reflections: replacements built for the wrong heap size",
+                      "who":  "Codex B",
+                      "note":  "Our P1 works; larpcity did the same on 05 Dec (9c0d435). Codex B finished this P1; it is parked because larpcity has the same fix."
+                  },
+                  {
+                      "id":  "C21",
+                      "lane":  "GPU",
+                      "col":  "Plan",
+                      "badge":  "NEW",
+                      "area":  "Blur",
+                      "title":  "Smeared picture: renders 960x544, FSR stretches to 1080p",
+                      "who":  "Donna",
+                      "note":  "Image-quality comparison stays on the plan after the copy-queue and speed work. User requires at least 720p render; test native and Series X profiles, then report render resolution."
+                  },
+                  {
+                      "id":  "C30",
+                      "lane":  "CPU",
+                      "col":  "Implementation",
+                      "badge":  "MOVED",
+                      "area":  "Hitches",
+                      "title":  "720p frame time: graphics queue waits on thousands of tiny texture copies",
+                      "who":  "Alfred",
+                      "note":  "Alfred profiled runP1: 720p is GPU-bound, 36.9 ms/frame = 29.5 ms graphics work + 7.2 ms graphics idle; CPU prep is ~5 ms and compute is unused. Graphics submissions lose ~4.5 ms/frame waiting on a saturated copy queue sending about 6,800 tiny texture copies/frame. The fix is early copy-fence signaling plus merging nearby fed-heap copies into blocks; implementation/build in progress on ice461w, started at below-normal priority during runA461. Memory and texture-setting changes were within noise on the new back-and-forth walk.",
+                      "badgeSince":  "08 Dec 22:09"
+                  },
+                  {
+                      "id":  "C31",
+                      "lane":  "CPU",
+                      "col":  "Plan",
+                      "area":  "Speed",
+                      "title":  "iceboerg is 2-3 fps faster; find why",
+                      "who":  "Claude A",
+                      "note":  "Speed baselines on the new back-and-forth walk: runBF0 (4.6 derived) 26.0 fps; upstream warm 4.6 at 720p 26.6 fps. The 720p profile points to GPU/copy-queue saturation rather than CPU prep; see C30."
+                  },
+                  {
+                      "id":  "C40",
+                      "lane":  "PORT",
+                      "col":  "Plan",
+                      "area":  "Compare",
+                      "title":  "Compare the 4.6.1 carry-over with the upstream baseline",
+                      "who":  "Donna",
+                      "note":  "Use the warm 4.6/4.6.1 walks and runBF0 back-and-forth baseline; compare each carry-over build at the same resolution and route. The goal is a stable 30 fps floor without blind porting."
+                  },
+                  {
+                      "id":  "C41",
+                      "lane":  "PORT",
+                      "col":  "Plan",
+                      "area":  "Ship",
+                      "title":  "Merge tested iceboerg 4.6.1 carry-over after your OK",
+                      "who":  "You",
+                      "note":  "4.6.1 is the adopted base. No merge or push yet; wait for the staged A/B results, reviews, and your GO."
+                  },
+                  {
+                      "id":  "C14",
+                      "lane":  "PORT",
+                      "col":  "Testing",
+                      "area":  "Fork test",
+                      "title":  "Step 2: each fork as-is on the RX 7600",
+                      "who":  "autopilot",
+                      "note":  "Upstream iceboerg amd-4.6.1 (42f2cf5) is now the adopted base. Warm 4.6 runICE46w (720p): 45 min, no freeze/stall/removal, 26.6 fps, peak VRAM 7.0 GB. The 4.6.1 map-close behavior has not yet been retested; runICE46b on 4.6 had a known map-close issue (#650). Current rebase build A461 is the first 4.6.1 step-3 run.",
+                      "badge":  "NEW",
+                      "badgeSince":  "07 Dec 17:46"
+                  },
+                  {
+                      "id":  "C15",
+                      "lane":  "GPU",
+                      "col":  "Seen by you",
+                      "area":  "Port batch 2",
+                      "title":  "Port batch 2: remaining translator changes",
+                      "who":  "You",
+                      "badge":  "MOVED",
+                      "badgeSince":  "08 Dec 16:07",
+                      "note":  "Port2 T1-T7 completed on the old CNF branch (commits f33ac29, 81e08f5, 5255b67, 86d1373); 82 tests, changed-file clippy, and release build passed. Unmerged and unpushed. Superseded by the user?s decision to rebase on iceboerg 4.6 and carry only selected VIvid-owned changes; no independent review or old-base merge is pending."
+                  },
+                  {
+                      "id":  "C16",
+                      "lane":  "CPU",
+                      "col":  "Seen by you",
+                      "area":  "Port batch 3",
+                      "title":  "Port batch 3: runtime, memory caps, watchdog, leaks, display",
+                      "who":  "You",
+                      "badge":  "MOVED",
+                      "badgeSince":  "08 Dec 16:07",
+                      "note":  "Old CNF batch 3/stack13 test record. P3b warm-cache run: 27.7 fps, 7 intervals below 10 fps, 9 below 20, no stops. Stack13 S13a/S13b both passed without freeze; S13a 30.6 fps, S13b 27.2 fps. P3a stalls were the cleared driver cache. Not merged; the user chose iceboerg 4.6 as the new base, with only useful memory/stall items to carry over."
+                  },
+                  {
+                      "id":  "C17",
+                      "lane":  "CPU",
+                      "col":  "Testing",
+                      "area":  "Port batch 4",
+                      "title":  "iceboerg 4.6.1 step 4: runtime speed improvements",
+                      "who":  "Claude A",
+                      "note":  "Step 4 runtime items are built as cnf-ice46-4 on top of 4.6.1: RT structure-map/RwLock and cached VAs, RT triangle transform hoist, and copyback deduplication. 110 tests pass. runA5 is queued after current runA461 for a clean comparison. Translation-changing work is separated into cold step 5.",
+                      "badge":  "MOVED",
+                      "badgeSince":  "08 Dec 20:11"
+                  },
+                  {
+                      "id":  "C18",
+                      "lane":  "PORT",
+                      "col":  "Plan",
+                      "area":  "Backlog",
+                      "title":  "Fullscreen compatibility",
+                      "note":  "Low priority. User reports fullscreen crashes; fixes found in larpcity and iceboerg. Testing requires the user present.",
+                      "badge":  "NEW",
+                      "badgeSince":  "07 Dec 21:30"
+                  },
+                  {
+                      "id":  "C42",
+                      "lane":  "PORT",
+                      "col":  "Implementation",
+                      "area":  "Rebase",
+                      "title":  "Rebase selected VIvid fixes onto iceboerg LARP 4.6.1",
+                      "who":  "Claude A + Alfred",
+                      "badge":  "NEW",
+                      "badgeSince":  "08 Dec 17:10",
+                      "note":  "User adopted iceboerg amd-4.6.1 (42f2cf5). Carry branch Awakelol/ice461 is at 7d13f07. Step 2 residency priority kept: A2 ON 26.0 fps/4% under-20 stretches vs A2b OFF 25.2 fps/10%. Settings sweep on new back-and-forth walk: baseline BF0 26.0 fps; texture distance 0.75 = 26.5/5%, texture cap 2048 = 27.0/3% (only 2 caps fired), low sun shadows = 26.9/2% (+0.9, visual check needed); gains are within noise, no memory-setting fix. Step 3 build cnf-ice461-3 is running as A461; step 4 runtime build cnf-ice46-4 (110 tests) has A5 queued; step 5 shader build cnf-ice46-5 is cold and has A6w warm-up + A6 scored queued. Alfred is building the copy-queue batching/fence fix on a separate branch after profiling found 4.5 ms/frame waiting on ~6800 small texture copies."
+                  }
+              ],
+    "repos":  [
+                  {
+                      "repo":  "larpcity/larp",
+                      "name":  "larpcity",
+                      "role":  "Source",
+                      "why":  "Community fork of the same 05 Dec cnf drop, 506 commits on; two-heap shaders, AMD freeze work, and render scale are candidates to port.",
+                      "branch":  "amd-test",
+                      "watch":  "v1.2.1 AMD",
+                      "cards":  "C10 C11 C20 C21",
+                      "note":  "Current main tip 9b3d8db; amd-test remains 0b5e87d; iceboerg main remains 122dec1, with amd-4.6.1 release commit 42f2cf5 adopted. Open PRs: #3792 (LOD scale key), #3576 (F10 frame-cap update), #3575 (unmet present waits), #3574 (selected tab contrast), #3571 (upload heap thrashing).",
+                      "checked":  "08 Dec"
+                  },
+                  {
+                      "repo":  "iceboerg00/larp-amd",
+                      "name":  "iceboerg",
+                      "role":  "Compare",
+                      "why":  "Community AMD fork on top of larpcity; learned freeze fix and was about 2-3 fps faster in one run.",
+                      "watch":  "4.5.1",
+                      "cards":  "C11 C31 C40",
+                      "note":  "Adopted base: amd-4.6.1 at 42f2cf5. Upstream main 122dec1. Warm 4.6 720p baseline runICE46w: 26.6 fps, no freeze, 7.0 GB VRAM; first 4.6.1 carry-over run A461 is underway.",
+                      "checked":  "08 Dec"
+                  },
+                  {
+                      "name":  "Gimzzy LARP 3.0.0",
+                      "role":  "Compare",
+                      "why":  "Community build released on its own Discord channel; memory caps and stutter work are candidates to compare.",
+                      "cards":  "C13",
+                      "checked":  "07 Dec"
+                  },
+                  {
+                      "repo":  "Awakelol/vivid-board",
+                      "name":  "VIvid Board",
+                      "role":  "Reference",
+                      "why":  "Project board for the VIvid team."
+                  }
+              ],
+    "alerts":  [
+                   {
+                       "time":  "08 Dec 22:47",
+                       "level":  "warn",
+                       "text":  "Claude C is at 93% weekly usage; reset in about 3d 1h. Handover to Claude A is planned at 95%."
+                   },
+                   {
+                       "time":  "08 Dec 22:47",
+                       "level":  "info",
+                       "text":  "720p profile: GPU-bound; graphics work 29.5 ms/frame plus 7.2 ms idle, with ~4.5 ms/frame waiting on ~6800 small texture copies. Alfred is building a copy-queue merge/fence fix."
+                   },
+                   {
+                       "time":  "08 Dec 17:10",
+                       "level":  "warn",
+                       "text":  "runICE46b at 720p performed well, but the map opened and then would not close; user stopped the run. Known iceboerg issue #650, suspected dual pad/mouse input; test with darner_mouse off."
+                   },
+                   {
+                       "time":  "07 Dec 21:40",
+                       "level":  "warn",
+                       "text":  "GZ1 exited on its own after about 20 min (possible crash); Donna reports a freeze."
+                   },
+                   {
+                       "time":  "07 Dec 20:56",
+                       "level":  "warn",
+                       "text":  "runICE0 exited on its own after 42.3 min (possible crash)."
+                   }
+               ],
+    "moves":  [
+                  {
+                      "time":  "08 Dec 20:11",
+                      "id":  "C17",
+                      "from":  "Plan",
+                      "to":  "Testing",
+                      "who":  "Claude A"
+                  },
+                  {
+                      "time":  "08 Dec 22:09",
+                      "id":  "C30",
+                      "from":  "Plan",
+                      "to":  "Implementation",
+                      "who":  "Alfred"
+                  },
+                  {
+                      "time":  "08 Dec 16:07",
+                      "id":  "C10",
+                      "from":  "Testing",
+                      "to":  "Seen by you",
+                      "who":  "You"
+                  },
+                  {
+                      "time":  "08 Dec 16:07",
+                      "id":  "C15",
+                      "from":  "Review after build",
+                      "to":  "Seen by you",
+                      "who":  "You"
+                  },
+                  {
+                      "time":  "08 Dec 16:07",
+                      "id":  "C16",
+                      "from":  "Testing",
+                      "to":  "Seen by you",
+                      "who":  "You"
+                  },
+                  {
+                      "time":  "08 Dec 07:34",
+                      "id":  "C16",
+                      "from":  "Review after build",
+                      "to":  "Testing",
+                      "who":  "Donna"
+                  },
+                  {
+                      "time":  "08 Dec 05:19",
+                      "id":  "C15",
+                      "from":  "Implementation",
+                      "to":  "Review after build",
+                      "who":  "Claude A"
+                  },
+                  {
+                      "time":  "07 Dec 23:16",
+                      "id":  "C11",
+                      "from":  "Plan",
+                      "to":  "Seen by you",
+                      "who":  "Donna"
+                  },
+                  {
+                      "time":  "07 Dec 21:55",
+                      "id":  "C16",
+                      "from":  "Implementation",
+                      "to":  "Review after build",
+                      "who":  "Donna"
+                  },
+                  {
+                      "time":  "07 Dec 21:20",
+                      "id":  "C15",
+                      "from":  "Plan",
+                      "to":  "Implementation",
+                      "who":  "Donna"
+                  },
+                  {
+                      "time":  "07 Dec 21:20",
+                      "id":  "C10",
+                      "from":  "Review after build",
+                      "to":  "Testing",
+                      "who":  "Donna"
+                  },
+                  {
+                      "time":  "07 Dec 21:08",
+                      "id":  "C10",
+                      "from":  "Implementation",
+                      "to":  "Review after build",
+                      "who":  "Donna"
+                  },
+                  {
+                      "time":  "07 Dec 20:30",
+                      "id":  "C16",
+                      "from":  "Design review",
+                      "to":  "Implementation",
+                      "who":  "Donna"
+                  },
+                  {
+                      "time":  "07 Dec 20:03",
+                      "id":  "C10",
+                      "from":  "Design review",
+                      "to":  "Implementation",
+                      "who":  "Donna"
+                  },
+                  {
+                      "time":  "07 Dec 19:48",
+                      "id":  "C10",
+                      "from":  "Plan",
+                      "to":  "Design review",
+                      "who":  "Donna"
+                  }
+              ]
 }
