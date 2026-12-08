@@ -1,6 +1,6 @@
 {
-  "updated": "08 Dec 07:34",
-  "lead": "P1a3 default scored PASS at 28.7 fps. P1b fix-off froze, but Claude A found its shader output byte-identical to P1a3, so it does not prove H1 caused the difference; keep H1 on by default as a precaution. Integrated S13a PASS at 30.6 fps, first run over the 30 fps floor; S13b repeat active, then P1a4 and the sharpness pair. Compare matching walk/cache segments. Batch 2 awaits Claude B review after the trust-folder prompt. Goal: stable 30 fps floor, aim higher, RT on, render at least 720p. User asleep; Claude A gives a second opinion on every review/merge; nothing is pushed. C: run guard stops below 4 GB; morning ask: whether to junction DxcCache to D:. Codex C is event-only.",
+  "updated": "08 Dec 17:10",
+  "lead": "User chose to rebase on iceboerg LARP 4.6 (d9a350d), not port older fork commits piecemeal. Carry only VIvid-owned changes: two-heap/speckle fix; H1 only if 4.6 still freezes; selected batch 3 memory/stall items; residency priorities if 4.6 lacks them. Baseline runICE46w (720p) passed 45 min at 26.6 fps, no freeze, 7.0 GB VRAM. Current runA2 tests residency priority ON in cnf-ice46-2; A2b OFF follows. Validate the rebase to a stable 30 fps floor, RT on, render >=720p, no hitches; nothing merged or pushed without user GO. Morning ask: whether to junction DxcCache to D:. C: guard stops runs below 4 GB.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,11 +12,9 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Reviewed P1b: its DXIL matches P1a3, so H1 causality is unproven; tracking LineWait watcher follow-up",
-      "seen": "06:48",
-      "usage": 13,
-      "resets": "48m",
-      "on": "C16"
+      "doing": "Carrying selected VIvid fixes onto iceboerg 4.6 on Awakelol/ice46a",
+      "seen": "16:23",
+      "on": "C42"
     },
     {
       "name": "Alfred",
@@ -29,10 +27,9 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "07:30",
-      "usage": 0,
-      "doing": "Waiting for user trust-folder prompt before C15 review and C17 speed work",
-      "on": "C15"
+      "seen": "17:06",
+      "doing": "Set up Awakelol/ice46 and built the from-source iceboerg 4.6 release; coordinating carry-over",
+      "on": "C42"
     },
     {
       "name": "Donna",
@@ -45,11 +42,9 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "on": "C16",
-      "doing": "Reported S13a PASS over 30 fps; monitoring S13b repeat",
-      "seen": "07:32",
-      "usage": 10,
-      "resets": "1h 57m"
+      "on": "C42",
+      "doing": "Coordinating ice46 residency A/B and reporting the 4.6 baseline",
+      "seen": "17:01"
     },
     {
       "name": "Codex A",
@@ -57,15 +52,15 @@
       "kind": "codex",
       "role": "Coding worker",
       "seen": "19:48",
-      "doing": "Batch 2 handed off; out of weekly usage"
+      "doing": "Reserved for tiny tasks; batch 2 old-base work superseded"
     },
     {
       "name": "Codex B",
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "usage": 0,
-      "seen": "20:03"
+      "seen": "20:03",
+      "doing": "Reserved for tiny tasks; no current assignment"
     },
     {
       "name": "Codex C",
@@ -74,7 +69,6 @@
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
       "usage": 56,
-      "resets": "29d 18h",
       "seen": "06:47"
     },
     {
@@ -82,9 +76,9 @@
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "on": "C16",
-      "doing": "Running runS13b: stack13 batch 1+3 comparison repeat",
-      "seen": "07:33"
+      "on": "C42",
+      "doing": "Running runA2: residency priority ON on cnf-ice46-2",
+      "seen": "17:05"
     },
     {
       "name": "You",
@@ -93,7 +87,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Bench active: runS13b, stack13 (batch 1+3) repeat, 45 min scripted walk, started 07:31. S13a passed at 30.6 fps, no freeze, and no intervals below 10 fps. P1a4 second default run follows. Claude B still awaits the user trust-folder prompt before C15 review/C17 speed.",
+  "waiting": "Bench active: runA2, cnf-ice46-2 with residency priority ON, 720p scripted walk, started 17:01; runA2b residency OFF follows. Warm iceboerg 4.6 baseline runICE46w passed 45 min at 26.6 fps. runICE46b map-close bug (#650) remains known; user ended that run.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -109,9 +103,9 @@
     },
     {
       "n": 2,
-      "name": "Catch up",
-      "goal": "Port the forks in 3 batches: 1 freeze, speckles and native changes (tonight); 2 translator; 3 runtime and memory plus speed; all tested by 08 Dec about 16:00",
-      "cards": "C10 C11 C12 C14 C15 C16 C17",
+      "name": "Rebase on iceboerg 4.6",
+      "goal": "Carry selected VIvid-owned fixes onto iceboerg 4.6; validate the 30 fps floor, no hitches, RT on, and at least 720p against the warm 4.6 baseline.",
+      "cards": "C14 C20 C21 C30 C31 C40 C41 C42",
       "state": "now"
     },
     {
@@ -131,7 +125,7 @@
     {
       "n": 5,
       "name": "Compare and ship",
-      "goal": "Side-by-side among the cnf forks (larpcity, iceboerg and Gimzzy), then GO to merge.",
+      "goal": "Compare the tested VIvid carry-over build with the iceboerg 4.6 baseline and tracked forks; user GO before any merge or ship.",
       "cards": "C40 C41",
       "state": "later"
     }
@@ -162,7 +156,7 @@
       "area": "Freeze",
       "title": "Our fix H1 (one heap index per wave) for a7cfe758",
       "who": "Codex B",
-      "note": "runP1b with LARP_HEAP_LANE empty froze on a7cfe758, but Claude A compared its shader output with P1a3 and found byte-identical DXIL. So this does not establish that H1 is required; keep H1 on by default as a precaution, not a proven fix. The freeze matches the known LineWait stall. LARP_STALL_REMOVE_S did not log or remove the device before the watchdog access violation; follow-up is to log early returns and test the watcher. port3all wait_mask targets this stall."
+      "note": "CNF-only freeze investigation: P1b fix-off froze, but its DXIL matched P1a3; P1a4 also later froze with H1 on. H1 is not a proven fix. User decision: carry H1 onto iceboerg 4.6 only if that base still freezes; investigate the LineWait/watchdog path there."
     },
     {
       "id": "C3",
@@ -176,13 +170,13 @@
     {
       "id": "C10",
       "lane": "PORT",
-      "col": "Testing",
+      "col": "Seen by you",
       "badge": "MOVED",
       "area": "Catch up",
       "title": "Port batch 1 from the forks onto cnf: AMD freeze rule, two-heap shaders, render scale",
       "who": "autopilot",
-      "note": "Batch 1 cold warm-up P1w3: 80 min, 48 min in world, no freeze/stalls or intervals below 10 fps; mean 27.3 fps. Scored default runP1a3 PASS: 45 min, 28.4 min in world at 28.7 fps vs H1D1w 26.9; 0 intervals below 10 fps, 1 below 20, low1 5, peak private 19 GB/GPU 7.5 GB. P1b fix-off control froze, but Claude A found byte-identical shader output to P1a3, so this does not prove H1 caused the difference; leave H1 on by default as a precaution. S13a (batch 1+3) PASS: 45 min, mean 30.6 fps vs P1a3 28.7/base 26.9; no freeze, 0 intervals below 10, 4 below 20, peak private 17.5 GB. S13b repeat is active; P1a4 second default run follows.",
-      "badgeSince": "07 Dec 21:20"
+      "note": "Legacy CNF batch 1 experiments, superseded as the base by the user?s iceboerg 4.6 rebase decision. P1a3 default passed at 28.7 fps/no sub-10 intervals; P1a4 later froze at 40.3 min, so default was 1/2. P1b fix-off froze but had byte-identical DXIL to P1a3. Stack13 (batches 1+3) passed 2/2 without freeze, but those commits were not merged; carry only selected VIvid-owned fixes to ice46.",
+      "badgeSince": "08 Dec 16:07"
     },
     {
       "id": "C13",
@@ -241,7 +235,7 @@
       "area": "Hitches",
       "title": "35 s at 1 fps in runSMa3: card memory full (7.5 of 8 GB)",
       "who": "Claude A",
-      "note": "runH1D1w: 18 stretches under 10 fps with VRAM at 7.4/8 GB. runP1w free-roam separately spilled host RAM from 19 to 37.5 GB, causing paging while VRAM stayed flat. The batch 1 cold warm-up runP1w3 had no sub-10 fps stretches; batch 3 warm-cache P3b had 7 (from 18) and 17.2 GB peak private memory. Compare scored P1 and S13 runs on the same renewed cache."
+      "note": "Recent CNF testing found two distinct issues: VRAM near 7.4/8 GB during scripted runs and host-RAM paging during reckless free-roam (19 -> 37.5 GB private, VRAM flat). SF1/SF2 at 720p and SF3 at 540p all exceeded the 8 GB target while driving, so resolution alone did not explain growth. Iceboerg 4.6?s stale texture-slot cleanup is first rebase candidate; its warm 720p baseline used 7.0 GB VRAM."
     },
     {
       "id": "C31",
@@ -250,25 +244,25 @@
       "area": "Speed",
       "title": "iceboerg is 2-3 fps faster; find why",
       "who": "Claude A",
-      "note": "32.5 vs 28.9-30.4 fps, 1 run."
+      "note": "Historical CNF comparison: iceboerg 4.5.1 was 2-3 fps faster in one run. Current iceboerg 4.6 warm 720p baseline: 26.6 fps, <20 fps 12/341 vs CNF R1 39%; compare the rebase build on the same route before drawing conclusions."
     },
     {
       "id": "C40",
       "lane": "PORT",
       "col": "Plan",
       "area": "Compare",
-      "title": "Side-by-side: ours vs iceboerg 4.5.1 vs Gimzzy 3.0.0",
+      "title": "Compare the iceboerg 4.6 base with the VIvid carry-over build",
       "who": "Donna",
-      "note": "Compare the cnf forks only: iceboerg 4.5.1 and Gimzzy 3.0.0. Gimzzy needs its zip from you."
+      "note": "Use warm 720p runICE46w as the baseline, then compare the selected VIvid carry-over on the same user drive. No blind porting; keep the 30 fps floor and image quality goals in view."
     },
     {
       "id": "C41",
       "lane": "PORT",
       "col": "Plan",
       "area": "Ship",
-      "title": "Merge into vivid-cnf main after your OK",
+      "title": "Merge tested iceboerg 4.6 carry-over after your OK",
       "who": "You",
-      "note": "Nothing merged or pushed yet."
+      "note": "No merge or push yet. User selected iceboerg 4.6 (d9a350d) as the base; carry-over branch remains local until tests, reviews, and your GO."
     },
     {
       "id": "C14",
@@ -277,31 +271,31 @@
       "area": "Fork test",
       "title": "Step 2: each fork as-is on the RX 7600",
       "who": "autopilot",
-      "note": "ICE2 (iceboerg 4.5.1 as-is): 28.5 min, 31.4 fps, no freeze. H1D1w (warm h1d candidate): full 45 min, no freeze (5/5 freeze-fix runs); 28.3 min in world at 26.9 fps mean, 18 five-second intervals below 10 fps clustered in the first ~11 min after world entry, low1 0.4 fps, peak VRAM 7.4 GB. Claude A sees a location/stream-in effect at high VRAM; compare the early walk segment and peak memory in batch 3. GZ1 froze at about 20 min (one run only); LC1 completed 60 min without freeze at ~27.7 fps, peak VRAM 6.9 GB. runP1w batch 1 cold-cache warm-up is now running; Donna plans P3a/P3b after P1b and before the sharpness pair.",
+      "note": "Fork baseline: iceboerg 4.5.1 runICE2: 28.5 min, 31.4 fps, no freeze. Iceboerg 4.6 runICE46 as-is at 540p: user felt smoother, 27-28 fps, occasional driving stutters; VRAM 7.3 GB. runICE46b at 720p performed well, but its map would not close (known #650/input issue), so user ended it. Warm 720p runICE46w: 45 min, no freeze/stall/removal; 28.4 min in world, 26.6 fps, <20 fps 12/341, <10 fps 1, peak VRAM 7.0 GB. This is the rebase baseline. Current runA2 tests residency priority on the ice46-derived build.",
       "badge": "NEW",
       "badgeSince": "07 Dec 17:46"
     },
     {
       "id": "C15",
       "lane": "GPU",
-      "col": "Review after build",
+      "col": "Seen by you",
       "area": "Port batch 2",
       "title": "Port batch 2: remaining translator changes",
-      "who": "Claude B",
+      "who": "You",
       "badge": "MOVED",
-      "badgeSince": "08 Dec 05:19",
-      "note": "Batch 2 fully coded on Awakelol/port2. T1-T5 commit f33ac29; cache-key/FSR fixes 81e08f5; T6 5255b67; T7 86d1373. T7 checks: 82 unit tests pass, changed-file clippy clean, release workspace build OK; translator probe confirms comment-only edits preserve the source key. Optional T7 epoch/per-host row and heap-cap switch remain for later. Claude B review task is ready, but its workspace is waiting for the user to answer the trust-folder prompt; review has not started."
+      "badgeSince": "08 Dec 16:07",
+      "note": "Port2 T1-T7 completed on the old CNF branch (commits f33ac29, 81e08f5, 5255b67, 86d1373); 82 tests, changed-file clippy, and release build passed. Unmerged and unpushed. Superseded by the user?s decision to rebase on iceboerg 4.6 and carry only selected VIvid-owned changes; no independent review or old-base merge is pending."
     },
     {
       "id": "C16",
       "lane": "CPU",
-      "col": "Testing",
+      "col": "Seen by you",
       "area": "Port batch 3",
       "title": "Port batch 3: runtime, memory caps, watchdog, leaks, display",
-      "who": "Claude A",
+      "who": "You",
       "badge": "MOVED",
-      "badgeSince": "08 Dec 07:34",
-      "note": "Batch 3 combined on Awakelol/port3all as 16d01ce; Claude A review PASS. runP3drive: gentler 50-min drive, RAM flat at 18-19 GB and 32-34 fps (encouraging, not proof). P3a cold-cache stalls traced to the driver-cache purge, not batch 3. Warm-cache P3b: no stops/device removal, 27.7 fps, 7 intervals below 10 fps and 9 below 20 (vs base 18 and 36), peak private 17.2 GB. Integrated stack13 runS13a PASS (45 min): 30.6 fps, no freeze, no intervals below 10 fps, 4 below 20, peak private 17.5 GB. runS13b repeat is active."
+      "badgeSince": "08 Dec 16:07",
+      "note": "Old CNF batch 3/stack13 test record. P3b warm-cache run: 27.7 fps, 7 intervals below 10 fps, 9 below 20, no stops. Stack13 S13a/S13b both passed without freeze; S13a 30.6 fps, S13b 27.2 fps. P3a stalls were the cleared driver cache. Not merged; the user chose iceboerg 4.6 as the new base, with only useful memory/stall items to carry over."
     },
     {
       "id": "C17",
@@ -310,7 +304,7 @@
       "area": "Port batch 4",
       "title": "Port batch 4: speed",
       "who": "Claude B",
-      "note": "Claude B starts batch 4 speed after the weekly reset; the Claude B workspace is waiting on the user trust-folder prompt.",
+      "note": "Old CNF port4 speed task is parked under the user?s iceboerg 4.6 rebase decision. Replan speed work on the new base after the selected carry-over is validated.",
       "badge": "NEW",
       "badgeSince": "07 Dec 20:16"
     },
@@ -323,6 +317,17 @@
       "note": "Low priority. User reports fullscreen crashes; fixes found in larpcity and iceboerg. Testing requires the user present.",
       "badge": "NEW",
       "badgeSince": "07 Dec 21:30"
+    },
+    {
+      "id": "C42",
+      "lane": "PORT",
+      "col": "Implementation",
+      "area": "Rebase",
+      "title": "Rebase selected VIvid fixes onto iceboerg LARP 4.6",
+      "who": "Claude A + Alfred",
+      "badge": "NEW",
+      "badgeSince": "08 Dec 17:10",
+      "note": "User decision: use iceboerg 4.6 (d9a350d) as the base; stop piecemeal older-fork ports. Carry only VIvid-owned fixes: two-heap/speckle changes, H1 only if 4.6 still freezes, useful batch 3 items, and residency priorities only if absent. Claude A prepared the plan and is carrying changes on Awakelol/ice46a; Alfred set up Awakelol/ice46 and built the source release. B2 residency and B1 stall-remove/per-pool memory logging are in cnf-ice46-2. Current runA2 tests residency priority ON; A2b tests it OFF. B3/B4 follow after review."
     }
   ],
   "repos": [
@@ -334,7 +339,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Current main tip cb5d7f6; amd-test remains 0b5e87d; iceboerg main remains 122dec1. Open PRs: #3213 (scope zoom option), #3212 (flight-claimed input isolation), #3205 (Wine/FSR 4 setting), #3203 (Proton upscaler controls), #3202 (profile path redaction in zip logs).",
+      "note": "Current main tip 06c7b85; amd-test remains 0b5e87d; iceboerg main remains 122dec1 (rebase base tag d9a350d). Open PRs: #3582 (LOD scale key), #3576 (F10 frame-cap update), #3575 (unmet present waits), #3574 (solid selected tab), #3571 (upload heap thrashing).",
       "checked": "08 Dec"
     },
     {
@@ -343,7 +348,9 @@
       "role": "Compare",
       "why": "Community AMD fork on top of larpcity; learned freeze fix and was about 2-3 fps faster in one run.",
       "watch": "4.5.1",
-      "cards": "C11 C31 C40"
+      "cards": "C11 C31 C40",
+      "note": "User-selected rebase base: release/tag 4.6 at d9a350d. Upstream main 122dec1 has no code after that release (README/issue-template only). Warm 720p runICE46w is the performance baseline; runICE46b exposed known map-close issue #650.",
+      "checked": "08 Dec"
     },
     {
       "name": "Gimzzy LARP 3.0.0",
@@ -361,34 +368,14 @@
   ],
   "alerts": [
     {
-      "time": "08 Dec 07:34",
+      "time": "08 Dec 17:10",
       "level": "warn",
-      "text": "runP1b fix-off control froze on a7cfe758, but Claude A found byte-identical shader output to P1a3, so it does not establish H1 causality. The LineWait freeze/watchdog path remains under investigation."
-    },
-    {
-      "time": "08 Dec 07:34",
-      "level": "info",
-      "text": "runS13a (batch 1+3) passed its first 45-min run at 30.6 fps with no freeze or sub-10 fps intervals; repeat S13b is running."
+      "text": "runICE46b at 720p performed well, but the map opened and then would not close; user stopped the run. Known iceboerg issue #650, suspected dual pad/mouse input; test with darner_mouse off."
     },
     {
       "time": "08 Dec 05:36",
       "level": "info",
-      "text": "P1w3 rebuilt cache-port1 after the driver-cache purge; C: had 12.8 GB free at completion. The 4 GB run guard remains active; current free space is not reported."
-    },
-    {
-      "time": "08 Dec 07:34",
-      "level": "warn",
-      "text": "Autopilot queue file still starts with runCITY2 despite the reported P1/S13 order. runS13b is active; queue left untouched pending reconciliation."
-    },
-    {
-      "time": "08 Dec 06:46",
-      "level": "warn",
-      "text": "Codex A remains out of weekly usage (90%+; reset in about 2d 9h). Batch 2 coding is complete; Claude B review is waiting on the trust-folder prompt."
-    },
-    {
-      "time": "08 Dec 07:34",
-      "level": "warn",
-      "text": "Claude B has waited over 30 minutes at the trust-folder prompt; C15 review and C17 speed work are blocked until the user answers."
+      "text": "Last reported C: free space was 12.8 GB after cache-port1 rebuild; the 4 GB run guard remains. Current C: free space has not been refreshed."
     },
     {
       "time": "07 Dec 21:40",
@@ -402,6 +389,27 @@
     }
   ],
   "moves": [
+    {
+      "time": "08 Dec 16:07",
+      "id": "C10",
+      "from": "Testing",
+      "to": "Seen by you",
+      "who": "You"
+    },
+    {
+      "time": "08 Dec 16:07",
+      "id": "C15",
+      "from": "Review after build",
+      "to": "Seen by you",
+      "who": "You"
+    },
+    {
+      "time": "08 Dec 16:07",
+      "id": "C16",
+      "from": "Testing",
+      "to": "Seen by you",
+      "who": "You"
+    },
     {
       "time": "08 Dec 07:34",
       "id": "C16",
