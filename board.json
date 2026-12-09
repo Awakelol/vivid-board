@@ -1,6 +1,6 @@
 {
-  "updated": "09 Dec 18:37",
-  "lead": "Claude A leads. The -8 4.6.1 base stack merged into main as f995b0c after your 16:13 OK (133 larp-gpu + 39 larp-shader tests pass; not pushed). Direct fed heap then merged ON by default as cf6f0ab after your 16:53 OK; runH1 scored 30.5 fps, +2.4 fps on matched scenes. Buffer objects direct is under scored walk runO1; panel v2 awaits your in-game look, and the proposed MiniXS/larpcity ports await your choice. Walks now start at 75 s, saving about 14 minutes. Diagnostics builds are too slow (~6 fps) for timing; GI high had no measurable gain and 32 MB texture heaps are off.",
+  "updated": "09 Dec 19:31",
+  "lead": "Claude A leads. Current scored-walk goal status: median 30.9 fps, 59% of gameplay at 30+ (up from 6%), 92% at 25+, worst 5% at 22.9 fps. The remaining floor is limited by card work in the heaviest scenes. The -8 stack and direct fed heap are merged locally on main (cf6f0ab), not pushed. runO1 was void because the user drove; O2 is queued. Build gap after active runG8b: Alfred prepares -q (taken buffers + pieces on graphics); Claude A prepares fat-LTO/x86-64-v3 build -f. Bench PAUSE is set for after G8b.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,11 +12,11 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Leads 8 GB work; runO1 scored object-direct walk active; panel v2 review and fork-port choice await user",
-      "seen": "18:36",
-      "on": "C45",
-      "usage": 32,
-      "resets": "53m"
+      "doing": "Leads 8 GB work; runG8b active, PAUSE for the build gap, then fat-LTO trial and blue-outline A/B",
+      "seen": "19:31",
+      "on": "C48",
+      "usage": 43,
+      "resets": "5m at 18:42"
     },
     {
       "name": "Alfred",
@@ -29,11 +29,11 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "18:19",
-      "doing": "Buffer objects direct scored walk runO1 active; analyze result against runH1",
+      "seen": "19:25",
+      "doing": "Investigating void runO1; clean runO2 queued; preparing -q taken-buffer/piece copy path for the build gap",
       "on": "C45",
-      "usage": 35,
-      "resets": "1h 53m"
+      "usage": 46,
+      "resets": "1h 4m at 18:42"
     },
     {
       "name": "Donna",
@@ -47,10 +47,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C47",
-      "doing": "Proposed MiniXS and larpcity ports; lead handed to Claude A",
-      "seen": "18:31",
+      "doing": "Handed lead to Claude A; fork-port proposal awaits user choice",
+      "seen": "19:01",
       "usage": 15,
-      "resets": "1h 53m"
+      "resets": "1h 4m at 18:42"
     },
     {
       "name": "Codex A",
@@ -74,17 +74,17 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 63,
-      "seen": "12-09 04:28"
+      "usage": 65,
+      "seen": "12-09 18:42"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "on": "C45",
-      "doing": "Running runO1: scored buffer-objects-direct walk; started about 18:13",
-      "seen": "18:36"
+      "on": "C43",
+      "doing": "Running runG8b: -8 with GI, lighting and reflections high; PAUSE after this run",
+      "seen": "19:25"
     },
     {
       "name": "You",
@@ -93,7 +93,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Please look at VIvid stats panel v2 in-game when available; see-through and settings pages remain unfinished. Also choose whether to pursue the proposed MiniXS rc.4/rc.5 and larpcity main ports (mip pre-creation, list folding, duplicate-compile fix, RT TMin fix). Active bench: runO1 scored buffer-objects-direct walk, expected to finish ~18:45; D: was 39 GB with a 35 GB stop line and the background safety guard is not running.",
+  "waiting": "User input pending: at the bridge, compare the blue outline with objects-direct off, heap-direct off, then build -9; hold further merges until the artifact is settled. Please also look at panel v2 in-game and choose whether to pursue the proposed MiniXS/larpcity ports. Claude A asked whether future merge approvals still require a 15-minute user drive and terminal-typed OK; three large diagnostic logs also await your decision before zipping. Bench: runG8b is active; PAUSE is set for the build gap after it, then runO2 and runS9 are queued.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -111,7 +111,7 @@
       "n": 2,
       "name": "Rebase on iceboerg 4.6.1",
       "goal": "Carry selected VIvid fixes onto iceboerg 4.6.1; validate the 30 fps floor, no hitches, RT on, and at least 720p against matched warm baselines.",
-      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47",
+      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49",
       "state": "now"
     },
     {
@@ -247,7 +247,7 @@
       "area": "Speed",
       "title": "iceboerg is 2-3 fps faster; find why",
       "who": "Claude A",
-      "note": "Speed baselines on the new back-and-forth walk: runBF0 (4.6 derived) 26.0 fps; upstream warm 4.6 at 720p 26.6 fps. The 720p profile points to GPU/copy-queue saturation rather than CPU prep; see C30."
+      "note": "Current scored-walk goal status (09 Dec 19:30): median 30.9 fps; 59% of gameplay at 30+ fps (was 6%), 92% at 25+, worst 5% at 22.9 fps. The floor remains limited by card work in heavy scenes. Direct fed heap has the first proven gain; buffer-object direct is unscored because runO1 was user-driven."
     },
     {
       "id": "C40",
@@ -352,12 +352,12 @@
       "id": "C45",
       "lane": "CPU",
       "col": "Implementation",
-      "badge": "NEW",
-      "badgeSince": "09 Dec 18:37",
+      "badge": "MOVED",
+      "badgeSince": "09 Dec 18:56",
       "area": "Copy queue",
       "title": "Buffer objects direct",
       "who": "Alfred",
-      "note": "Awakelol/objdirect; LARP_OBJECTS_DIRECT. runO1c correctness/visual diagnostic passed: buffer-object copies 66 / 15.5 MB per frame -> 0; submissions behind copy work 6.4 -> 2.2 per frame; direct writes 68.8 per frame, with 4.47 per frame under the newest unfinished submission; 143 shots clean. Diagnostic build ran about 6 fps due to diagnostic overhead, so its timing is not valid. Scored release walk runO1 is active, expected to finish around 18:45; compare with runH1."
+      "note": "Awakelol/objdirect. runO1c correctness/visual diagnostic passed: buffer-object copies 66 / 15.5 MB per frame -> 0; submissions behind copy work 6.4 -> 2.2 per frame; 143 shots clean. Diagnostic performance is invalid (~6 fps from diagnostic overhead). runO1 scored result is VOID because the user drove during it; its -0.56 comparison is not valid. Do not park the change. Clean scripted runO2 is queued after runG8b; Alfred investigates the copy-wait behavior. Object direct remains off by default."
     },
     {
       "id": "C46",
@@ -380,6 +380,28 @@
       "title": "Fork ports: MiniXS rc.4/rc.5 + larpcity main",
       "who": "Donna + Claude A",
       "note": "Proposal from Claude C awaiting your choice; no port started. Candidates: MiniXS mip pre-creation, list folding and no-double-compile; larpcity main RT TMin fix. Choose which item(s) to investigate or park the proposal."
+    },
+    {
+      "id": "C48",
+      "lane": "CPU",
+      "col": "Plan",
+      "badge": "NEW",
+      "badgeSince": "09 Dec 19:31",
+      "area": "Build options",
+      "title": "Build flags: fat LTO + x86-64-v3",
+      "who": "Claude A",
+      "note": "Idea from skuza-oss/vodka. Build from main with fat LTO and x86-64-v3 in an isolated target during the gap after runG8b; score against runH1. The fork claims +29% median and halved CPU prep; measure on our build before drawing a conclusion. No code changes or shader-cache change expected."
+    },
+    {
+      "id": "C49",
+      "lane": "GPU",
+      "col": "Plan",
+      "badge": "NEW",
+      "badgeSince": "09 Dec 19:31",
+      "area": "Picture artifact",
+      "title": "Blue outline at night",
+      "who": "You + Claude A",
+      "note": "User reports steady blue outlines on silhouettes at the bridge in cnf-ice46-o. A/B there: first objects direct off, then heap direct off, then build -9. Hold further merges until the outline is settled. Waiting for a matching user drive/look; do not infer a cause yet."
     }
   ],
   "repos": [
@@ -416,13 +438,29 @@
       "name": "VIvid Board",
       "role": "Reference",
       "why": "Project board for the VIvid team."
+    },
+    {
+      "repo": "skuza-oss/vodka",
+      "name": "vodka",
+      "role": "Source",
+      "why": "User-added source fork for possible performance and picture improvements; its ideas are being checked against matched VIvid runs.",
+      "branch": "main",
+      "watch": "v0.4.7",
+      "cards": "C48",
+      "note": "GitHub main tip 4cfce857a424d3b28f400f40bdc81bf755816762; latest release v0.4.7 (09 Dec); no open PRs. Claude A reports the fork claims fat LTO + x86-64-v3 (+29% median), PGO, DXIL stripping, RCAS and AMD FG. Only the build-flags idea is currently planned for a matched run; the performance claim is not yet verified here.",
+      "checked": "09 Dec"
     }
   ],
   "alerts": [
     {
-      "time": "09 Dec 18:37",
+      "time": "09 Dec 19:31",
       "level": "warn",
-      "text": "Claude C is at 97% weekly usage; Claude A has led since the 03:40 handover."
+      "text": "Claude C is at 97% weekly usage; Claude A continues as lead."
+    },
+    {
+      "time": "09 Dec 19:31",
+      "level": "warn",
+      "text": "Blue outline reported on silhouettes at night. A/B is pending at the bridge; hold further merges until settled."
     },
     {
       "time": "09 Dec 18:37",
@@ -441,6 +479,20 @@
     }
   ],
   "moves": [
+    {
+      "time": "09 Dec 18:56",
+      "id": "C45",
+      "from": "Plan",
+      "to": "Implementation",
+      "who": "Claude A"
+    },
+    {
+      "time": "09 Dec 18:49",
+      "id": "C45",
+      "from": "Implementation",
+      "to": "Plan",
+      "who": "Claude A"
+    },
     {
       "time": "09 Dec 17:06",
       "id": "C44",
