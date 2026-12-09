@@ -1,6 +1,6 @@
 {
-  "updated": "09 Dec 19:31",
-  "lead": "Claude A leads. Current scored-walk goal status: median 30.9 fps, 59% of gameplay at 30+ (up from 6%), 92% at 25+, worst 5% at 22.9 fps. The remaining floor is limited by card work in the heaviest scenes. The -8 stack and direct fed heap are merged locally on main (cf6f0ab), not pushed. runO1 was void because the user drove; O2 is queued. Build gap after active runG8b: Alfred prepares -q (taken buffers + pieces on graphics); Claude A prepares fat-LTO/x86-64-v3 build -f. Bench PAUSE is set for after G8b.",
+  "updated": "10 Dec 01:04",
+  "lead": "VIvid 1.0.0 is public (tag v1.0.0). The t2 play confirmed 1280x720 render at 1080p, but over 42 minutes fps fell from 27.9 to 14.6, textures arrived late, VRAM reached 7.0 GB vs a ~6.4 GB budget, and blue-purple water-edge fringes appeared. The 1.0.1 patch has GB units and menu-mouse fixes committed; churn work and water-edge diagnosis are underway. No 1.0.1 package or release yet.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,11 +12,11 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Leads 8 GB work; runG8b active, PAUSE for the build gap, then fat-LTO trial and blue-outline A/B",
-      "seen": "19:31",
-      "on": "C48",
-      "usage": 43,
-      "resets": "5m at 18:42"
+      "doing": "Leads 1.0.1 patch; GB units and menu-mouse commits done, churn fix and water-edge diagnosis underway",
+      "seen": "01:02",
+      "on": "C50",
+      "usage": 10,
+      "resets": "4h 44m"
     },
     {
       "name": "Alfred",
@@ -29,11 +29,11 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "19:25",
-      "doing": "Investigating void runO1; clean runO2 queued; preparing -q taken-buffer/piece copy path for the build gap",
-      "on": "C45",
-      "usage": 46,
-      "resets": "1h 4m at 18:42"
+      "seen": "01:02",
+      "doing": "1.0.1 churn fix first; water-edge fork check and cause investigation next; no build until Claude A names a gap",
+      "on": "C50",
+      "usage": 68,
+      "resets": "25m"
     },
     {
       "name": "Donna",
@@ -47,10 +47,10 @@
       "img": "img/donna.png",
       "accent": "#4100f5",
       "on": "C47",
-      "doing": "Handed lead to Claude A; fork-port proposal awaits user choice",
-      "seen": "19:01",
-      "usage": 15,
-      "resets": "1h 4m at 18:42"
+      "doing": "Prior lead; fork-porter choice remains open while Claude A leads",
+      "seen": "01:01",
+      "usage": 3,
+      "resets": "25m"
     },
     {
       "name": "Codex A",
@@ -74,17 +74,18 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 65,
-      "seen": "12-09 18:42"
+      "usage": 67,
+      "seen": "12-09 19:30"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "on": "C43",
-      "doing": "Running runG8b: -8 with GI, lighting and reflections high; PAUSE after this run",
-      "seen": "19:25"
+      "on": "C45",
+      "doing": "Paused by PAUSE after runQ2; runO2 and runS9 await user resume",
+      "seen": "01:02",
+      "status": "paused"
     },
     {
       "name": "You",
@@ -93,7 +94,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "User input pending: at the bridge, compare the blue outline with objects-direct off, heap-direct off, then build -9; hold further merges until the artifact is settled. Please also look at panel v2 in-game and choose whether to pursue the proposed MiniXS/larpcity ports. Claude A asked whether future merge approvals still require a 15-minute user drive and terminal-typed OK; three large diagnostic logs also await your decision before zipping. Bench: runG8b is active; PAUSE is set for the build gap after it, then runO2 and runS9 are queued.",
+  "waiting": "Bench remains paused (PAUSE set); do not start queued runs until you say continue. After a 1.0.1 candidate is ready, your play run should check long-session texture delivery, memory churn and water-edge outlines. The earlier fork-porter choice and whether to zip the three large diagnostic logs are still open.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -109,9 +110,9 @@
     },
     {
       "n": 2,
-      "name": "Rebase on iceboerg 4.6.1",
-      "goal": "Carry selected VIvid fixes onto iceboerg 4.6.1; validate the 30 fps floor, no hitches, RT on, and at least 720p against matched warm baselines.",
-      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49",
+      "name": "Release and stabilize VIvid 1.x",
+      "goal": "Ship the user-validated 1.0.0 release, then fix long-run texture/memory churn and the water-edge picture issue in 1.0.1 before another release.",
+      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50",
       "state": "now"
     },
     {
@@ -362,13 +363,13 @@
     {
       "id": "C46",
       "lane": "GPU",
-      "col": "Review after build",
-      "badge": "NEW",
-      "badgeSince": "09 Dec 18:37",
+      "col": "Merged",
+      "badge": "MOVED",
+      "badgeSince": "10 Dec 01:04",
       "area": "Panel",
       "title": "VIvid stats panel v2",
       "who": "Claude A + You",
-      "note": "Awakelol/panel2, commit 101cc13 on main f995b0c. Built; larp-gpu 138 + larp-shader 39 tests passed; pictures match the design. Needs your in-game look. See-through rendering and settings pages are still unfinished; panel branch is not merged."
+      "note": "VIvid stats panel v2 shipped in public VIvid 1.0.0 (tag v1.0.0), with F3 cycling. The user played package t2 and approved release. GB units, live panel values and menu mouse behavior are being corrected in 1.0.1 (C50); opacity and section toggles remain later work."
     },
     {
       "id": "C47",
@@ -384,24 +385,35 @@
     {
       "id": "C48",
       "lane": "CPU",
-      "col": "Plan",
-      "badge": "NEW",
-      "badgeSince": "09 Dec 19:31",
+      "col": "Seen by you",
+      "badge": "MOVED",
+      "badgeSince": "10 Dec 01:04",
       "area": "Build options",
       "title": "Build flags: fat LTO + x86-64-v3",
       "who": "Claude A",
-      "note": "Idea from skuza-oss/vodka. Build from main with fat LTO and x86-64-v3 in an isolated target during the gap after runG8b; score against runH1. The fork claims +29% median and halved CPU prep; measure on our build before drawing a conclusion. No code changes or shader-cache change expected."
+      "note": "Fat LTO + x86-64-v3 was tested as runF1 against runH1; Claude A reports no meaningful gain (noise). Parked; no further build planned."
     },
     {
       "id": "C49",
       "lane": "GPU",
-      "col": "Plan",
-      "badge": "NEW",
-      "badgeSince": "09 Dec 19:31",
+      "col": "Implementation",
+      "badge": "MOVED",
+      "badgeSince": "10 Dec 01:04",
       "area": "Picture artifact",
       "title": "Blue outline at night",
-      "who": "You + Claude A",
-      "note": "User reports steady blue outlines on silhouettes at the bridge in cnf-ice46-o. A/B there: first objects direct off, then heap direct off, then build -9. Hold further merges until the outline is settled. Waiting for a matching user drive/look; do not infer a cause yet."
+      "who": "Claude A + Alfred",
+      "note": "The user t2 play confirmed a blue-purple fringe along water edges, including at night. This is now in the 1.0.1 patch: check forks first, then identify the cause and report a proposed fix before coding. No cause confirmed; further merges wait until the picture issue is settled."
+    },
+    {
+      "id": "C50",
+      "lane": "PORT",
+      "col": "Implementation",
+      "badge": "NEW",
+      "badgeSince": "10 Dec 01:04",
+      "area": "Release patch",
+      "title": "VIvid 1.0.1: long-run memory and presentation fixes",
+      "who": "Claude A + Alfred",
+      "note": "v1.0.0 is released (public tag v1.0.0; user-approved after the t2 play). That 42-minute play rendered at 1280x720 to 1080p, while fps declined 27.9 -> 14.6; textures arrived 1-2 s late, VRAM reached 7.0 GB vs ~6.4 GB budget, and blue-purple water-edge fringes appeared. Patch items: GB units (83c1e08) and menu mouse (8cdfae5 + 3872f74) committed; panel live values (bbdb674) start blank until read. Churn fix (LARP_KEPT_HOPELESS, counts line and F1 Memory row) is in progress; then investigate the water-edge fringe, checking forks and reporting cause/proposal before coding. No 1.0.1 package, merge or release yet."
     }
   ],
   "repos": [
@@ -449,23 +461,39 @@
       "cards": "C48",
       "note": "GitHub main tip 4cfce857a424d3b28f400f40bdc81bf755816762; latest release v0.4.7 (09 Dec); no open PRs. Claude A reports the fork claims fat LTO + x86-64-v3 (+29% median), PGO, DXIL stripping, RCAS and AMD FG. Only the build-flags idea is currently planned for a matched run; the performance claim is not yet verified here.",
       "checked": "09 Dec"
+    },
+    {
+      "repo": "ByBogdy/victory-bogdy",
+      "name": "victory-bogdy",
+      "role": "Compare",
+      "why": "User-added AMD-focused Windows x64 compatibility runtime to track alongside the other comparison forks.",
+      "branch": "main",
+      "watch": "v1.7.0",
+      "license": "GPL-3.0",
+      "note": "GitHub main tip fd46553280dfeb0a6c046553a2c2bc0f2bbc142f. Latest release v1.7.0 (09 Dec); no open pull requests. Repository description identifies it as an experimental AMD Ryzen/Radeon Windows x64 compatibility runtime.",
+      "checked": "10 Dec"
     }
   ],
   "alerts": [
     {
-      "time": "09 Dec 19:31",
+      "time": "10 Dec 01:04",
       "level": "warn",
-      "text": "Claude C is at 97% weekly usage; Claude A continues as lead."
+      "text": "Claude C is at 98% weekly usage; Claude A continues as lead."
     },
     {
-      "time": "09 Dec 19:31",
+      "time": "10 Dec 01:04",
       "level": "warn",
-      "text": "Blue outline reported on silhouettes at night. A/B is pending at the bridge; hold further merges until settled."
+      "text": "The user t2 play reported late textures, memory pressure and blue-purple water-edge fringes; water-edge cause is still under investigation for 1.0.1."
+    },
+    {
+      "time": "10 Dec 01:04",
+      "level": "warn",
+      "text": "results.csv marks playT2p EXITED ON ITS OWN after 45.9 minutes (possible crash). The 1.0.0 play otherwise produced the reported long-session results; cause not established."
     },
     {
       "time": "09 Dec 18:37",
       "level": "warn",
-      "text": "Reported free disk space is 39 GB with a 35 GB stop line; the background safety guard is not running. A 1.5 GB diagnostic log was produced, so the lead is monitoring disk space."
+      "text": "Last reported free disk space was 35 GB around 23:10 during the patch build; the benchmark remains paused and no newer reading is available."
     },
     {
       "time": "07 Dec 21:40",
@@ -479,6 +507,27 @@
     }
   ],
   "moves": [
+    {
+      "time": "10 Dec 01:02",
+      "id": "C49",
+      "from": "Plan",
+      "to": "Implementation",
+      "who": "Claude A"
+    },
+    {
+      "time": "10 Dec 01:02",
+      "id": "C48",
+      "from": "Plan",
+      "to": "Seen by you",
+      "who": "Claude A"
+    },
+    {
+      "time": "10 Dec 01:02",
+      "id": "C46",
+      "from": "Review after build",
+      "to": "Merged",
+      "who": "Claude A"
+    },
     {
       "time": "09 Dec 18:56",
       "id": "C45",
