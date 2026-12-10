@@ -1,22 +1,22 @@
 {
-  "updated": "10 Dec 01:13",
-  "lead": "VIvid 1.0.0 is public. Patch 1.0.1 part 1 (kept-store counts + LARP_KEPT_HOPELESS + Memory menu row) is committed as 8c01538 and cherry-picked as f97bb5e. Churn rose from 12k to 91k drops per 30 s and ECL from 5.1 to 17.9 ms/frame; the last 6 min decline continues after churn falls, so over-budget free-heap return is still needed. Water-edge cause investigation follows. OceanDrive (Forgejo v0.9.23) is on Claude A?s watch list, not queried by Codex.",
+  "updated": "10 Dec 18:04",
+  "lead": "Donna (Claude C) takes lead through Fri 11 Dec 23:59; Claude A hands over the VIvid-1.0.1 boat-crash chain. t10 crashed on 1 of 6 boat starts (t8: 4 of 7); five clean t10 runs were 31.3?32.4 fps in the first 3 min. t11 adds LARP_RT_BLAS_GUARD (build fix 72d164b; package 8aee5a32) and is not yet benched. Next: six t11 boat starts after user resumes; do not start runs while PAUSE remains set. Patch memory-return and water-edge work remain active.",
   "agents": [
     {
       "name": "Claude A",
-      "group": "lead",
+      "group": "worker",
       "kind": "claude",
-      "role": "Lead",
+      "role": "Patch handover",
       "img": "img/claude-a.png",
       "accent": "#ff4632",
       "aliases": [
         "Claude"
       ],
-      "doing": "Leads 1.0.1 patch; churn part 1 cherry-picked, over-budget return and water-edge diagnosis next",
-      "seen": "01:13",
-      "on": "C50",
-      "usage": 14,
-      "resets": "4h 36m"
+      "doing": "Built t11 BLAS object guard (fix 72d164b; package 8aee5a32); handed VIvid-1.0.1 lead to Donna",
+      "seen": "18:01",
+      "on": "C51",
+      "usage": 95,
+      "resets": "3h 58m"
     },
     {
       "name": "Alfred",
@@ -29,11 +29,11 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "01:13",
+      "seen": "17:56",
       "doing": "Patch part 1 committed; investigate over-budget heap return, then water-edge cause; no build until lead names a gap",
       "on": "C50",
-      "usage": 76,
-      "resets": "16m"
+      "usage": 77,
+      "resets": "3h 38m"
     },
     {
       "name": "Donna",
@@ -46,11 +46,11 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "on": "C47",
-      "doing": "Prior lead; fork-porter choice remains open while Claude A leads",
-      "seen": "01:01",
-      "usage": 3,
-      "resets": "16m"
+      "on": "C51",
+      "doing": "Lead through Fri 11 Dec 23:59; t11 six-start boat rerun after user resumes; monitor 1.0.1 patch",
+      "seen": "18:01",
+      "usage": 99,
+      "resets": "3h 28m"
     },
     {
       "name": "Codex A",
@@ -74,8 +74,8 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 69,
-      "seen": "12-10 01:09"
+      "usage": 71,
+      "seen": "12-10 01:16"
     },
     {
       "name": "autopilot",
@@ -84,7 +84,7 @@
       "role": "Runs the bench queue by itself",
       "on": "C45",
       "doing": "Paused; D: last reported at 31.5 GB, below the 35 GB run floor",
-      "seen": "01:13",
+      "seen": "18:01",
       "status": "paused"
     },
     {
@@ -94,7 +94,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Bench remains paused: last reported D: free space is 31.5 GB, below the 35 GB run floor. Wait for space to recover and the user to resume before starting queued runs. Patch 1.0.1 continues with over-budget heap return and water-edge diagnosis. The earlier fork-porter choice and whether to zip the three large diagnostic logs remain open.",
+  "waiting": "Bench remains paused: last reported D: free space is 31.5 GB, below the 35 GB run floor. Wait for space to recover and the user to resume before starting queued runs. t11 is built and awaits six boat starts; Donna leads through Fri 11 Dec 23:59. Patch 1.0.1 continues with over-budget heap return and water-edge diagnosis. The earlier fork-porter choice and whether to zip the three large diagnostic logs remain open.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -112,7 +112,7 @@
       "n": 2,
       "name": "Release and stabilize VIvid 1.x",
       "goal": "Ship the user-validated 1.0.0 release, then fix long-run texture/memory churn and the water-edge picture issue in 1.0.1 before another release.",
-      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50",
+      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51",
       "state": "now"
     },
     {
@@ -414,6 +414,17 @@
       "title": "VIvid 1.0.1: long-run memory and presentation fixes",
       "who": "Claude A + Alfred",
       "note": "v1.0.0 is released (public tag v1.0.0; user-approved after the t2 play). That 42-minute play rendered at 1280x720 to 1080p; fps declined 27.9 -> 14.6, textures arrived 1-2 s late, VRAM reached 7.0 GB vs ~6.4 GB budget, and blue-purple water-edge fringes appeared. GB units (83c1e08), menu mouse (8cdfae5 + 3872f74), and panel live values (bbdb674) are committed. Patch part 1: kept-store counts + LARP_KEPT_HOPELESS (default off) + Memory menu row, commit 8c01538 cherry-picked as f97bb5e. Drops rose 12k -> 91k per 30 s and ECL 5.1 -> 17.9 ms/frame; the final 6-minute decline persisted as drops fell, so churn is not the whole cause. Next: return free heaps while over budget, then investigate water-edge cause (forks first; report before coding). No 1.0.1 package or release yet."
+    },
+    {
+      "id": "C51",
+      "lane": "GPU",
+      "col": "Testing",
+      "badge": "NEW",
+      "badgeSince": "10 Dec 18:04",
+      "area": "Stability",
+      "title": "Boat crash chain: t10 result, t11 six-start rerun",
+      "who": "Donna + Claude A",
+      "note": "t8 crashed on 4 of 7 boat starts. t10 (skip unbuilt dispatch) crashed on 1 of 6; five clean runs scored 31.3?32.4 fps in the first 3 min. K10_1 exited on its own; task notes identify an unbuilt bottom level. t11 adds LARP_RT_BLAS_GUARD (fix 72d164b; package 8aee5a32) and has not been benched. Next: six t11 boat starts after the user resumes. Bench is currently paused; do not start runs while PAUSE remains set."
     }
   ],
   "repos": [
@@ -485,9 +496,14 @@
   ],
   "alerts": [
     {
-      "time": "10 Dec 01:04",
+      "time": "10 Dec 18:04",
       "level": "warn",
-      "text": "Claude C is at 98% weekly usage; Claude A continues as lead."
+      "text": "Boat crash chain: t10 crashed on 1 of 6 starts (t8: 4 of 7); t11 BLAS guard is built but untested. Six t11 starts await user resume and bench unpause."
+    },
+    {
+      "time": "10 Dec 18:04",
+      "level": "warn",
+      "text": "Donna is at 99% weekly usage; she takes lead through Fri 11 Dec 23:59. Claude A is at 95% weekly usage after handing over."
     },
     {
       "time": "10 Dec 01:04",
