@@ -1,22 +1,22 @@
 {
-  "updated": "10 Dec 18:04",
-  "lead": "Donna (Claude C) takes lead through Fri 11 Dec 23:59; Claude A hands over the VIvid-1.0.1 boat-crash chain. t10 crashed on 1 of 6 boat starts (t8: 4 of 7); five clean t10 runs were 31.3?32.4 fps in the first 3 min. t11 adds LARP_RT_BLAS_GUARD (build fix 72d164b; package 8aee5a32) and is not yet benched. Next: six t11 boat starts after user resumes; do not start runs while PAUSE remains set. Patch memory-return and water-edge work remain active.",
+  "updated": "10 Dec 21:16",
+  "lead": "Alfred (Claude B) is lead. Claude A stopped; Donna is on hold. Alfred coordinates current work through Codex A/B. The VIvid 1.0.1 boat-crash chain remains untested beyond t11 being built; six t11 boat starts await user resume and bench unpause. Patch memory-return and water-edge work remain active.",
   "agents": [
     {
       "name": "Claude A",
       "group": "worker",
       "kind": "claude",
-      "role": "Patch handover",
+      "role": "Stopped",
       "img": "img/claude-a.png",
       "accent": "#ff4632",
       "aliases": [
         "Claude"
       ],
-      "doing": "Built t11 BLAS object guard (fix 72d164b; package 8aee5a32); handed VIvid-1.0.1 lead to Donna",
-      "seen": "18:01",
-      "on": "C51",
-      "usage": 95,
-      "resets": "3h 58m"
+      "doing": "Stopped; no current assignment",
+      "seen": "21:16",
+      "usage": 37,
+      "resets": "43m",
+      "status": "off"
     },
     {
       "name": "Alfred",
@@ -29,44 +29,48 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "17:56",
-      "doing": "Patch part 1 committed; investigate over-budget heap return, then water-edge cause; no build until lead names a gap",
+      "seen": "21:16",
+      "doing": "Lead; coordinates current work through Codex A/B",
       "on": "C50",
-      "usage": 77,
-      "resets": "3h 38m"
+      "usage": 99,
+      "resets": "23m"
     },
     {
       "name": "Donna",
       "sub": "Claude C",
-      "group": "lead",
+      "group": "worker",
       "kind": "claude",
-      "role": "Lead",
+      "role": "On hold",
       "aliases": [
         "Claude C"
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "on": "C51",
-      "doing": "Lead through Fri 11 Dec 23:59; t11 six-start boat rerun after user resumes; monitor 1.0.1 patch",
-      "seen": "18:01",
-      "usage": 99,
-      "resets": "3h 28m"
+      "doing": "On hold after lead handoff to Alfred",
+      "seen": "21:16",
+      "usage": 3,
+      "resets": "13m",
+      "status": "paused"
     },
     {
       "name": "Codex A",
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "seen": "19:48",
-      "doing": "Reserved for tiny tasks; batch 2 old-base work superseded"
+      "seen": "12-10 18:27",
+      "doing": "Working through Alfred; no specific board card reported",
+      "usage": 4,
+      "resets": "2h 11m"
     },
     {
       "name": "Codex B",
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "seen": "20:03",
-      "doing": "Reserved for tiny tasks; no current assignment"
+      "seen": "12-10 21:13",
+      "doing": "Working through Alfred; no specific board card reported",
+      "usage": 3,
+      "resets": "4h 56m"
     },
     {
       "name": "Codex C",
@@ -74,8 +78,9 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 71,
-      "seen": "12-10 01:16"
+      "usage": 73,
+      "seen": "12-10 18:05",
+      "resets": "26d 19h"
     },
     {
       "name": "autopilot",
@@ -94,7 +99,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Bench remains paused: last reported D: free space is 31.5 GB, below the 35 GB run floor. Wait for space to recover and the user to resume before starting queued runs. t11 is built and awaits six boat starts; Donna leads through Fri 11 Dec 23:59. Patch 1.0.1 continues with over-budget heap return and water-edge diagnosis. The earlier fork-porter choice and whether to zip the three large diagnostic logs remain open.",
+  "waiting": "Bench remains paused: last reported D: free space is 31.5 GB, below the 35 GB run floor. Wait for space to recover and the user to resume before starting queued runs. t11 awaits six boat starts. Alfred is lead; Claude A has stopped and Donna is on hold. The earlier fork-porter choice and whether to zip the three large diagnostic logs remain open.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -412,8 +417,8 @@
       "badgeSince": "10 Dec 01:04",
       "area": "Release patch",
       "title": "VIvid 1.0.1: long-run memory and presentation fixes",
-      "who": "Claude A + Alfred",
-      "note": "v1.0.0 is released (public tag v1.0.0; user-approved after the t2 play). That 42-minute play rendered at 1280x720 to 1080p; fps declined 27.9 -> 14.6, textures arrived 1-2 s late, VRAM reached 7.0 GB vs ~6.4 GB budget, and blue-purple water-edge fringes appeared. GB units (83c1e08), menu mouse (8cdfae5 + 3872f74), and panel live values (bbdb674) are committed. Patch part 1: kept-store counts + LARP_KEPT_HOPELESS (default off) + Memory menu row, commit 8c01538 cherry-picked as f97bb5e. Drops rose 12k -> 91k per 30 s and ECL 5.1 -> 17.9 ms/frame; the final 6-minute decline persisted as drops fell, so churn is not the whole cause. Next: return free heaps while over budget, then investigate water-edge cause (forks first; report before coding). No 1.0.1 package or release yet."
+      "who": "Alfred + Codex A + Codex B",
+      "note": "v1.0.0 is released (public tag v1.0.0; user-approved after the t2 play). That 42-minute play rendered at 1280x720 to 1080p; fps declined 27.9 -> 14.6, textures arrived 1-2 s late, VRAM reached 7.0 GB vs ~6.4 GB budget, and blue-purple water-edge fringes appeared. GB units (83c1e08), menu mouse (8cdfae5 + 3872f74), and panel live values (bbdb674) are committed. Patch part 1: kept-store counts + LARP_KEPT_HOPELESS (default off) + Memory menu row, commit 8c01538 cherry-picked as f97bb5e. Drops rose 12k -> 91k per 30 s and ECL 5.1 -> 17.9 ms/frame; the final 6-minute decline persisted as drops fell, so churn is not the whole cause. Next: return free heaps while over budget, then investigate water-edge cause (forks first; report before coding). No 1.0.1 package or release yet. Lead handoff: Alfred owns coordination; Claude A stopped."
     },
     {
       "id": "C51",
@@ -423,8 +428,8 @@
       "badgeSince": "10 Dec 18:04",
       "area": "Stability",
       "title": "Boat crash chain: t10 result, t11 six-start rerun",
-      "who": "Donna + Claude A",
-      "note": "t8 crashed on 4 of 7 boat starts. t10 (skip unbuilt dispatch) crashed on 1 of 6; five clean runs scored 31.3?32.4 fps in the first 3 min. K10_1 exited on its own; task notes identify an unbuilt bottom level. t11 adds LARP_RT_BLAS_GUARD (fix 72d164b; package 8aee5a32) and has not been benched. Next: six t11 boat starts after the user resumes. Bench is currently paused; do not start runs while PAUSE remains set."
+      "who": "Alfred",
+      "note": "t8 crashed on 4 of 7 boat starts. t10 (skip unbuilt dispatch) crashed on 1 of 6; five clean runs scored 31.3?32.4 fps in the first 3 min. K10_1 exited on its own; task notes identify an unbuilt bottom level. t11 adds LARP_RT_BLAS_GUARD (fix 72d164b; package 8aee5a32) and has not been benched. Next: six t11 boat starts after the user resumes. Bench is currently paused; do not start runs while PAUSE remains set. Lead handoff: Alfred owns follow-up; Donna is on hold and Claude A has stopped."
     }
   ],
   "repos": [
@@ -496,14 +501,19 @@
   ],
   "alerts": [
     {
-      "time": "10 Dec 18:04",
+      "time": "10 Dec 21:16",
       "level": "warn",
-      "text": "Boat crash chain: t10 crashed on 1 of 6 starts (t8: 4 of 7); t11 BLAS guard is built but untested. Six t11 starts await user resume and bench unpause."
+      "text": "Claude B (Alfred) is at 99% five-hour usage; lead work is being coordinated through Codex A/B."
+    },
+    {
+      "time": "10 Dec 21:16",
+      "level": "warn",
+      "text": "Claude A is at 99% weekly usage and has stopped; Donna remains at 99% weekly usage while on hold."
     },
     {
       "time": "10 Dec 18:04",
       "level": "warn",
-      "text": "Donna is at 99% weekly usage; she takes lead through Fri 11 Dec 23:59. Claude A is at 95% weekly usage after handing over."
+      "text": "Boat crash chain: t10 crashed on 1 of 6 starts (t8: 4 of 7); t11 BLAS guard is built but untested. Six t11 starts await user resume and bench unpause."
     },
     {
       "time": "10 Dec 01:04",
