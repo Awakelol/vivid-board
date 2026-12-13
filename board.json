@@ -1,6 +1,6 @@
 {
-  "updated": "10 Dec 21:16",
-  "lead": "Alfred (Claude B) is lead. Claude A stopped; Donna is on hold. Alfred coordinates current work through Codex A/B. The VIvid 1.0.1 boat-crash chain remains untested beyond t11 being built; six t11 boat starts await user resume and bench unpause. Patch memory-return and water-edge work remain active.",
+  "updated": "14 Dec 00:32",
+  "lead": "Milestone 1 build m1a is ready for the user's looks and stability check: main + AMD boat-crash fix (vertex check, full RT); reported 9/9 runs and 11/11 boat starts clean. Nothing has been pushed. The speed target is not met yet. Current bench run: runR36_2 (t36 road back-and-forth), started 00:29.",
   "agents": [
     {
       "name": "Claude A",
@@ -13,9 +13,9 @@
         "Claude"
       ],
       "doing": "Stopped; no current assignment",
-      "seen": "21:16",
-      "usage": 37,
-      "resets": "43m",
+      "seen": "14 Dec 00:32",
+      "usage": 19,
+      "resets": "8m",
       "status": "off"
     },
     {
@@ -29,11 +29,11 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "21:16",
-      "doing": "Lead; coordinates current work through Codex A/B",
-      "on": "C50",
-      "usage": 99,
-      "resets": "23m"
+      "seen": "14 Dec 00:32",
+      "doing": "Lead; latest report says milestone 1 m1a is ready for user check",
+      "on": "C52",
+      "usage": 0,
+      "resets": ""
     },
     {
       "name": "Donna",
@@ -46,31 +46,30 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "doing": "On hold after lead handoff to Alfred",
-      "seen": "21:16",
-      "usage": 3,
-      "resets": "13m",
-      "status": "paused"
+      "doing": "Working; no newer task detail in the latest Orca snapshot",
+      "seen": "14 Dec 00:31",
+      "usage": 9,
+      "resets": "1h 28m"
     },
     {
       "name": "Codex A",
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "seen": "12-10 18:27",
+      "seen": "12-13 16:31",
       "doing": "Working through Alfred; no specific board card reported",
-      "usage": 4,
-      "resets": "2h 11m"
+      "usage": 0,
+      "resets": "reset since"
     },
     {
       "name": "Codex B",
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "seen": "12-10 21:13",
+      "seen": "12-13 12:46",
       "doing": "Working through Alfred; no specific board card reported",
-      "usage": 3,
-      "resets": "4h 56m"
+      "usage": 0,
+      "resets": "reset since"
     },
     {
       "name": "Codex C",
@@ -80,17 +79,15 @@
       "doing": "Keeps this board up to date",
       "usage": 73,
       "seen": "12-10 18:05",
-      "resets": "26d 19h"
+      "resets": "23d 16h"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "on": "C45",
-      "doing": "Paused; D: last reported at 31.5 GB, below the 35 GB run floor",
-      "seen": "18:01",
-      "status": "paused"
+      "doing": "Running runR36_2 (t36 road back-and-forth), started 14 Dec 00:29",
+      "seen": "00:32"
     },
     {
       "name": "You",
@@ -99,7 +96,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Bench remains paused: last reported D: free space is 31.5 GB, below the 35 GB run floor. Wait for space to recover and the user to resume before starting queued runs. t11 awaits six boat starts. Alfred is lead; Claude A has stopped and Donna is on hold. The earlier fork-porter choice and whether to zip the three large diagnostic logs remain open.",
+  "waiting": "Please check milestone 1 build m1a for looks and stability. It uses main + the AMD boat-crash vertex check with full RT; reported 9/9 runs and 11/11 boat starts clean. It is not at the speed target, and nothing was pushed. Bench is currently running runR36_2 (t36 road back-and-forth, started 14 Dec 00:29). Earlier fork-porter and diagnostic-log packaging decisions remain open.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -117,7 +114,7 @@
       "n": 2,
       "name": "Release and stabilize VIvid 1.x",
       "goal": "Ship the user-validated 1.0.0 release, then fix long-run texture/memory churn and the water-edge picture issue in 1.0.1 before another release.",
-      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51",
+      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52",
       "state": "now"
     },
     {
@@ -412,13 +409,13 @@
     {
       "id": "C50",
       "lane": "PORT",
-      "col": "Implementation",
-      "badge": "NEW",
-      "badgeSince": "10 Dec 01:04",
+      "col": "Seen by you",
+      "badge": "MOVED",
+      "badgeSince": "14 Dec 00:32",
       "area": "Release patch",
       "title": "VIvid 1.0.1: long-run memory and presentation fixes",
       "who": "Alfred + Codex A + Codex B",
-      "note": "v1.0.0 is released (public tag v1.0.0; user-approved after the t2 play). That 42-minute play rendered at 1280x720 to 1080p; fps declined 27.9 -> 14.6, textures arrived 1-2 s late, VRAM reached 7.0 GB vs ~6.4 GB budget, and blue-purple water-edge fringes appeared. GB units (83c1e08), menu mouse (8cdfae5 + 3872f74), and panel live values (bbdb674) are committed. Patch part 1: kept-store counts + LARP_KEPT_HOPELESS (default off) + Memory menu row, commit 8c01538 cherry-picked as f97bb5e. Drops rose 12k -> 91k per 30 s and ECL 5.1 -> 17.9 ms/frame; the final 6-minute decline persisted as drops fell, so churn is not the whole cause. Next: return free heaps while over budget, then investigate water-edge cause (forks first; report before coding). No 1.0.1 package or release yet. Lead handoff: Alfred owns coordination; Claude A stopped."
+      "note": "v1.0.0 is released (public tag v1.0.0; user-approved after the t2 play). That 42-minute play rendered at 1280x720 to 1080p; fps declined 27.9 -> 14.6, textures arrived 1-2 s late, VRAM reached 7.0 GB vs ~6.4 GB budget, and blue-purple water-edge fringes appeared. GB units (83c1e08), menu mouse (8cdfae5 + 3872f74), and panel live values (bbdb674) are committed. Patch part 1: kept-store counts + LARP_KEPT_HOPELESS (default off) + Memory menu row, commit 8c01538 cherry-picked as f97bb5e. Drops rose 12k -> 91k per 30 s and ECL 5.1 -> 17.9 ms/frame; the final 6-minute decline persisted as drops fell, so churn is not the whole cause. Next: return free heaps while over budget, then investigate water-edge cause (forks first; report before coding). No 1.0.1 package or release yet. Lead handoff: Alfred owns coordination; Claude A stopped. VIvid 1.0.1 was published as a pre-release (tag v1.0.1, commit 4f37fcc); t18 included vodka compile throttling, crowd/traffic density defaults and first-start PC settings. The separate launcher FSR fix was parked by the user."
     },
     {
       "id": "C51",
@@ -429,7 +426,18 @@
       "area": "Stability",
       "title": "Boat crash chain: t10 result, t11 six-start rerun",
       "who": "Alfred",
-      "note": "t8 crashed on 4 of 7 boat starts. t10 (skip unbuilt dispatch) crashed on 1 of 6; five clean runs scored 31.3?32.4 fps in the first 3 min. K10_1 exited on its own; task notes identify an unbuilt bottom level. t11 adds LARP_RT_BLAS_GUARD (fix 72d164b; package 8aee5a32) and has not been benched. Next: six t11 boat starts after the user resumes. Bench is currently paused; do not start runs while PAUSE remains set. Lead handoff: Alfred owns follow-up; Donna is on hold and Claude A has stopped."
+      "note": "t8 crashed on 4 of 7 boat starts. t10 (skip unbuilt dispatch) crashed on 1 of 6; five clean runs scored 31.3?32.4 fps in the first 3 min. K10_1 exited on its own; task notes identify an unbuilt bottom level. t11 adds LARP_RT_BLAS_GUARD (fix 72d164b; package 8aee5a32) and has not been benched. Next: six t11 boat starts after the user resumes. Bench is currently paused; do not start runs while PAUSE remains set. Lead handoff: Alfred owns follow-up; Donna is on hold and Claude A has stopped. Milestone 1 m1a includes the AMD boat-crash vertex check with full RT; the user reports 11/11 boat starts clean. Overall m1a also had 9/9 runs clean. Awaiting user looks/stability check; nothing pushed."
+    },
+    {
+      "id": "C52",
+      "lane": "GPU",
+      "col": "Testing",
+      "badge": "NEW",
+      "badgeSince": "14 Dec 00:32",
+      "area": "Milestone 1",
+      "title": "m1a: main + AMD boat-crash fix (vertex check, full RT)",
+      "who": "You",
+      "note": "Ready for the user?s looks and stability check. The reported build combines main with the AMD boat-crash vertex check and full RT. Reported results: 9/9 runs clean and 11/11 boat starts clean, with no crashes, freezes or stalls. The speed target is not met yet. Nothing has been pushed."
     }
   ],
   "repos": [
@@ -501,19 +509,9 @@
   ],
   "alerts": [
     {
-      "time": "10 Dec 21:16",
+      "time": "14 Dec 00:32",
       "level": "warn",
-      "text": "Claude B (Alfred) is at 99% five-hour usage; lead work is being coordinated through Codex A/B."
-    },
-    {
-      "time": "10 Dec 21:16",
-      "level": "warn",
-      "text": "Claude A is at 99% weekly usage and has stopped; Donna remains at 99% weekly usage while on hold."
-    },
-    {
-      "time": "10 Dec 18:04",
-      "level": "warn",
-      "text": "Boat crash chain: t10 crashed on 1 of 6 starts (t8: 4 of 7); t11 BLAS guard is built but untested. Six t11 starts await user resume and bench unpause."
+      "text": "Claude B (Alfred) is at 100% weekly usage."
     },
     {
       "time": "10 Dec 01:04",
@@ -524,24 +522,16 @@
       "time": "10 Dec 01:04",
       "level": "warn",
       "text": "results.csv marks playT2p EXITED ON ITS OWN after 45.9 minutes (possible crash). The 1.0.0 play otherwise produced the reported long-session results; cause not established."
-    },
-    {
-      "time": "10 Dec 01:13",
-      "level": "warn",
-      "text": "D: free space was 31.5 GB at 01:10, below the 35 GB run floor; PAUSE remains set. Do not start queued runs until space recovers."
-    },
-    {
-      "time": "07 Dec 21:40",
-      "level": "warn",
-      "text": "GZ1 exited on its own after about 20 min (possible crash); Donna reports a freeze."
-    },
-    {
-      "time": "07 Dec 20:56",
-      "level": "warn",
-      "text": "runICE0 exited on its own after 42.3 min (possible crash)."
     }
   ],
   "moves": [
+    {
+      "time": "14 Dec 00:32",
+      "id": "C50",
+      "from": "Implementation",
+      "to": "Seen by you",
+      "who": "Alfred"
+    },
     {
       "time": "10 Dec 01:02",
       "id": "C49",
