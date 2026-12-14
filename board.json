@@ -1,6 +1,6 @@
 {
-  "updated": "14 Dec 16:42",
-  "lead": "VIvid 1.1.0 is now public as a stable release (tag v1.1.0, commit eb1d4952); VIvid.zip is published. The earlier m1a check is recorded as complete. The latest observed road run, runR36_2, stopped normally at 30.21 median fps; no run is currently in progress.",
+  "updated": "15 Dec 06:00",
+  "lead": "VIvid 1.1.0 is public. The VIvid 1.1.1-rc2 water-and-freeze gate is running without audio; release is authorized only if it passes. Alfred is back on the #8 texture-pager port plan while the gate runs.",
   "agents": [
     {
       "name": "Claude A",
@@ -13,7 +13,7 @@
         "Claude"
       ],
       "doing": "Stopped; no current assignment",
-      "seen": "14 Dec 16:41",
+      "seen": "15 Dec 05:59",
       "usage": 0,
       "resets": "",
       "status": "off"
@@ -29,9 +29,9 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "14 Dec 16:41",
-      "doing": "VIvid 1.1.0 release recorded; coordinates project work",
-      "on": "C53",
+      "seen": "15 Dec 05:59",
+      "doing": "Back; designing the #8 texture-pager port while the release gate runs",
+      "on": "C55",
       "usage": 0,
       "resets": ""
     },
@@ -46,10 +46,11 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "doing": "Working; no newer task detail in latest Orca snapshot",
-      "seen": "14 Dec 16:41",
-      "usage": 11,
-      "resets": "18m"
+      "doing": "Running/monitoring the VIvid 1.1.1-rc2 water-and-freeze gate (no audio)",
+      "seen": "05:59",
+      "usage": 7,
+      "resets": "2h 0m",
+      "on": "C54"
     },
     {
       "name": "Codex A",
@@ -66,7 +67,7 @@
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "seen": "12-14 02:22",
+      "seen": "12-14 19:20",
       "doing": "Working through Alfred; no specific board card reported",
       "usage": 0,
       "resets": "reset since"
@@ -77,17 +78,18 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 75,
-      "seen": "12-14 00:35",
-      "resets": "23d 0h"
+      "usage": 76,
+      "seen": "12-14 16:44",
+      "resets": "22d 10h"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "doing": "Idle; latest observed runR36_2 stopped normally (30.21 median fps)",
-      "seen": "14 Dec 16:42"
+      "doing": "Running runT111W1: VIvid 1.1.1-rc2 water-and-freeze gate, no audio, started 05:58",
+      "seen": "06:00",
+      "on": "C54"
     },
     {
       "name": "You",
@@ -96,7 +98,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "The earlier fork-porter choice and diagnostic-log packaging decisions remain open. The bench is idle with queued runs; no PAUSE or PLAYING marker is present.",
+  "waiting": "Wait for the 1.1.1-rc2 water-and-freeze gate to finish and pass before release. The gate is running without audio. Alfred is designing the #8 texture-pager port read-only during the run; no build or game start until the gate completes. User has authorized release if the gate passes.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -114,7 +116,7 @@
       "n": 2,
       "name": "Release and stabilize VIvid 1.x",
       "goal": "Ship the user-validated 1.0.0 release, then fix long-run texture/memory churn and the water-edge picture issue in 1.0.1 before another release.",
-      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53",
+      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55",
       "state": "now"
     },
     {
@@ -404,7 +406,7 @@
       "area": "Picture artifact",
       "title": "Blue outline at night",
       "who": "Claude A + Alfred",
-      "note": "The user t2 play confirmed a blue-purple fringe along water edges, including at night. This is now in the 1.0.1 patch: check forks first, then identify the cause and report a proposed fix before coding. No cause confirmed; further merges wait until the picture issue is settled. OceanDrive v0.9.23 is on Claude A?s watch list as a Forgejo source; it was not queried by Codex."
+      "note": "The user t2 play confirmed a blue-purple fringe along water edges, including at night. This is now in the 1.0.1 patch: check forks first, then identify the cause and report a proposed fix before coding. No cause confirmed; further merges wait until the picture issue is settled. OceanDrive v0.9.23 is on Claude A?s watch list as a Forgejo source; it was not queried by Codex. The 1.1.1-rc2 gate now includes water and freeze checks; gate result pending."
     },
     {
       "id": "C50",
@@ -449,6 +451,28 @@
       "title": "VIvid 1.1.0 published as stable release",
       "who": "Alfred",
       "note": "GitHub release v1.1.0 is public and is not a draft or prerelease. Tag v1.1.0 targets eb1d49522e08cf468387a9f0fb511bf73a26dcb4. Asset VIvid.zip (138,640,726 bytes), SHA-256 6910ed3a3b81ad6faa4e05efa5b0b23a93451f47e4fd10a0bc4d00654f2d0174. [Release](https://github.com/Awakelol/VIvid-8GB/releases/tag/v1.1.0)."
+    },
+    {
+      "id": "C54",
+      "lane": "GPU",
+      "col": "Testing",
+      "badge": "NEW",
+      "badgeSince": "15 Dec 06:00",
+      "area": "Release gate",
+      "title": "VIvid 1.1.1-rc2: water + freeze gate",
+      "who": "Donna",
+      "note": "The water-and-freeze release gate is running without audio. Current run runT111W1 started 15 Dec 05:58 on VIvid 1.1.1-rc2. Release is authorized only if the gate passes. Do not start another build or game run while this gate is in progress."
+    },
+    {
+      "id": "C55",
+      "lane": "CPU",
+      "col": "Design review",
+      "badge": "NEW",
+      "badgeSince": "15 Dec 06:00",
+      "area": "Pager / texture detail",
+      "title": "#8 texture pager: design a safe port",
+      "who": "Alfred",
+      "note": "Alfred is back and working on the #8 pager port plan. Read-only design work during the 1.1.1-rc2 bench gate; assess the texture detail/sharpness issue near full VRAM, propose the smallest safe port and first measurement, and list regression risks. No build or game run until the gate is complete."
     }
   ],
   "repos": [
@@ -520,14 +544,14 @@
   ],
   "alerts": [
     {
-      "time": "14 Dec 16:42",
+      "time": "15 Dec 06:00",
       "level": "warn",
       "text": "Claude B (Alfred) is at 100% weekly usage."
     },
     {
-      "time": "10 Dec 01:04",
+      "time": "15 Dec 06:00",
       "level": "warn",
-      "text": "The user t2 play reported late textures, memory pressure and blue-purple water-edge fringes; water-edge cause is still under investigation for 1.0.1."
+      "text": "The water-edge picture issue remains under investigation; the VIvid 1.1.1-rc2 water-and-freeze gate is running, with release conditional on a pass."
     },
     {
       "time": "10 Dec 01:04",
