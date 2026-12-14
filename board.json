@@ -1,6 +1,6 @@
 {
-  "updated": "14 Dec 00:32",
-  "lead": "Milestone 1 build m1a is ready for the user's looks and stability check: main + AMD boat-crash fix (vertex check, full RT); reported 9/9 runs and 11/11 boat starts clean. Nothing has been pushed. The speed target is not met yet. Current bench run: runR36_2 (t36 road back-and-forth), started 00:29.",
+  "updated": "14 Dec 16:42",
+  "lead": "VIvid 1.1.0 is now public as a stable release (tag v1.1.0, commit eb1d4952); VIvid.zip is published. The earlier m1a check is recorded as complete. The latest observed road run, runR36_2, stopped normally at 30.21 median fps; no run is currently in progress.",
   "agents": [
     {
       "name": "Claude A",
@@ -13,9 +13,9 @@
         "Claude"
       ],
       "doing": "Stopped; no current assignment",
-      "seen": "14 Dec 00:32",
-      "usage": 19,
-      "resets": "8m",
+      "seen": "14 Dec 16:41",
+      "usage": 0,
+      "resets": "",
       "status": "off"
     },
     {
@@ -29,9 +29,9 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "14 Dec 00:32",
-      "doing": "Lead; latest report says milestone 1 m1a is ready for user check",
-      "on": "C52",
+      "seen": "14 Dec 16:41",
+      "doing": "VIvid 1.1.0 release recorded; coordinates project work",
+      "on": "C53",
       "usage": 0,
       "resets": ""
     },
@@ -46,10 +46,10 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "doing": "Working; no newer task detail in the latest Orca snapshot",
-      "seen": "14 Dec 00:31",
-      "usage": 9,
-      "resets": "1h 28m"
+      "doing": "Working; no newer task detail in latest Orca snapshot",
+      "seen": "14 Dec 16:41",
+      "usage": 11,
+      "resets": "18m"
     },
     {
       "name": "Codex A",
@@ -66,7 +66,7 @@
       "group": "worker",
       "kind": "codex",
       "role": "Coding worker",
-      "seen": "12-13 12:46",
+      "seen": "12-14 02:22",
       "doing": "Working through Alfred; no specific board card reported",
       "usage": 0,
       "resets": "reset since"
@@ -77,17 +77,17 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 73,
-      "seen": "12-10 18:05",
-      "resets": "23d 16h"
+      "usage": 75,
+      "seen": "12-14 00:35",
+      "resets": "23d 0h"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "doing": "Running runR36_2 (t36 road back-and-forth), started 14 Dec 00:29",
-      "seen": "00:32"
+      "doing": "Idle; latest observed runR36_2 stopped normally (30.21 median fps)",
+      "seen": "14 Dec 16:42"
     },
     {
       "name": "You",
@@ -96,7 +96,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Please check milestone 1 build m1a for looks and stability. It uses main + the AMD boat-crash vertex check with full RT; reported 9/9 runs and 11/11 boat starts clean. It is not at the speed target, and nothing was pushed. Bench is currently running runR36_2 (t36 road back-and-forth, started 14 Dec 00:29). Earlier fork-porter and diagnostic-log packaging decisions remain open.",
+  "waiting": "The earlier fork-porter choice and diagnostic-log packaging decisions remain open. The bench is idle with queued runs; no PAUSE or PLAYING marker is present.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -114,7 +114,7 @@
       "n": 2,
       "name": "Release and stabilize VIvid 1.x",
       "goal": "Ship the user-validated 1.0.0 release, then fix long-run texture/memory churn and the water-edge picture issue in 1.0.1 before another release.",
-      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52",
+      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53",
       "state": "now"
     },
     {
@@ -431,13 +431,24 @@
     {
       "id": "C52",
       "lane": "GPU",
-      "col": "Testing",
-      "badge": "NEW",
-      "badgeSince": "14 Dec 00:32",
+      "col": "Seen by you",
+      "badge": "MOVED",
+      "badgeSince": "14 Dec 16:42",
       "area": "Milestone 1",
       "title": "m1a: main + AMD boat-crash fix (vertex check, full RT)",
       "who": "You",
-      "note": "Ready for the user?s looks and stability check. The reported build combines main with the AMD boat-crash vertex check and full RT. Reported results: 9/9 runs clean and 11/11 boat starts clean, with no crashes, freezes or stalls. The speed target is not met yet. Nothing has been pushed."
+      "note": "The m1a build was reported ready for the user?s looks and stability check with 9/9 runs and 11/11 boat starts clean. It was subsequently released as stable VIvid 1.1.0; the earlier ?nothing pushed? status is superseded. The milestone-stage report said the speed target was not yet met. See release card C53."
+    },
+    {
+      "id": "C53",
+      "lane": "PORT",
+      "col": "Seen by you",
+      "badge": "NEW",
+      "badgeSince": "14 Dec 16:42",
+      "area": "Release",
+      "title": "VIvid 1.1.0 published as stable release",
+      "who": "Alfred",
+      "note": "GitHub release v1.1.0 is public and is not a draft or prerelease. Tag v1.1.0 targets eb1d49522e08cf468387a9f0fb511bf73a26dcb4. Asset VIvid.zip (138,640,726 bytes), SHA-256 6910ed3a3b81ad6faa4e05efa5b0b23a93451f47e4fd10a0bc4d00654f2d0174. [Release](https://github.com/Awakelol/VIvid-8GB/releases/tag/v1.1.0)."
     }
   ],
   "repos": [
@@ -509,7 +520,7 @@
   ],
   "alerts": [
     {
-      "time": "14 Dec 00:32",
+      "time": "14 Dec 16:42",
       "level": "warn",
       "text": "Claude B (Alfred) is at 100% weekly usage."
     },
@@ -525,6 +536,13 @@
     }
   ],
   "moves": [
+    {
+      "time": "14 Dec 16:42",
+      "id": "C52",
+      "from": "Testing",
+      "to": "Seen by you",
+      "who": "You"
+    },
     {
       "time": "14 Dec 00:32",
       "id": "C50",
