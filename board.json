@@ -1,6 +1,6 @@
 {
-  "updated": "15 Dec 16:08",
-  "lead": "VIvid 1.1.1 is live. LARP_POOL_NATIVE fixed #9: map 3/3 and boat 8/8 clean, with better 1% lows; making it the 1.1.2 default is pending your decision. The #8 texture test is reported 13/15 runs; runTX_H6_a0 is active and Alfred is scoring. Five fork ports are committed off by default; fork1 build follows the texture test. Audio priority is committed and reviewed OK. D: has 24 GB free; PAUSE is set.",
+  "updated": "15 Dec 20:47",
+  "lead": "VIvid 1.1.1 is live. VIvid 1.1.2 scope remains the native-pool map fix plus four unpack threads, with its gate planned tomorrow. The separate Tracy + fork-hooks track is approved for after 1.1.2: Codex A on Tracy zones, Codex B on three off-by-default hooks, Alfred ranking card cost, Claude A planning Tracy. The #8 texture test has 15 completed runs; Alfred is scoring. Current fork1 runFK_H09_far is active; bench pause is scheduled for 22:33 before the PC is in use at 23:00.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,10 +12,11 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Wrote the #8 pager port plan; finished code review of LARP_MIP_PRECREATE",
-      "seen": "14:42",
-      "usage": 7,
-      "resets": "2h 11m"
+      "doing": "Planning Tracy zones for the approved parallel track",
+      "seen": "20:40",
+      "usage": 25,
+      "resets": "3h 2m",
+      "on": "C61"
     },
     {
       "name": "Alfred",
@@ -28,11 +29,11 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "16:08",
-      "doing": "Scoring the #8 texture test; #8 remains undecided pending complete road/house results",
-      "on": "C55",
-      "usage": 11,
-      "resets": "21m"
+      "seen": "20:47",
+      "doing": "Ranking card cost for the approved Tracy + fork-hooks track; scoring the completed #8 texture runs",
+      "on": "C61",
+      "usage": 16,
+      "resets": "43m"
     },
     {
       "name": "Donna",
@@ -45,11 +46,11 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "doing": "Reported VIvid 1.1.1 status, #9 map fix and texture-test progress",
-      "seen": "16:08",
-      "usage": 16,
-      "resets": "1h 51m",
-      "on": "C56"
+      "doing": "Coordinating the 1.1.2 gate for tomorrow and approved parallel track; bench pause scheduled 22:33",
+      "seen": "20:47",
+      "usage": 11,
+      "resets": "2h 12m",
+      "on": "C61"
     },
     {
       "name": "Codex A",
@@ -57,9 +58,10 @@
       "kind": "codex",
       "role": "Coding worker",
       "seen": "12-13 16:31",
-      "doing": "Working through Alfred; no specific board card reported",
-      "usage": 11,
-      "resets": "2h 31m"
+      "doing": "Adding Tracy zones for the approved parallel track",
+      "usage": 3,
+      "resets": "3h 52m",
+      "on": "C61"
     },
     {
       "name": "Codex B",
@@ -67,9 +69,10 @@
       "kind": "codex",
       "role": "Coding worker",
       "seen": "12-14 19:20",
-      "doing": "Working through Alfred; no specific board card reported",
-      "usage": 49,
-      "resets": "2h 20m"
+      "doing": "Porting lod_scale hold, turn_limit and title_guards off by default",
+      "usage": 7,
+      "resets": "2h 52m",
+      "on": "C61"
     },
     {
       "name": "Codex C",
@@ -77,18 +80,18 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 79,
-      "seen": "12-15 08:38",
-      "resets": "22d 0h"
+      "usage": 82,
+      "seen": "12-15 16:16",
+      "resets": "21d 19h"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "doing": "Current runTX_H6_a0 texture/pager test active; PAUSE set, D: 24 GB free",
-      "seen": "16:08",
-      "on": "C55"
+      "doing": "Running fork1 test runFK_H09_far, started 20:30; scheduled bench pause at 22:33",
+      "seen": "20:47",
+      "on": "C47"
     },
     {
       "name": "You",
@@ -97,7 +100,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Choose whether LARP_POOL_NATIVE should be on by default in 1.1.2. The #8 texture test is reported 13/15 complete; runTX_H6_a0 is active with LARP_PAGER_REPORT=1. PAUSE is set and D: has 24 GB free, below the 35 GB run floor; do not start another run until the current one ends and space recovers. #10 police freeze still needs one user test.",
+  "waiting": "Choose whether LARP_POOL_NATIVE should be on by default in 1.1.2; its map/boat results are positive, but the default decision remains open. The #8 texture test has 15 completed runs and Alfred is scoring; no arm is approved as default. Current runFK_H09_far is active. The bench is scheduled to pause at 22:33, and the PC is in use from 23:00.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -115,7 +118,7 @@
       "n": 2,
       "name": "Release and stabilize VIvid 1.x",
       "goal": "Ship and stabilize VIvid 1.x; validate streaming, texture reuse and frame-time changes against user runs before changing defaults in 1.1.x.",
-      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55 C56 C57 C58 C59 C60",
+      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55 C56 C57 C58 C59 C60 C61",
       "state": "now"
     },
     {
@@ -361,13 +364,13 @@
     {
       "id": "C47",
       "lane": "PORT",
-      "col": "Implementation",
+      "col": "Testing",
       "badge": "MOVED",
-      "badgeSince": "15 Dec 16:08",
+      "badgeSince": "15 Dec 20:47",
       "area": "Forks",
-      "title": "Fork ports: MiniXS rc.4/rc.5 + larpcity main",
+      "title": "Fork ports: off-by-default fixes and RT-barrier ranking",
       "who": "Donna + Claude A",
-      "note": "Proposal from Claude C awaiting your choice; no port started. Candidates: MiniXS mip pre-creation, list folding and no-double-compile; larpcity main RT TMin fix. Choose which item(s) to investigate or park the proposal. Five fork ports are committed off by default, including skip pass echo, mip send index, mip precreate and list draw counts. Six RT barriers are being ranked. Build fork1 after the texture test. AMER audio-priority change is committed and reviewed OK."
+      "note": "Five fork ports are committed off by default, including skip pass echo, mip send index, mip precreate and list draw counts. Six RT barriers are being ranked. The texture test finished; fork1 is now being benched in runFK_H09_far (started 20:30). AMER audio-priority change is committed and reviewed OK. Separate review of LARP_RT_SCOPED_POST found synchronized sound and an identical off path; add its F1 row, docs and RUNTIME_ONLY guard before any bench to avoid a cold pipeline cache."
     },
     {
       "id": "C48",
@@ -387,7 +390,7 @@
       "area": "Picture artifact",
       "title": "Blue outline at night",
       "who": "Claude A + Alfred",
-      "note": "The user t2 play confirmed a blue-purple fringe along water edges, including at night. This is now in the 1.0.1 patch: check forks first, then identify the cause and report a proposed fix before coding. No cause confirmed; further merges wait until the picture issue is settled. OceanDrive v0.9.23 is on Claude A?s watch list as a Forgejo source; it was not queried by Codex. The 1.1.1-rc2 gate now includes water and freeze checks; gate result pending. Issue #6 was reported closed with the VIvid 1.1.1 water-outline fix. Purple door strip on the road save is present since t4 at the same spot each build; likely a neon tube or glass edge, not a 1.1.1 blocker. A bench pair was proposed."
+      "note": "The user t2 play confirmed a blue-purple fringe along water edges, including at night. This is now in the 1.0.1 patch: check forks first, then identify the cause and report a proposed fix before coding. No cause confirmed; further merges wait until the picture issue is settled. OceanDrive v0.9.23 is on Claude A?s watch list as a Forgejo source; it was not queried by Codex. The 1.1.1-rc2 gate now includes water and freeze checks; gate result pending. Issue #6 was reported closed with the VIvid 1.1.1 water-outline fix. Purple door strip on the road save is present since t4 at the same spot each build; likely a neon tube or glass edge, not a 1.1.1 blocker. A bench pair was proposed. Purple door strip on the road save is present since t4, same spot each build; likely a real neon tube or glass edge, not a 1.1.1 blocker. A bench pair was proposed."
     },
     {
       "id": "C50",
@@ -411,8 +414,6 @@
       "id": "C52",
       "lane": "GPU",
       "col": "Seen by you",
-      "badge": "MOVED",
-      "badgeSince": "14 Dec 16:42",
       "area": "Milestone 1",
       "title": "m1a: main + AMD boat-crash fix (vertex check, full RT)",
       "who": "You",
@@ -422,8 +423,6 @@
       "id": "C53",
       "lane": "PORT",
       "col": "Seen by you",
-      "badge": "NEW",
-      "badgeSince": "14 Dec 16:42",
       "area": "Release",
       "title": "VIvid 1.1.0 published as stable release",
       "who": "Alfred",
@@ -449,7 +448,7 @@
       "area": "Pager / texture detail",
       "title": "#8 texture pager: design a safe port",
       "who": "Alfred",
-      "note": "Texture test is reported 13/15 runs; Alfred is scoring. No arm is approved as default yet. Arm 2 leads on road (stressed pair: 77% vs 31% reuse); arm 1 leads in the house (61% vs 11%, partial). Step B: road yes, house no. LARP_POOL_NATIVE cut mip drops about 8x in one run at roughly +400 MB card use. Current runTX_H6_a0 started 16:07:48 with LARP_PAGER_REPORT=1; the bench is paused against further starts."
+      "note": "All 15 texture-test runs now have completed results; runTX_H6_a0 ended normally at 27.35 median fps. Alfred is scoring. No arm is approved as default yet. Arm 2 leads on road (stressed pair: 77% vs 31% reuse); arm 1 leads in the house (61% vs 11%, partial). Step B: road yes, house no. LARP_POOL_NATIVE cut mip drops about 8x in one run at roughly +400 MB card use. The 1.1.2 gate is planned for tomorrow."
     },
     {
       "id": "C56",
@@ -460,7 +459,7 @@
       "area": "Streaming pool",
       "title": "#9 map stuck: LARP_POOL_NATIVE fix",
       "who": "Donna",
-      "note": "Reported fixed by LARP_POOL_NATIVE: map 3/3 and boat 8/8 clean. 1% lows improved from 11?15 to 16.5?19 fps on boat and 14?17 to 22 fps in free roam. Candidate default for 1.1.2; that default choice is pending. The #10 police freeze is tracked separately because its cause remains unproven."
+      "note": "Reported fixed by LARP_POOL_NATIVE: map 3/3 and boat 8/8 clean. 1% lows improved from 11?15 to 16.5?19 fps on boat and 14?17 to 22 fps in free roam. Current 1.1.2 scope includes the native-pool map fix; whether to enable it by default remains pending. #10 police freeze is tracked separately because its cause remains unproven."
     },
     {
       "id": "C57",
@@ -492,7 +491,7 @@
       "area": "Streaming pool",
       "title": "LARP_POOL_NATIVE default for VIvid 1.1.2",
       "who": "You",
-      "note": "Reported map 3/3 and boat 8/8 clean, with improved 1% lows. Donna proposes this as the default for 1.1.2; your decision is pending."
+      "note": "Donna?s current release plan keeps the native-pool map fix in VIvid 1.1.2, alongside four unpack threads; the Tracy/fork-hooks track stays out of 1.1.2. The earlier choice to make LARP_POOL_NATIVE the default is still pending."
     },
     {
       "id": "C60",
@@ -504,6 +503,17 @@
       "title": "#10 police freeze: one user test",
       "who": "You",
       "note": "Alfred?s read-only cause search says the #9 streaming-pool explanation is plausible for the police freeze but unproven. One user test is needed; no result reported."
+    },
+    {
+      "id": "C61",
+      "lane": "CPU",
+      "col": "Implementation",
+      "badge": "NEW",
+      "badgeSince": "15 Dec 20:47",
+      "area": "Parallel profiling track",
+      "title": "Tracy profiling + fork hooks (behind 1.1.2)",
+      "who": "Codex A + Codex B + Alfred + Claude A",
+      "note": "User approved this parallel track, kept out of VIvid 1.1.2. Codex A adds Tracy zones; Codex B ports three fork hooks (lod_scale hold, turn_limit, title_guards), all off by default; Alfred ranks card cost; Claude A plans the Tracy work. New hooks require Tracy evidence. 1.1.2 remains native-pool map fix + four unpack threads; gate planned tomorrow."
     }
   ],
   "repos": [
@@ -515,7 +525,7 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Lead fork check (09 Dec 17:35): larpcity main has 9 commits after v1.3.0; relevant main commit 447b9cb (DirectStorage per-worker file handles) was carried by hand into the 4.6.1 build -6. Also noted: duplicate-compile fix, CFG simplify pass, and rayquery TMin. The cnf-ice46-7 -8 stack was merged into VIvid main as f995b0c; no push. GitHub check 15 Dec: main HEAD 8644240da52657e345428e418da3e4aaaa4a47d8; At least five open PRs listed; examples #6875, #6873, #6872, #6870, #6869.",
+      "note": "Lead fork check (09 Dec 17:35): larpcity main has 9 commits after v1.3.0; relevant main commit 447b9cb (DirectStorage per-worker file handles) was carried by hand into the 4.6.1 build -6. Also noted: duplicate-compile fix, CFG simplify pass, and rayquery TMin. The cnf-ice46-7 -8 stack was merged into VIvid main as f995b0c; no push. GitHub check 15 Dec: main HEAD 8644240da52657e345428e418da3e4aaaa4a47d8; At least five open PRs listed; examples #6875, #6873, #6872, #6870, #6869. GitHub main tip checked 20:47: d48a918f4b8dc3261956950c42c6b6a2de3fc9e1.",
       "checked": "15 Dec"
     },
     {
@@ -575,17 +585,19 @@
   ],
   "alerts": [
     {
-      "time": "15 Dec 16:08",
-      "level": "warn",
-      "text": "D: has 24 GB free and PAUSE is set; this is below the 35 GB run floor. runTX_H6_a0 is already active; no subsequent run should start until space recovers."
-    },
-    {
-      "time": "15 Dec 16:08",
+      "time": "15 Dec 20:47",
       "level": "warn",
       "text": "Issue #10 police freeze may share the #9 streaming-pool cause but is unproven; one user test is still needed."
     }
   ],
   "moves": [
+    {
+      "time": "15 Dec 20:47",
+      "id": "C47",
+      "from": "Implementation",
+      "to": "Testing",
+      "who": "Donna"
+    },
     {
       "time": "15 Dec 16:08",
       "id": "C56",
