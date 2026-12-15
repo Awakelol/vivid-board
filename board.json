@@ -1,6 +1,6 @@
 {
-  "updated": "15 Dec 20:47",
-  "lead": "VIvid 1.1.1 is live. VIvid 1.1.2 scope remains the native-pool map fix plus four unpack threads, with its gate planned tomorrow. The separate Tracy + fork-hooks track is approved for after 1.1.2: Codex A on Tracy zones, Codex B on three off-by-default hooks, Alfred ranking card cost, Claude A planning Tracy. The #8 texture test has 15 completed runs; Alfred is scoring. Current fork1 runFK_H09_far is active; bench pause is scheduled for 22:33 before the PC is in use at 23:00.",
+  "updated": "16 Dec 05:47",
+  "lead": "VIvid 1.1.2 is on Awakelol/release-1.1.2: LARP_POOL_NATIVE is approved default ON for the map fix, with four unpack threads default ON. The bench has resumed; runHN_1_off is active. Codex B is speccing the Bogdy v2.4 AMD hitch and iceboerg 4.7.4 audio/mip-bias fixes. The Tracy + fork-hooks track stays behind 1.1.2.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,10 +12,10 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Planning Tracy zones for the approved parallel track",
-      "seen": "20:40",
-      "usage": 25,
-      "resets": "3h 2m",
+      "doing": "Planning Tracy work for the post-1.1.2 track",
+      "seen": "15 Dec 22:42",
+      "usage": 12,
+      "resets": "4h 43m",
       "on": "C61"
     },
     {
@@ -29,11 +29,11 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "20:47",
-      "doing": "Ranking card cost for the approved Tracy + fork-hooks track; scoring the completed #8 texture runs",
-      "on": "C61",
-      "usage": 16,
-      "resets": "43m"
+      "seen": "16 Dec 05:47",
+      "doing": "Coordinating 1.1.2 gate and finalizing the approved map/default release scope",
+      "on": "C59",
+      "usage": 0,
+      "resets": ""
     },
     {
       "name": "Donna",
@@ -46,11 +46,11 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "doing": "Coordinating the 1.1.2 gate for tomorrow and approved parallel track; bench pause scheduled 22:33",
-      "seen": "20:47",
-      "usage": 11,
-      "resets": "2h 12m",
-      "on": "C61"
+      "doing": "1.1.2 map fix/default and four unpack threads approved; bench resumed",
+      "seen": "16 Dec 05:46",
+      "usage": 3,
+      "resets": "3h 13m",
+      "on": "C59"
     },
     {
       "name": "Codex A",
@@ -58,9 +58,9 @@
       "kind": "codex",
       "role": "Coding worker",
       "seen": "12-13 16:31",
-      "doing": "Adding Tracy zones for the approved parallel track",
-      "usage": 3,
-      "resets": "3h 52m",
+      "doing": "Adding Tracy zones for the approved post-1.1.2 track",
+      "usage": 7,
+      "resets": "4h 59m",
       "on": "C61"
     },
     {
@@ -69,10 +69,10 @@
       "kind": "codex",
       "role": "Coding worker",
       "seen": "12-14 19:20",
-      "doing": "Porting lod_scale hold, turn_limit and title_guards off by default",
-      "usage": 7,
-      "resets": "2h 52m",
-      "on": "C61"
+      "doing": "Specifying Bogdy v2.4 AMD hitch and iceboerg 4.7.4 audio/mip-bias fixes",
+      "usage": 0,
+      "resets": "4h 59m",
+      "on": "C62"
     },
     {
       "name": "Codex C",
@@ -80,18 +80,18 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 82,
-      "seen": "12-15 16:16",
-      "resets": "21d 19h"
+      "usage": 85,
+      "seen": "12-15 20:52",
+      "resets": "21d 10h"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "doing": "Running fork1 test runFK_H09_far, started 20:30; scheduled bench pause at 22:33",
-      "seen": "20:47",
-      "on": "C47"
+      "doing": "Running runHN_1_off on VIvid-1.1.1-pool1, started 16 Dec 05:46",
+      "seen": "16 Dec 05:47",
+      "on": "C59"
     },
     {
       "name": "You",
@@ -100,7 +100,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Choose whether LARP_POOL_NATIVE should be on by default in 1.1.2; its map/boat results are positive, but the default decision remains open. The #8 texture test has 15 completed runs and Alfred is scoring; no arm is approved as default. Current runFK_H09_far is active. The bench is scheduled to pause at 22:33, and the PC is in use from 23:00.",
+  "waiting": "The 1.1.2 gate remains to be completed after the current runHN_1_off bench run. Issue #10 still needs one user test. Codex B's Bogdy/iceboerg fork review is in specification; no ports or defaults are approved from that review yet.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -118,7 +118,7 @@
       "n": 2,
       "name": "Release and stabilize VIvid 1.x",
       "goal": "Ship and stabilize VIvid 1.x; validate streaming, texture reuse and frame-time changes against user runs before changing defaults in 1.1.x.",
-      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55 C56 C57 C58 C59 C60 C61",
+      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55 C56 C57 C58 C59 C60 C61 C62",
       "state": "now"
     },
     {
@@ -370,7 +370,7 @@
       "area": "Forks",
       "title": "Fork ports: off-by-default fixes and RT-barrier ranking",
       "who": "Donna + Claude A",
-      "note": "Five fork ports are committed off by default, including skip pass echo, mip send index, mip precreate and list draw counts. Six RT barriers are being ranked. The texture test finished; fork1 is now being benched in runFK_H09_far (started 20:30). AMER audio-priority change is committed and reviewed OK. Separate review of LARP_RT_SCOPED_POST found synchronized sound and an identical off path; add its F1 row, docs and RUNTIME_ONLY guard before any bench to avoid a cold pipeline cache."
+      "note": "Five fork ports are committed off by default, including skip pass echo, mip send index, mip precreate and list draw counts. Six RT barriers are being ranked. The texture test finished; fork1 is now being benched in runFK_H09_far (started 20:30). AMER audio-priority change is committed and reviewed OK. Separate review of LARP_RT_SCOPED_POST found synchronized sound and an identical off path; add its F1 row, docs and RUNTIME_ONLY guard before any bench to avoid a cold pipeline cache. Latest reported fork1 run runFK_H15_off ended normally; the bench has moved on to runHN_1_off on the pool1 build. No fork-port scoring verdict was included in the latest request."
     },
     {
       "id": "C48",
@@ -459,7 +459,7 @@
       "area": "Streaming pool",
       "title": "#9 map stuck: LARP_POOL_NATIVE fix",
       "who": "Donna",
-      "note": "Reported fixed by LARP_POOL_NATIVE: map 3/3 and boat 8/8 clean. 1% lows improved from 11?15 to 16.5?19 fps on boat and 14?17 to 22 fps in free roam. Current 1.1.2 scope includes the native-pool map fix; whether to enable it by default remains pending. #10 police freeze is tracked separately because its cause remains unproven."
+      "note": "Reported fixed by LARP_POOL_NATIVE: map 3/3 and boat 8/8 clean. 1% lows improved from 11?15 to 16.5?19 fps on boat and 14?17 to 22 fps in free roam. User approved LARP_POOL_NATIVE default ON in 1.1.2. #10 police freeze remains separate because its cause is unproven."
     },
     {
       "id": "C57",
@@ -485,13 +485,13 @@
     {
       "id": "C59",
       "lane": "CPU",
-      "col": "Plan",
-      "badge": "NEW",
-      "badgeSince": "15 Dec 16:08",
+      "col": "Implementation",
+      "badge": "MOVED",
+      "badgeSince": "16 Dec 05:47",
       "area": "Streaming pool",
-      "title": "LARP_POOL_NATIVE default for VIvid 1.1.2",
-      "who": "You",
-      "note": "Donna?s current release plan keeps the native-pool map fix in VIvid 1.1.2, alongside four unpack threads; the Tracy/fork-hooks track stays out of 1.1.2. The earlier choice to make LARP_POOL_NATIVE the default is still pending."
+      "title": "VIvid 1.1.2: native-pool map fix + four unpack threads",
+      "who": "Donna + Alfred",
+      "note": "On branch Awakelol/release-1.1.2. User approved LARP_POOL_NATIVE default ON for the map fix and four unpack threads default ON. The Tracy + fork-hooks track remains outside 1.1.2. Gate is next; the bench has resumed."
     },
     {
       "id": "C60",
@@ -514,6 +514,17 @@
       "title": "Tracy profiling + fork hooks (behind 1.1.2)",
       "who": "Codex A + Codex B + Alfred + Claude A",
       "note": "User approved this parallel track, kept out of VIvid 1.1.2. Codex A adds Tracy zones; Codex B ports three fork hooks (lod_scale hold, turn_limit, title_guards), all off by default; Alfred ranks card cost; Claude A plans the Tracy work. New hooks require Tracy evidence. 1.1.2 remains native-pool map fix + four unpack threads; gate planned tomorrow."
+    },
+    {
+      "id": "C62",
+      "lane": "GPU",
+      "col": "Design review",
+      "badge": "NEW",
+      "badgeSince": "16 Dec 05:47",
+      "area": "Fork comparison",
+      "title": "Bogdy v2.4 AMD hitch + iceboerg 4.7.4 audio/mip-bias fixes",
+      "who": "Codex B",
+      "note": "Codex B is speccing the Bogdy v2.4 AMD hitch fix and iceboerg 4.7.4 audio/mip-bias fixes. No port, build or default change has been reported; the separate Tracy + fork-hooks track stays behind 1.1.2."
     }
   ],
   "repos": [
@@ -533,10 +544,10 @@
       "name": "iceboerg",
       "role": "Compare",
       "why": "Community AMD fork on top of larpcity; learned freeze fix and was about 2-3 fps faster in one run.",
-      "watch": "4.5.1",
+      "watch": "4.7.4",
       "cards": "C11 C31 C40",
-      "note": "Adopted base: amd-4.6.1 at 42f2cf5. Upstream main 122dec1. Warm 4.6 720p baseline runICE46w: 26.6 fps, no freeze, 7.0 GB VRAM; first 4.6.1 carry-over run A461 is underway. GitHub check 15 Dec: main HEAD 3b762b79156dc5cef91aef785ef18b902bef998b; At least five open PRs listed; examples #1348, #1347, #1345, #1344, #1343.",
-      "checked": "15 Dec"
+      "note": "Adopted base: amd-4.6.1 at 42f2cf5. Upstream main 122dec1. Warm 4.6 720p baseline runICE46w: 26.6 fps, no freeze, 7.0 GB VRAM; first 4.6.1 carry-over run A461 is underway. GitHub check 15 Dec: main HEAD 3b762b79156dc5cef91aef785ef18b902bef998b; At least five open PRs listed; examples #1348, #1347, #1345, #1344, #1343. Latest release amd-4.7.4 verified 16 Dec; Codex B is speccing audio/mip-bias fixes.",
+      "checked": "16 Dec"
     },
     {
       "name": "Gimzzy LARP 3.0.0",
@@ -568,10 +579,10 @@
       "role": "Compare",
       "why": "User-added AMD-focused Windows x64 compatibility runtime to track alongside the other comparison forks.",
       "branch": "main",
-      "watch": "v1.7.0",
+      "watch": "v2.4.0",
       "license": "GPL-3.0",
-      "note": "GitHub main tip fd46553280dfeb0a6c046553a2c2bc0f2bbc142f. Latest release v1.7.0 (09 Dec); no open pull requests. Repository description identifies it as an experimental AMD Ryzen/Radeon Windows x64 compatibility runtime. GitHub check 15 Dec: main HEAD 94493b12755d2942104df10bba57ef8d1156f040; No open PRs listed.",
-      "checked": "15 Dec"
+      "note": "GitHub main tip fd46553280dfeb0a6c046553a2c2bc0f2bbc142f. Latest release v2.4.0 verified 16 Dec; Codex B is speccing the AMD hitch fix. Repository description identifies it as an experimental AMD Ryzen/Radeon Windows x64 compatibility runtime. GitHub check 15 Dec: main HEAD 94493b12755d2942104df10bba57ef8d1156f040; No open PRs listed.",
+      "checked": "16 Dec"
     },
     {
       "name": "OceanDrive (Forgejo)",
@@ -585,12 +596,19 @@
   ],
   "alerts": [
     {
-      "time": "15 Dec 20:47",
+      "time": "16 Dec 05:47",
       "level": "warn",
       "text": "Issue #10 police freeze may share the #9 streaming-pool cause but is unproven; one user test is still needed."
     }
   ],
   "moves": [
+    {
+      "time": "16 Dec 05:47",
+      "id": "C59",
+      "from": "Plan",
+      "to": "Implementation",
+      "who": "Donna"
+    },
     {
       "time": "15 Dec 20:47",
       "id": "C47",
