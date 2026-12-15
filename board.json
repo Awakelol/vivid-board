@@ -1,6 +1,6 @@
 {
-  "updated": "15 Dec 06:00",
-  "lead": "VIvid 1.1.0 is public. The VIvid 1.1.1-rc2 water-and-freeze gate is running without audio; release is authorized only if it passes. Alfred is back on the #8 texture-pager port plan while the gate runs.",
+  "updated": "15 Dec 08:34",
+  "lead": "VIvid 1.1.1 is the latest stable public release (tag v1.1.1). Its water-outline and compile-freeze fixes plus 12 GB RAM cap passed the 16-run gate with zero crashes; #6 is closed. The #9 map follow-up runMAP1_def is now running. Alfred is reviewing the #8 pager plan; its three-arm road/house test is next. #10 police freeze remains unproven.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,11 +12,10 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Stopped; no current assignment",
-      "seen": "15 Dec 05:59",
-      "usage": 0,
-      "resets": "",
-      "status": "off"
+      "doing": "Completed the #8 pager plan; no new task reported",
+      "seen": "07:01",
+      "usage": 8,
+      "resets": "2h 15m"
     },
     {
       "name": "Alfred",
@@ -29,11 +28,11 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "15 Dec 05:59",
-      "doing": "Back; designing the #8 texture-pager port while the release gate runs",
+      "seen": "08:34",
+      "doing": "Reviewing the #8 pager port plan; three-arm road/house test follows current map test",
       "on": "C55",
-      "usage": 0,
-      "resets": ""
+      "usage": 33,
+      "resets": "2h 35m"
     },
     {
       "name": "Donna",
@@ -46,11 +45,11 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "doing": "Running/monitoring the VIvid 1.1.1-rc2 water-and-freeze gate (no audio)",
-      "seen": "05:59",
-      "usage": 7,
-      "resets": "2h 0m",
-      "on": "C54"
+      "doing": "Published VIvid 1.1.1; release gate passed with 16 runs and zero crashes; #6 closed",
+      "seen": "08:34",
+      "usage": 3,
+      "resets": "4h 25m",
+      "on": "C57"
     },
     {
       "name": "Codex A",
@@ -69,8 +68,8 @@
       "role": "Coding worker",
       "seen": "12-14 19:20",
       "doing": "Working through Alfred; no specific board card reported",
-      "usage": 0,
-      "resets": "reset since"
+      "usage": 9,
+      "resets": "2h 35m"
     },
     {
       "name": "Codex C",
@@ -78,18 +77,18 @@
       "kind": "codex",
       "role": "Keeps this board up to date",
       "doing": "Keeps this board up to date",
-      "usage": 76,
-      "seen": "12-14 16:44",
-      "resets": "22d 10h"
+      "usage": 77,
+      "seen": "12-15 06:02",
+      "resets": "22d 8h"
     },
     {
       "name": "autopilot",
       "group": "bench",
       "kind": "bot",
       "role": "Runs the bench queue by itself",
-      "doing": "Running runT111W1: VIvid 1.1.1-rc2 water-and-freeze gate, no audio, started 05:58",
-      "seen": "06:00",
-      "on": "C54"
+      "doing": "Running runMAP1_def: default streaming-pool map follow-up, started 08:24",
+      "seen": "08:34",
+      "on": "C56"
     },
     {
       "name": "You",
@@ -98,7 +97,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Wait for the 1.1.1-rc2 water-and-freeze gate to finish and pass before release. The gate is running without audio. Alfred is designing the #8 texture-pager port read-only during the run; no build or game start until the gate completes. User has authorized release if the gate passes.",
+  "waiting": "The #9 map test runMAP1_def is in progress. After it, the #8 pager three-arm road/house test remains next. #10 police freeze may share the streaming-pool cause but is not proven; one user test is needed. No release decision is pending.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -116,7 +115,7 @@
       "n": 2,
       "name": "Release and stabilize VIvid 1.x",
       "goal": "Ship the user-validated 1.0.0 release, then fix long-run texture/memory churn and the water-edge picture issue in 1.0.1 before another release.",
-      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55",
+      "cards": "C14 C17 C20 C21 C30 C31 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55 C56 C57",
       "state": "now"
     },
     {
@@ -400,13 +399,13 @@
     {
       "id": "C49",
       "lane": "GPU",
-      "col": "Implementation",
+      "col": "Seen by you",
       "badge": "MOVED",
-      "badgeSince": "10 Dec 01:04",
+      "badgeSince": "15 Dec 08:34",
       "area": "Picture artifact",
       "title": "Blue outline at night",
       "who": "Claude A + Alfred",
-      "note": "The user t2 play confirmed a blue-purple fringe along water edges, including at night. This is now in the 1.0.1 patch: check forks first, then identify the cause and report a proposed fix before coding. No cause confirmed; further merges wait until the picture issue is settled. OceanDrive v0.9.23 is on Claude A?s watch list as a Forgejo source; it was not queried by Codex. The 1.1.1-rc2 gate now includes water and freeze checks; gate result pending."
+      "note": "The user t2 play confirmed a blue-purple fringe along water edges, including at night. This is now in the 1.0.1 patch: check forks first, then identify the cause and report a proposed fix before coding. No cause confirmed; further merges wait until the picture issue is settled. OceanDrive v0.9.23 is on Claude A?s watch list as a Forgejo source; it was not queried by Codex. The 1.1.1-rc2 gate now includes water and freeze checks; gate result pending. Issue #6 was reported closed with the VIvid 1.1.1 water-outline fix."
     },
     {
       "id": "C50",
@@ -455,13 +454,13 @@
     {
       "id": "C54",
       "lane": "GPU",
-      "col": "Testing",
-      "badge": "NEW",
-      "badgeSince": "15 Dec 06:00",
+      "col": "Seen by you",
+      "badge": "MOVED",
+      "badgeSince": "15 Dec 08:34",
       "area": "Release gate",
       "title": "VIvid 1.1.1-rc2: water + freeze gate",
       "who": "Donna",
-      "note": "The water-and-freeze release gate is running without audio. Current run runT111W1 started 15 Dec 05:58 on VIvid 1.1.1-rc2. Release is authorized only if the gate passes. Do not start another build or game run while this gate is in progress."
+      "note": "The VIvid 1.1.1-rc2 water-and-freeze gate passed: 16 runs, zero crashes. VIvid 1.1.1 is now public as the latest stable release. The release includes the water-outline and compile-freeze fixes and a 12 GB RAM cap."
     },
     {
       "id": "C55",
@@ -471,8 +470,30 @@
       "badgeSince": "15 Dec 06:00",
       "area": "Pager / texture detail",
       "title": "#8 texture pager: design a safe port",
-      "who": "Alfred",
-      "note": "Alfred is back and working on the #8 pager port plan. Read-only design work during the 1.1.1-rc2 bench gate; assess the texture detail/sharpness issue near full VRAM, propose the smallest safe port and first measurement, and list regression risks. No build or game run until the gate is complete."
+      "who": "Claude A + Alfred",
+      "note": "Claude A wrote the #8 pager port plan; Alfred is back to review and carry it forward. Logs show kept-texture reuse at 92?93% below the card target and 3?27% above it; category rescaling alone does not help because the pool budget remains fixed. The plan?s next step is a three-arm road-and-house test after the gate. This test has not been reported started."
+    },
+    {
+      "id": "C56",
+      "lane": "CPU",
+      "col": "Testing",
+      "badge": "NEW",
+      "badgeSince": "15 Dec 08:34",
+      "area": "Streaming pool",
+      "title": "#9 map stuck / #10 police freeze: test streaming limit",
+      "who": "Alfred + Donna",
+      "note": "Alfred?s read-only cause search found #9 is very likely caused by our lower streaming pool: under 10 GiB, the pool drops from 3977 to 2455 MB and map data can be refused repeatedly. #10 police freeze may share the cause but is unproven; one user test is needed. runMAP1_1800 completed normally at 38.52 median fps. The default-pool follow-up runMAP1_def is currently in progress (started 15 Dec 08:24)."
+    },
+    {
+      "id": "C57",
+      "lane": "PORT",
+      "col": "Seen by you",
+      "badge": "NEW",
+      "badgeSince": "15 Dec 08:34",
+      "area": "Release",
+      "title": "VIvid 1.1.1 published as latest stable release",
+      "who": "Donna",
+      "note": "GitHub confirms v1.1.1 is the latest stable release, not a draft or prerelease. Tag v1.1.1 targets 22f7883fa6d0bdacef195eb1c28bc5d54ae31142. Asset VIvid.zip (130,646,533 bytes), SHA-256 03e65199f4430ed752e9dc8e5030060d36a1d0ad992378d9d5668e33eba82dc7. The reported release includes the water-outline fix, compile-freeze fix and 12 GB RAM cap; the 16-run gate had zero crashes. [Release](https://github.com/Awakelol/VIvid-8GB/releases/tag/v1.1.1)."
     }
   ],
   "repos": [
@@ -544,14 +565,9 @@
   ],
   "alerts": [
     {
-      "time": "15 Dec 06:00",
+      "time": "15 Dec 08:34",
       "level": "warn",
-      "text": "Claude B (Alfred) is at 100% weekly usage."
-    },
-    {
-      "time": "15 Dec 06:00",
-      "level": "warn",
-      "text": "The water-edge picture issue remains under investigation; the VIvid 1.1.1-rc2 water-and-freeze gate is running, with release conditional on a pass."
+      "text": "Issue #10 police freeze may share the streaming-pool cause behind #9 map stalls, but this is unproven; a user test is still needed."
     },
     {
       "time": "10 Dec 01:04",
@@ -560,6 +576,20 @@
     }
   ],
   "moves": [
+    {
+      "time": "15 Dec 08:34",
+      "id": "C54",
+      "from": "Testing",
+      "to": "Seen by you",
+      "who": "Donna"
+    },
+    {
+      "time": "15 Dec 08:34",
+      "id": "C49",
+      "from": "Implementation",
+      "to": "Seen by you",
+      "who": "Donna"
+    },
     {
       "time": "14 Dec 16:42",
       "id": "C52",
