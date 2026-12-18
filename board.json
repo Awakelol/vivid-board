@@ -1,6 +1,6 @@
 {
-  "updated": "17 Dec 02:25",
-  "lead": "VIvid 1.1.2 rc2 passed: all saves at least matched 1.1.1, map 18/18, zero errors. The push remains held for your approval. Results: Donna reports the AMER mip recorder improved the stutter metric (0.1% measure 10.7 to 8.6) at similar fps; DILIH barrier groups were neutral or better; async compute ON lost 1.4?2.2 fps. Series X was 3?5 fps at 4K and about 21 at 1440p. The revised architecture plan says shader code generation is the speed lever; UMA texture-pool/flicker measurement remains open.",
+  "updated": "18 Dec 16:00",
+  "lead": "VIvid 1.1.2 rc2 gate passed; push awaits your approval. Road movement soak completed at 31.77/24.58 median/low-one FPS; prison aim exited early. Fork15?17 selected defaults and dropped experiments are recorded on C47; Series X memory results are on C64.",
   "agents": [
     {
       "name": "Claude A",
@@ -12,10 +12,10 @@
       "aliases": [
         "Claude"
       ],
-      "doing": "Preparing Tracy #3 export after back-to-back bench runs",
-      "seen": "17 Dec 02:02",
-      "usage": 6,
-      "resets": "59m",
+      "doing": "Completed spec review of AMER mip-copy and elastic-pool items; no current run reported",
+      "seen": "17 Dec 23:11",
+      "usage": 0,
+      "resets": "",
       "on": "C61"
     },
     {
@@ -29,11 +29,11 @@
       "aliases": [
         "Claude B"
       ],
-      "seen": "16 Dec 22:42",
-      "doing": "Completed architecture and barrier-group reviews; rc2 push remains held for user approval",
-      "on": "C59",
-      "usage": 0,
-      "resets": ""
+      "seen": "18 Dec 11:44",
+      "doing": "Reported X4KMEM-1218 capacity figures and proposed memory cuts for measurement",
+      "on": "C64",
+      "usage": 6,
+      "resets": "45m"
     },
     {
       "name": "Donna",
@@ -46,10 +46,10 @@
       ],
       "img": "img/donna.png",
       "accent": "#4100f5",
-      "doing": "Reported rc2 gate pass, run results, revised plan and fork status",
-      "seen": "17 Dec 02:20",
-      "usage": 6,
-      "resets": "2h 39m",
+      "doing": "Recording catch-up: 1.1.2 gate, soak results, fork defaults and Series X memory status",
+      "seen": "18 Dec 15:54",
+      "usage": 12,
+      "resets": "5m",
       "on": "C59"
     },
     {
@@ -59,8 +59,8 @@
       "role": "Coding worker",
       "seen": "12-13 16:31",
       "doing": "Adding Tracy zones for the approved post-1.1.2 track",
-      "usage": 5,
-      "resets": "2h 8m",
+      "usage": 0,
+      "resets": "reset since",
       "on": "C61"
     },
     {
@@ -79,10 +79,10 @@
       "group": "keeper",
       "kind": "codex",
       "role": "Keeps this board up to date",
-      "doing": "Keeps this board up to date",
-      "usage": 88,
-      "seen": "12-16 05:50",
-      "resets": "20d 14h"
+      "doing": "Board catch-up sweep",
+      "usage": 93,
+      "seen": "18 Dec 16:00",
+      "resets": "19d 0h"
     },
     {
       "name": "autopilot",
@@ -100,7 +100,7 @@
       "role": "Final call on plans and merges"
     }
   ],
-  "waiting": "Approve or hold the push of VIvid 1.1.2 rc2; its gate passed, but the push is still held for you. UMA-1 still needs matched default/native pool runs. The latest card-time run runCT_3_off completed normally; the bench is resumed. Upstream fork checks for Bogdy and iceboerg are blocked by reported DMCA removals.",
+  "waiting": "Approve or hold the VIvid 1.1.2 rc2 push (gate passed; push remains held). The extra checklist is 3/4 complete; review the prison aim early exit before treating the soak set as clean. UMA-1 has eight matched rows but mixed results; compare pager/flicker evidence before any pool decision. Bogdy and iceboerg source checks remain blocked by reported DMCA removals.",
   "lanes": {
     "PORT": "the base, forks, tools and the public repository",
     "CPU": "speed and memory: waits, streaming, 8 GB",
@@ -368,7 +368,7 @@
       "area": "Forks",
       "title": "Fork ports: off-by-default fixes and RT-barrier ranking",
       "who": "Donna + Claude A",
-      "note": "Five fork ports are committed off by default, including skip pass echo, mip send index, mip precreate and list draw counts. Six RT barriers are being ranked. The texture test finished; fork1 is now being benched in runFK_H09_far (started 20:30). AMER audio-priority change is committed and reviewed OK. Separate review of LARP_RT_SCOPED_POST found synchronized sound and an identical off path; add its F1 row, docs and RUNTIME_ONLY guard before any bench to avoid a cold pipeline cache. Latest reported fork1 run runFK_H15_off ended normally; the bench has moved on to runHN_1_off on the pool1 build. No fork-port scoring verdict was included in the latest request. Latest test: DILIH barrier groups were neutral or better. Fork review covered 835 commits across Clancy, Neo, Vodka, AMER and Revive; OceanDrive, larp-more-better, DILIH and Gimzzy were cloned. No measured VIvid gains are established from that review. Iceboerg and Bogdy upstream repositories are reported DMCA-blocked. DILIH barrier groups tested neutral or better. Fork review covered 835 commits across Clancy, Neo, Vodka, AMER and Revive; OceanDrive, larp-more-better, DILIH and Gimzzy were cloned. No measured VIvid gains are established from that review. Iceboerg and Bogdy upstream repositories are reported DMCA-blocked."
+      "note": "Fork15?17 built. Reported defaults ON: mip recorder, F1 (41 programs), batch 2, and Clancy SUBRENDER_ORDER (+10% road); always-on fixes: upload-room wake (larpcity/Clancy) and alias eviction (Gimzzy). Dropped after 2+2: async compute, elastic pool, W1, MIP_APART (leak fixed but still worse), LOOP_EXIT, WAVEMATCH, MIP_READ_UNLOCKED, FOOTPRINT_CACHE, and PRECREATE+BARRIER_GROUPS. Series S fork15: house 30.7/22.2, boat 33.5/14.3, prison walk 31.5/24.6 (gameplay), road 32.2/23.7. These are reported run results; no general fork-win claim. Alfred reviews: batch2 ON approved to build; PICFIX and FOOTPRINT_CACHE approved to build but not reported built; SUBRENDER_ORDER needs ring-full push check before ON. Latest fork/port score not supplied. PICFIX (a8a3ec54) and FOOTPRINT_CACHE (944e62df) were separately reviewed OK to build, but no build/bench result is reported; FOOTPRINT_CACHE was later dropped in the 2+2 selection. UMA review keeps capacity as measurement-only; the proposed pool-growth change remains off."
     },
     {
       "id": "C48",
@@ -400,11 +400,13 @@
     {
       "id": "C51",
       "lane": "GPU",
-      "col": "Testing",
+      "col": "Seen by you",
       "area": "Stability",
       "title": "Boat crash chain: t10 result, t11 six-start rerun",
       "who": "Alfred",
-      "note": "t8 crashed on 4 of 7 boat starts. t10 (skip unbuilt dispatch) crashed on 1 of 6; five clean runs scored 31.3?32.4 fps in the first 3 min. K10_1 exited on its own; task notes identify an unbuilt bottom level. t11 adds LARP_RT_BLAS_GUARD (fix 72d164b; package 8aee5a32) and has not been benched. Next: six t11 boat starts after the user resumes. Bench is currently paused; do not start runs while PAUSE remains set. Lead handoff: Alfred owns follow-up; Donna is on hold and Claude A has stopped. Milestone 1 m1a includes the AMD boat-crash vertex check with full RT; the user reports 11/11 boat starts clean. Overall m1a also had 9/9 runs clean. Awaiting user looks/stability check; nothing pushed."
+      "note": "Milestone 1 m1a included the AMD boat-crash vertex check with full RT and was reported clean: 9/9 overall and 11/11 boat starts. The m1a build was subsequently released as VIvid 1.1.0; this follow-up is closed. See C52/C53.",
+      "badge": "MOVED",
+      "badgeSince": "18 Dec 16:00"
     },
     {
       "id": "C52",
@@ -436,11 +438,13 @@
     {
       "id": "C55",
       "lane": "CPU",
-      "col": "Testing",
+      "col": "Seen by you",
       "area": "Pager / texture detail",
       "title": "#8 texture pager: design a safe port",
       "who": "Alfred",
-      "note": "All 15 texture-test runs now have completed results; runTX_H6_a0 ended normally at 27.35 median fps. Alfred is scoring. No arm is approved as default yet. Arm 2 leads on road (stressed pair: 77% vs 31% reuse); arm 1 leads in the house (61% vs 11%, partial). Step B: road yes, house no. LARP_POOL_NATIVE cut mip drops about 8x in one run at roughly +400 MB card use. The 1.1.2 gate is planned for tomorrow. Latest results: AMER mip recorder had a stutter win (frames >50 ms: 10.7% to 8.6%) at similar fps. Test results are in; Alfred is scoring/connecting them to the plan. Do not change the default based on this result alone. New result: Donna reports an AMER mip-recorder stutter win (0.1% measure: 10.7 to 8.6) at similar fps. No default change was reported."
+      "note": "#8 texture-pager investigation and its reported tests are complete; later pool-native map fix work is tracked on C56/C59. Do not treat the AMER mip-recorder result as a standalone default decision. Current selected fork defaults are summarized on C47.",
+      "badge": "MOVED",
+      "badgeSince": "18 Dec 16:00"
     },
     {
       "id": "C56",
@@ -471,13 +475,13 @@
     {
       "id": "C59",
       "lane": "CPU",
-      "col": "Review after build",
+      "col": "Testing",
       "badge": "MOVED",
-      "badgeSince": "17 Dec 02:25",
+      "badgeSince": "18 Dec 16:00",
       "area": "Streaming pool",
       "title": "VIvid 1.1.2 rc2: gate passed; push held for approval",
       "who": "Donna + Alfred",
-      "note": "Release branch Awakelol/release-1.1.2. LARP_POOL_NATIVE default ON for the map fix and four unpack threads default ON. Donna reports all saves at least as good as 1.1.1, map 18/18, zero errors. Push remains held for the user."
+      "note": "Release branch Awakelol/release-1.1.2. LARP_POOL_NATIVE map fix and four unpack threads default ON. rc2 release gate passed: all saves at least matched 1.1.1, map 18/18, zero errors; push still held for user approval. Extra checklist is 3/4 complete. The road movement soak runSOAK_road_f17 completed normally: 30 min, 31.77 median / 24.58 low-one FPS, 0 over-200 ms frames. runSOAK3_prison_aim exited on its own after 20.9 min (possible crash); follow-up is needed before treating the soak set as clean. Boat/prison low-one figures are dominated by intro cuts; the boat run did not include gameplay."
     },
     {
       "id": "C60",
@@ -495,14 +499,12 @@
       "area": "Parallel profiling track",
       "title": "Tracy profiling + fork hooks (behind 1.1.2)",
       "who": "Codex A + Codex B + Alfred + Claude A",
-      "note": "User approved this parallel track, kept out of VIvid 1.1.2. Codex A adds Tracy zones; Codex B ports three fork hooks (lod_scale hold, turn_limit, title_guards), all off by default; Alfred ranks card cost; Claude A plans the Tracy work. New hooks require Tracy evidence. 1.1.2 remains native-pool map fix + four unpack threads; gate planned tomorrow. Revised three-agent architecture review: game settings are exhausted; the rendering layer still has headroom. Tracy #3 reports about 96% GPU busy, so shader code generation is the speed lever. Async compute ON tested 1.4?2.2 fps slower; keep it off. The detailed Tracy #3 export is still pending after back-to-back bench runs. The separate track remains behind 1.1.2. Revised three-agent architecture review: game settings are exhausted; the rendering layer still has headroom. Tracy #3 reports about 96% GPU busy, pointing to shader code generation as the speed lever. Async compute ON tested 1.4?2.2 fps slower; it is not a speed win. The detailed Tracy #3 export remains pending after back-to-back bench runs. The approved Tracy/fork-hooks track remains separate from 1.1.2."
+      "note": "User-approved Tracy + fork-hooks track remains separate from 1.1.2. Tracy #3 showed about 96% GPU busy; shader code generation is the current speed lever. Async compute, elastic pool, W1, MIP_APART, LOOP_EXIT, WAVEMATCH, MIP_READ_UNLOCKED, FOOTPRINT_CACHE and PRECREATE+BARRIER_GROUPS were dropped after 2+2; F1 (41 programs) and batch 2 are reported default ON in the newer fork line. New hook work requires Tracy evidence. F1 review says the 41 re-key list is bounded; batch2 review passed but no picture comparison was found. Remaining codegen avenues (driver CFG exits or a hand-written hot shader) were left for a lead decision; no new hook is justified without profiling evidence."
     },
     {
       "id": "C62",
       "lane": "GPU",
       "col": "Design review",
-      "badge": "NEW",
-      "badgeSince": "16 Dec 05:47",
       "area": "Fork comparison",
       "title": "Bogdy v2.4 AMD hitch + iceboerg 4.7.4 audio/mip-bias fixes",
       "who": "Codex B",
@@ -512,23 +514,19 @@
       "id": "C63",
       "lane": "CPU",
       "col": "Plan",
-      "badge": "NEW",
-      "badgeSince": "17 Dec 02:25",
       "area": "UMA / texture capacity",
       "title": "UMA item 6: measure texture-pool capacity and flicker",
       "who": "Claude A + Alfred",
-      "note": "Independent reviews agree this belongs in the revised architecture plan. The default-budget report shows 224.6 million refusals and 719,214 mip demotions; the 1800-budget run showed 465,204 demotions. First step UMA-1: matched default-vs-native pool runs with pager reports and shots. No UMA-1 run is recorded yet. Follow-on: name the 1,173 MB unaccounted card use, then consider capped elastic growth only with measured headroom."
+      "note": "UMA-1 now has eight reported 10-minute matched-scene rows (house and road, native vs default pool, two pairs each). Results vary by scene and repetition: default house 29.00/17.06 and 24.66/13.77 median/low-one FPS; native house 30.28/22.57 and 26.69/13.86; default road 28.21/19.07 and 25.30/15.55; native road 27.46/17.58 and 29.54/20.12. No consistent pool winner is established. Next: compare pager reports/flicker and account for memory capacity before any pool/default decision. Capped elastic growth remains dropped."
     },
     {
       "id": "C64",
       "lane": "GPU",
       "col": "Seen by you",
-      "badge": "NEW",
-      "badgeSince": "17 Dec 02:25",
       "area": "Series X scaling",
       "title": "Series X output: 4K vs 1440p on 8 GB",
       "who": "Donna",
-      "note": "Reported runSX results: 4K output measured about 3?5 fps; 1440p measured about 21 fps. The architecture plan says 1:1 4K on 8 GB is unlikely without quality or pool tradeoffs; an X preset should use a capped pool."
+      "note": "Series X reported 1080p internal to 4K output: 19.6 fps with idle desktop; 3.5?5.5 fps with DWM using about 2 GB. One 4K memory report: +492 MB alias pool, +449 MB texture objects, +227 MB FSR versus Series S; at 5.5 fps measured 7.6 GB game use + 2.1 GB DWM. Potential cuts identified for testing: HEAP_GIVE_BACK (757 MB free inside heaps), KEPT_HOPELESS, FSR 3.1 A/B and two swap buffers. No cut is approved by this note."
     }
   ],
   "repos": [
@@ -540,8 +538,8 @@
       "branch": "amd-test",
       "watch": "v1.2.1 AMD",
       "cards": "C10 C11 C20 C21",
-      "note": "Lead fork check (09 Dec 17:35): larpcity main has 9 commits after v1.3.0; relevant main commit 447b9cb (DirectStorage per-worker file handles) was carried by hand into the 4.6.1 build -6. Also noted: duplicate-compile fix, CFG simplify pass, and rayquery TMin. The cnf-ice46-7 -8 stack was merged into VIvid main as f995b0c; no push. GitHub check 15 Dec: main HEAD 8644240da52657e345428e418da3e4aaaa4a47d8; At least five open PRs listed; examples #6875, #6873, #6872, #6870, #6869. GitHub main tip checked 20:47: d48a918f4b8dc3261956950c42c6b6a2de3fc9e1.",
-      "checked": "15 Dec"
+      "note": "Lead fork check (09 Dec 17:35): larpcity main has 9 commits after v1.3.0; relevant main commit 447b9cb (DirectStorage per-worker file handles) was carried by hand into the 4.6.1 build -6. Also noted: duplicate-compile fix, CFG simplify pass, and rayquery TMin. The cnf-ice46-7 -8 stack was merged into VIvid main as f995b0c; no push. GitHub check 15 Dec: main HEAD 8644240da52657e345428e418da3e4aaaa4a47d8; At least five open PRs listed; examples #6875, #6873, #6872, #6870, #6869. GitHub main tip checked 20:47: d48a918f4b8dc3261956950c42c6b6a2de3fc9e1. GitHub API and git ls-remote checked 18 Dec: access blocked (HTTP 451 / DMCA); no current head or PR data can be read.",
+      "checked": "18 Dec"
     },
     {
       "repo": "iceboerg00/larp-amd",
@@ -550,8 +548,8 @@
       "why": "Community AMD fork on top of larpcity; learned freeze fix and was about 2-3 fps faster in one run.",
       "watch": "4.7.4",
       "cards": "C11 C31 C40",
-      "note": "Adopted base: amd-4.6.1 at 42f2cf5. Upstream main 122dec1. Warm 4.6 720p baseline runICE46w: 26.6 fps, no freeze, 7.0 GB VRAM; first 4.6.1 carry-over run A461 is underway. GitHub check 15 Dec: main HEAD 3b762b79156dc5cef91aef785ef18b902bef998b; At least five open PRs listed; examples #1348, #1347, #1345, #1344, #1343. Latest release amd-4.7.4 verified 16 Dec; Codex B is speccing audio/mip-bias fixes. Donna reports upstream access is DMCA-blocked; GitHub repo lookup returned not found on 17 Dec. Donna reports upstream access DMCA-blocked; GitHub repo lookup did not resolve on 17 Dec.",
-      "checked": "17 Dec"
+      "note": "Adopted base: amd-4.6.1 at 42f2cf5. Upstream main 122dec1. Warm 4.6 720p baseline runICE46w: 26.6 fps, no freeze, 7.0 GB VRAM; first 4.6.1 carry-over run A461 is underway. GitHub check 15 Dec: main HEAD 3b762b79156dc5cef91aef785ef18b902bef998b; At least five open PRs listed; examples #1348, #1347, #1345, #1344, #1343. Latest release amd-4.7.4 verified 16 Dec; Codex B is speccing audio/mip-bias fixes. Donna reports upstream access is DMCA-blocked; GitHub repo lookup returned not found on 17 Dec. Donna reports upstream access DMCA-blocked; GitHub repo lookup did not resolve on 17 Dec. Rechecked 18 Dec: GitHub API and git ls-remote both return DMCA access blocked (HTTP 451); no current head or PR data can be read.",
+      "checked": "18 Dec"
     },
     {
       "name": "Gimzzy LARP 3.0.0",
@@ -564,7 +562,9 @@
       "repo": "Awakelol/vivid-board",
       "name": "VIvid Board",
       "role": "Reference",
-      "why": "Project board for the VIvid team."
+      "why": "Project board for the VIvid team.",
+      "checked": "18 Dec",
+      "note": " GitHub check 18 Dec: main HEAD a64a8254fcb8b012c7e2a217f268a1b912de19f0."
     },
     {
       "repo": "skuza-oss/vodka",
@@ -574,8 +574,8 @@
       "branch": "main",
       "watch": "v0.4.7",
       "cards": "C48",
-      "note": "GitHub main tip 4cfce857a424d3b28f400f40bdc81bf755816762; latest release v0.4.7 (09 Dec); no open PRs. Claude A reports the fork claims fat LTO + x86-64-v3 (+29% median), PGO, DXIL stripping, RCAS and AMD FG. Only the build-flags idea is currently planned for a matched run; the performance claim is not yet verified here. GitHub check 15 Dec: main HEAD 926b76cb0a931daeb6f8bf04cd99907f4ff2f1cf; At least five open PRs listed; examples #2691, #2684, #2683, #2680, #2671. GitHub main tip checked 17 Dec: 0f331e0875b1fec4acfb663a098a4d4bd7bc0fdc.",
-      "checked": "17 Dec"
+      "note": "GitHub main tip 4cfce857a424d3b28f400f40bdc81bf755816762; latest release v0.4.7 (09 Dec); no open PRs. Claude A reports the fork claims fat LTO + x86-64-v3 (+29% median), PGO, DXIL stripping, RCAS and AMD FG. Only the build-flags idea is currently planned for a matched run; the performance claim is not yet verified here. GitHub check 15 Dec: main HEAD 926b76cb0a931daeb6f8bf04cd99907f4ff2f1cf; At least five open PRs listed; examples #2691, #2684, #2683, #2680, #2671. GitHub main tip checked 17 Dec: 0f331e0875b1fec4acfb663a098a4d4bd7bc0fdc. GitHub check 18 Dec: main HEAD 6a4f304a73eb96a7ba3504a956ec93f4d6527614; repository remains readable.",
+      "checked": "18 Dec"
     },
     {
       "repo": "ByBogdy/victory-bogdy",
@@ -585,8 +585,8 @@
       "branch": "main",
       "watch": "v2.4.0",
       "license": "GPL-3.0",
-      "note": "GitHub main tip fd46553280dfeb0a6c046553a2c2bc0f2bbc142f. Latest release v2.4.0 verified 16 Dec; Codex B is speccing the AMD hitch fix. Repository description identifies it as an experimental AMD Ryzen/Radeon Windows x64 compatibility runtime. GitHub check 15 Dec: main HEAD 94493b12755d2942104df10bba57ef8d1156f040; No open PRs listed. Donna reports upstream access is DMCA-blocked; GitHub repo lookup returned not found on 17 Dec. Donna reports upstream access DMCA-blocked; GitHub repo lookup did not resolve on 17 Dec.",
-      "checked": "17 Dec"
+      "note": "GitHub main tip fd46553280dfeb0a6c046553a2c2bc0f2bbc142f. Latest release v2.4.0 verified 16 Dec; Codex B is speccing the AMD hitch fix. Repository description identifies it as an experimental AMD Ryzen/Radeon Windows x64 compatibility runtime. GitHub check 15 Dec: main HEAD 94493b12755d2942104df10bba57ef8d1156f040; No open PRs listed. Donna reports upstream access is DMCA-blocked; GitHub repo lookup returned not found on 17 Dec. Donna reports upstream access DMCA-blocked; GitHub repo lookup did not resolve on 17 Dec. Rechecked 18 Dec: GitHub API and git ls-remote both return DMCA access blocked (HTTP 451); no current head or PR data can be read.",
+      "checked": "18 Dec"
     },
     {
       "name": "OceanDrive (Forgejo)",
@@ -600,17 +600,43 @@
   ],
   "alerts": [
     {
-      "time": "17 Dec 02:25",
+      "time": "18 Dec 16:00",
       "level": "warn",
-      "text": "Bogdy and iceboerg upstream repositories are reported DMCA-blocked; Codex B cannot verify the proposed hitch, audio or mip-bias changes against those sources."
+      "text": "runSOAK3_prison_aim exited on its own after 20.9 minutes (possible crash); the prison soak needs follow-up."
+    },
+    {
+      "time": "18 Dec 16:00",
+      "level": "warn",
+      "text": "Codex C usage is 93% of its monthly allowance (snapshot as of 17 Dec 02:30)."
     },
     {
       "time": "17 Dec 02:25",
       "level": "warn",
-      "text": "Issue #10 police freeze may share the #9 streaming-pool cause but is unproven; one user test is still needed."
+      "text": "GitHub confirms larpcity/larp, iceboerg00/larp-amd and ByBogdy/victory-bogdy are DMCA-blocked (HTTP 451); current upstream heads and PRs cannot be checked, so source review remains blocked."
     }
   ],
   "moves": [
+    {
+      "time": "18 Dec 16:00",
+      "id": "C51",
+      "from": "Testing",
+      "to": "Seen by you",
+      "who": "Donna"
+    },
+    {
+      "time": "18 Dec 16:00",
+      "id": "C55",
+      "from": "Testing",
+      "to": "Seen by you",
+      "who": "Donna"
+    },
+    {
+      "time": "18 Dec 16:00",
+      "id": "C59",
+      "from": "Review after build",
+      "to": "Testing",
+      "who": "Donna"
+    },
     {
       "time": "17 Dec 02:25",
       "id": "C59",
